@@ -1,0 +1,1528 @@
+<!DOCTYPE html><!-- Bu fayl HTML5 hujjati ekanini brauzerga bildiradi -->
+<html lang="uz"><!-- Sahifa tili: özbekça -->
+<head><!-- Sahifa sozlamalari boşlanadi (ekranda körinmaydi) -->
+<meta charset="utf-8"><!-- Harflar kodlanişi: ö, ğ, ş, ç töğri çiqişi uçun -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- Telefon ekraniga moslaşiş; iPhone "çekka"larini hisobga oliş -->
+<title>Oişa</title><!-- Brauzer yorliğidagi nom -->
+<meta name="description" content="Ikkimizning daftarimiz"><!-- Qisqa tavsif -->
+<meta name="robots" content="noindex, nofollow"><!-- Google va boşqa qidiruv tizimlari saytni körsatmasin -->
+<meta name="theme-color" content="#7a0e22"><!-- Telefon yuqori paneli rangi (töq qizil) -->
+<link rel="manifest" href="manifest.webmanifest"><!-- Ilova sifatida örnatiş maʼlumotlari -->
+<link rel="icon" href="icon-192.png" type="image/png"><!-- Brauzer yorliğidagi belgi -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><!-- iPhone boş ekranidagi belgi -->
+<meta name="mobile-web-app-capable" content="yes"><!-- Android: ilova rejimida oçilsin -->
+<meta name="apple-mobile-web-app-capable" content="yes"><!-- iPhone: ilova rejimida oçilsin -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><!-- iPhone: soat-batareya qatori qizil fon ustida oq bölsin -->
+<meta name="apple-mobile-web-app-title" content="Oişa"><!-- iPhone boş ekranidagi nom -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><!-- Şrift serveriga oldindan ulaniş -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- Şrift fayllari serveriga oldindan ulaniş -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" crossorigin><!-- Ikki şrift: sarlavhalar Playfair, matn Manrope (crossorigin: telefonda töğri saqlanişi uçun) -->
+<style>
+/* ===== RANGLAR (yoruğ rejim) ===== */
+:root{ /* Butun sahifa uçun umumiy özgaruvçilar */
+  --bg:#ffffff; /* Fon: oq */
+  --ink:#161314; /* Asosiy matn: deyarli qora */
+  --mute:#6e6869; /* Ikkinçi darajali matn: kulrang */
+  --line:#e8e4e4; /* Çiziqlar: oç kulrang */
+  --soft:#f6f4f4; /* Yumşoq fon (kartalar) */
+  --red:#7a0e22; /* Asosiy urğu: töq qizil (bordo) */
+  --red-ink:#7a0e22; /* Fon ustidagi qizil matn */
+  --sh:0 10px 30px rgba(20,10,12,.14); /* Soya */
+  color-scheme:light; /* Brauzerga: yoruğ rejim */
+} /* :root tugadi */
+@media (prefers-color-scheme:dark){ /* Telefon tungi rejimda bölsa */
+  :root:not([data-theme=light]){ /* va sahifa majburan yoruğ qilinmagan bölsa */
+    --bg:#0d0c0c; --ink:#f4f0f0; --mute:#a49d9d; --line:#2a2627; --soft:#171515; /* Qora fon, oq matn */
+    --red:#8c1429; --red-ink:#e3677f; --sh:0 10px 30px rgba(0,0,0,.55); color-scheme:dark; /* Tungi qizil */
+  } /* içki blok tugadi */
+} /* media tugadi */
+:root[data-theme=dark]{ /* Majburan tungi rejim */
+  --bg:#0d0c0c; --ink:#f4f0f0; --mute:#a49d9d; --line:#2a2627; --soft:#171515; /* Tungi ranglar */
+  --red:#8c1429; --red-ink:#e3677f; --sh:0 10px 30px rgba(0,0,0,.55); color-scheme:dark; /* Tungi qizil */
+} /* tugadi */
+:root[data-theme=light]{color-scheme:light} /* Majburan yoruğ rejim */
+
+/* ===== UMUMIY ===== */
+*{box-sizing:border-box;min-width:0} /* Ölçamlar çegarani hisobga olsin; ekrandan çiqib ketmasin */
+[hidden]{display:none!important} /* "hidden" belgisi bor element doim yaşirin bölsin */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px} /* iPhone şriftni öziça kattalaştirmasin */
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip} /* Asosiy şrift va ranglar */
+button,input,select,textarea{font:inherit;color:inherit} /* Tugma va maydonlar sahifa şriftini olsin */
+button{cursor:pointer;background:none;border:0;padding:0} /* Tugmalarning standart körinişini tozalaş */
+button:disabled{cursor:default;opacity:.5} /* Öçirilgan tugma xira */
+:focus-visible{outline:2px solid var(--red-ink);outline-offset:2px} /* Klaviatura bilan tanlanganda ramka */
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.1;margin:0} /* Sarlavhalar nafis serif şriftda */
+p{margin:0} /* Paragraf böşliqlarini olib taşlaş */
+.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle} /* Çiziqli ikonkalar */
+.i.on{fill:currentColor} /* Töldirilgan ikonka */
+.mute{color:var(--mute)} /* Kulrang matn */
+.lbl{font-size:14px;color:var(--mute);margin:0 0 6px;font-weight:600} /* Kiçik yorliq */
+
+/* ===== ILOVA KARKASI ===== */
+.app{max-width:680px;margin:0 auto;padding-bottom:calc(104px + env(safe-area-inset-bottom))} /* Markazdagi ustun; pastda menyu uçun joy */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));background:var(--red);color:#fff} /* Yuqori qizil panel: doim tepada */
+.top.hero-on .brand{visibility:hidden} /* Boş sahifada katta nom bor, kiçigi yaşirinadi */
+.brand{font:italic 600 26px/1 "Playfair Display",Georgia,serif;min-height:44px} /* Çapdagi "Oişa" yozuvi */
+.tools{display:flex;align-items:center;gap:2px} /* Öngdagi tugmalar */
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:22px} /* Dumaloq ikonkali tugma */
+.locon{width:34px;height:44px;display:grid;place-items:center;position:relative} /* "Joylaşuv ulaşilmoqda" belgisi */
+.locon::after{content:"";position:absolute;top:11px;right:5px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--red)} /* Belgidagi oq nuqta */
+.note{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--soft);font-size:14px;color:var(--mute)} /* Ogohlantiriş qatori */
+.note button{color:var(--red-ink);font-weight:700;min-height:36px;min-width:36px;flex:none;display:grid;place-items:center} /* Undagi tugmalar */
+.note .i{width:18px;height:18px} /* Undagi kiçik ikonka */
+
+/* ===== PASTKI MENYU ===== */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))} /* Ekran pastidagi menyu */
+.tabs button{flex:1;max-width:136px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);border-radius:12px} /* Bölim tugmasi */
+.tabs button[aria-current=page]{color:var(--red-ink)} /* Tanlangan bölim qizil */
+.fab{position:fixed;right:max(18px,calc(50vw - 322px));bottom:calc(84px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:var(--sh);z-index:6} /* Qizil "+" tugmasi */
+.fab .i{width:28px;height:28px;stroke-width:2} /* "+" belgisi kattaroq */
+
+/* ===== BOŞ SAHIFA ===== */
+.hero{background:var(--red) radial-gradient(120% 90% at 100% 0,#a3203a 0,transparent 62%);color:#fff;padding:12px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;border-radius:0 0 30px 30px} /* Qizil sarlavha bloki */
+.kick{font-size:15px;opacity:.85;margin-bottom:4px} /* "Ikkimizning daftarimiz" */
+.word{font-size:clamp(46px,13vw,60px);font-style:italic;line-height:1.05} /* Katta "Oişa" yozuvi */
+.days{margin-top:14px;font-size:16px} /* "... kun birgamiz" */
+.days b{font:600 36px/1 "Playfair Display",Georgia,serif;margin-right:6px} /* Kunlar soni katta */
+.days button{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;font-weight:600;text-align:left} /* Sana kiritilmagan bölsa tugma */
+.rings{width:clamp(116px,32vw,180px);height:auto} /* Ikki uzuk rasmi */
+.blk{padding:26px 16px 4px} /* Bölim bloki */
+.blk>h2,.vh h2{font-size:26px} /* Bölim sarlavhasi */
+.blk>h2{margin-bottom:14px} /* Sarlavhadan keyingi böşliq */
+.mood{background:var(--soft);border-radius:22px;padding:18px} /* Kayfiyat kartasi */
+.mood .big{font:600 30px/1.1 "Playfair Display",Georgia,serif;color:var(--red-ink);margin:2px 0} /* Şerik kayfiyati */
+.mood .adv{margin-top:10px;font-size:16px} /* Maslahat matni */
+.tips{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px} /* Eslatmalar */
+.tips li{display:flex;gap:10px;align-items:flex-start} /* Bitta eslatma */
+.mine{margin-top:18px} /* "Sizning kayfiyatingiz" */
+.pick{border:1.5px solid var(--ink);border-radius:22px;padding:18px;display:grid;gap:14px} /* Tasodifiy tanlagiç */
+.pick .idea{font:600 24px/1.2 "Playfair Display",Georgia,serif} /* Tanlangan ğoya */
+.letter-n{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border-radius:18px;background:var(--red);color:#fff;font-weight:600;text-align:left;margin-top:4px} /* "Sizga yopiq xat bor" */
+
+/* ===== CHIPS, SEGMENTLAR, TUGMALAR ===== */
+.chips{display:flex;gap:8px;flex-wrap:wrap} /* Kiçik tanlov tugmalari */
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin:0 -16px;padding-inline:16px} /* Yonga suriladigan qator */
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);font-size:15px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px} /* Bitta chip */
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)} /* Tanlangan chip */
+.chip .i{width:16px;height:16px} /* Chip ikonkasi */
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px} /* Segment (içki tablar) */
+.seg>button{flex:1;min-height:40px;border-radius:10px;font-size:15px;font-weight:600;color:var(--mute);padding:0 6px;white-space:nowrap} /* Segment tugmasi */
+.seg>button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)} /* Tanlangan segment */
+.seg label{flex:1;display:flex;position:relative} /* Formadagi radio segment */
+.seg label span{flex:1;min-height:40px;border-radius:10px;display:grid;place-items:center;text-align:center;font-size:15px;font-weight:600;color:var(--mute);padding:0 6px;cursor:pointer} /* Radio matni */
+.seg input:checked+span{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)} /* Tanlangan radio */
+.seg input:focus-visible+span{outline:2px solid var(--red-ink)} /* Klaviaturada tanlanganda */
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none} /* Körinmas, lekin işlaydigan element */
+.pri{background:var(--red);color:#fff;min-height:48px;padding:0 22px;border-radius:24px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px} /* Asosiy qizil tugma */
+.ghost{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px} /* Ikkinçi darajali tugma */
+.danger{color:var(--red-ink)} /* Öçiriş matni */
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px} /* Tugmalar qatori */
+.acts.l{justify-content:flex-start;margin-top:10px} /* Çapga tekislangan */
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px} /* Sarlavha + almaştirgiç */
+.vh .seg{margin:0;min-width:200px} /* Sarlavha yonidagi segment */
+.pad{padding:22px 16px 8px} /* Sahifa içki böşliği */
+.sub{display:flex;justify-content:space-between;align-items:baseline;font:600 19px/1.2 "Playfair Display",Georgia,serif;margin:22px 0 2px} /* Kiçik sarlavha */
+.sub small{font:600 14px Manrope,sans-serif;color:var(--mute)} /* Kiçik sarlavha yonidagi son */
+
+/* ===== RÖYXATLAR ===== */
+.list{list-style:none;margin:0;padding:0} /* Röyxat belgilarisiz */
+.row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)} /* Bitta qator */
+.rb{flex:1;cursor:pointer;text-align:left;width:100%} /* Qatorning bosiladigan qismi */
+.rt{font-size:17px;font-weight:600;overflow-wrap:anywhere} /* Qator sarlavhasi */
+.rm{margin-top:4px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center} /* Qöşimça maʼlumot */
+.rn{margin-top:6px;font-size:15px;overflow-wrap:anywhere;white-space:pre-line} /* Izoh matni */
+.by{margin-top:8px;font-size:13px;color:var(--mute)} /* "Kim qöşdi" */
+.rm a{color:var(--red-ink);font-weight:600;display:inline-flex;align-items:center;gap:4px} /* Havola */
+.rm a .i{width:15px;height:15px} /* Havola ikonkasi */
+.tick{width:44px;height:44px;display:grid;place-items:center;flex:none;margin:-6px 0 0 -8px} /* "Bajarildi" tugmasi */
+.tick span{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;color:transparent} /* Uning doirasi */
+.tick .i{width:16px;height:16px;stroke-width:2.4} /* Belgi */
+.done .tick span{background:var(--red);border-color:var(--red);color:#fff} /* Bajarilgan: qizil */
+.done .rt{text-decoration:line-through;color:var(--mute)} /* Bajarilgan: çizilgan */
+.stars{display:inline-flex;color:var(--red-ink)} /* Yulduzlar */
+.stars .i{width:15px;height:15px} /* Yulduz ölçami */
+.mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px} /* Mumkin/mumkin emas belgisi */
+.mk .i{width:16px;height:16px;stroke-width:2.2} /* Uning ikonkasi */
+.mk.ok{background:var(--ink);color:var(--bg)} /* Mumkin: qora */
+.mk.no{background:var(--red);color:#fff} /* Mumkin emas: qizil */
+.pill{font-size:13px;font-weight:700;padding:4px 10px;border-radius:12px;border:1px solid var(--line);min-height:32px;flex:none} /* Reja holati */
+.pill.doing{background:var(--ink);color:var(--bg);border-color:var(--ink)} /* Jarayonda */
+.pill.done{background:var(--red);color:#fff;border-color:var(--red)} /* Bajarildi */
+.empty{padding:28px 18px;text-align:center;border:1.5px dashed var(--line);border-radius:20px;color:var(--mute);display:grid;gap:12px;justify-items:center;margin-top:8px} /* Böş holat */
+
+/* ===== SEVIMLILAR ===== */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:10px} /* Kafel töri */
+.tile{background:var(--soft);border-radius:18px;padding:14px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px} /* Kafel */
+.tile .k{font-size:13px;color:var(--mute);font-weight:600} /* Kafel nomi */
+.tile .v{font:600 22px/1.15 "Playfair Display",Georgia,serif;overflow-wrap:anywhere} /* Kafel qiymati */
+.sugg{margin-top:14px} /* Tez qöşiş */
+
+/* ===== SANALAR ===== */
+.cd{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:left} /* Sana qatori */
+.cd .n{width:78px;flex:none;text-align:center} /* Raqam ustuni */
+.cd .n b{display:block;font:600 34px/1 "Playfair Display",Georgia,serif;color:var(--red-ink)} /* Qolgan kunlar */
+.cd .n small{font-size:13px;color:var(--mute)} /* "kun qoldi" */
+.cd .n .i{width:30px;height:30px;color:var(--red-ink)} /* Raqam örnidagi ikonka */
+div.cd:active{transform:none} /* Bosilmaydigan qatorlar kiçraymaydi */
+
+/* ===== YUBILEYLAR ===== */
+.ann{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:2px;padding:0 2px;color:#fff;font-size:14px;text-align:left;opacity:.92} /* Boş sahifadagi "Keyingi yubiley" qatori */
+.ann .i{width:16px;height:16px;fill:currentColor;stroke:none} /* Kiçik yulduzça */
+.ann b{font-weight:700} /* Yubiley nomi */
+.ann.on{opacity:1;background:#fff;color:var(--red);border-radius:20px;padding:0 16px 0 12px;font-weight:600} /* Bugun yubiley: oq yorliq */
+.ann.on .i{animation:twinkle 1.6s ease-in-out infinite} /* Yulduzça miltillaydi */
+.annc{border-radius:22px;padding:18px;background:var(--soft);border:1.5px solid var(--red-ink)} /* Yubiley kuni tabrik kartasi */
+.annc .big{font:600 28px/1.15 "Playfair Display",Georgia,serif;color:var(--red-ink);margin:2px 0 8px} /* "1100 kun birgamiz" */
+.annh{font-size:19px;margin:22px 0 2px} /* Oynadagi kiçik sarlavha */
+.cd.past .n b{color:var(--mute)} /* Ötgan yubiley raqami kulrang */
+.conf{position:fixed;left:0;right:0;pointer-events:none;z-index:4;overflow:hidden} /* Yurakçalar uçadigan maydon (qizil blok ustida) */
+.conf i{position:absolute;bottom:0;opacity:0;animation:hearts 2.8s cubic-bezier(.2,.6,.4,1) both} /* Bitta yurakça */
+.conf .i{width:calc(22px * var(--s,1));height:calc(22px * var(--s,1));fill:currentColor;stroke:none} /* Yurakça ölçami */
+
+/* ===== XOTIRALAR ===== */
+.mem{padding:18px 0;border-bottom:1px solid var(--line)} /* Bitta xotira */
+.mem time{font-size:14px;color:var(--red-ink);font-weight:700} /* Sana */
+.mem h3{font-size:23px;margin:4px 0 6px} /* Sarlavha */
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:12px;padding-bottom:4px} /* Rasmlar lentasi */
+.strip button{flex:none;scroll-snap-align:start;width:min(72%,260px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--line)} /* Bitta rasm (yuklangunça kulrang) */
+.strip img{width:100%;height:100%;object-fit:cover;display:block} /* Rasm özi */
+.big-img{width:100%;height:auto;border-radius:16px;max-height:70vh;object-fit:contain;display:block;background:var(--line);min-height:120px} /* Katta rasm */
+
+/* ===== XATLAR ===== */
+.env{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--soft);margin-top:10px;width:100%;text-align:left} /* Konvert kartasi */
+.env svg.e{width:52px;height:40px;flex:none} /* Konvert rasmi */
+.env .t{font:600 19px/1.2 "Playfair Display",Georgia,serif} /* Xat sarlavhasi */
+.letter{font:italic 500 19px/1.65 "Playfair Display",Georgia,serif;white-space:pre-line;overflow-wrap:anywhere} /* Xat matni */
+
+/* ===== JOYLAŞUV ===== */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:18px;background:var(--soft);margin-top:12px} /* Ulaşiş kartasi */
+.tog{width:56px;height:34px;border-radius:17px;background:var(--line);position:relative;flex:none} /* Almaştirgiç */
+.tog::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s} /* Dumaloq qismi */
+.tog[aria-checked=true]{background:var(--red)} /* Yoqilgan */
+.tog[aria-checked=true]::after{transform:translateX(22px)} /* Öngga suriladi */
+.dist{display:flex;align-items:center;gap:10px;margin:20px 0 8px} /* Masofa çiziği */
+.dist .ln{flex:1;border-top:1.5px dashed var(--mute)} /* Uzuq çiziq */
+.dist .km{font:600 30px/1 "Playfair Display",Georgia,serif;color:var(--red-ink);flex:none} /* Masofa */
+.dot{width:14px;height:14px;border-radius:50%;background:var(--ink);flex:none} /* Siz */
+.dot.r{background:var(--red)} /* Şerigingiz */
+.card{background:var(--soft);border-radius:18px;padding:16px;margin-top:12px} /* Oddiy karta */
+.card a{color:var(--red-ink);font-weight:700} /* Kartadagi havola */
+#mapf{width:100%;height:300px;border:0;border-radius:18px;background:var(--soft);display:block;margin-top:10px} /* Xarita oynasi */
+
+/* ===== TEST ===== */
+.quiz{border-radius:24px;background:var(--red) radial-gradient(110% 80% at 100% 0,#a3203a 0,transparent 60%);color:#fff;padding:22px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:18px} /* Test kartasi */
+.quiz .q{font:600 28px/1.15 "Playfair Display",Georgia,serif} /* Savol */
+.quiz .a{font:italic 600 34px/1.1 "Playfair Display",Georgia,serif} /* Javob */
+.quiz .pri{background:#fff;color:#7a0e22} /* Oq tugma */
+.quiz .ghost{border-color:rgba(255,255,255,.55);color:#fff} /* Şaffof tugma */
+.quiz .acts{justify-content:flex-start;margin:0} /* Tugmalar çapda */
+
+/* ===== OYNALAR ===== */
+.sh{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center} /* Butun ekran */
+.sh-bg{position:absolute;inset:0;background:rgba(10,6,7,.55)} /* Qoraytirilgan fon */
+.sh-card{position:relative;width:100%;max-width:680px;max-height:90%;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain} /* Oynaning özi */
+.sh-card h3{font-size:25px;margin:0 48px 18px 0} /* Oyna sarlavhasi */
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:22px} /* Yopiş tugmasi */
+.dlg{align-items:center;padding:16px;z-index:30} /* Tasdiqlaş oynasi markazda */
+.dlg-card{position:relative;background:var(--bg);border-radius:22px;padding:22px;max-width:380px;width:100%;font-size:17px} /* Tasdiqlaş kartasi */
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} /* "Nima qöşamiz" töri */
+.choose button{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border-radius:16px;background:var(--soft);font-weight:600;text-align:left} /* Har bir tanlov */
+.choose .i{color:var(--red-ink)} /* Tanlov ikonkasi */
+.set{padding:16px 0;border-top:1px solid var(--line)} /* Sozlamalar bölimi */
+.set h4{font-size:19px;margin-bottom:10px} /* Sozlamalar sarlavhasi */
+.set .chip button{display:grid;place-items:center;width:28px;height:28px;margin-right:-8px} /* Bölimni öçiriş */
+.row2{display:flex;gap:8px;margin-top:12px} /* Maydon + tugma */
+.row2 input{flex:1} /* Maydon kengayadi */
+.steps{margin:8px 0 0;padding-left:22px;display:grid;gap:6px} /* Raqamlangan qadamlar */
+
+/* ===== FORMA MAYDONLARI ===== */
+.fld{display:block;margin:0 0 14px;border:0;padding:0} /* Bitta maydon */
+.fld>span,.fld legend{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px;padding:0} /* Maydon nomi */
+input[type=text],input[type=email],input[type=url],input[type=date],input[type=password],input[type=search],select,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)} /* Kiritiş maydonlari (16px: iPhone kattalaştirmasin) */
+textarea{min-height:100px;resize:vertical;line-height:1.5} /* Köp qatorli maydon */
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /* Tanlangan maydon */
+.err{border-color:var(--red-ink)!important;box-shadow:0 0 0 2px var(--red-ink)} /* Xato maydon */
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600} /* Katakça */
+.chk input{width:22px;height:22px;accent-color:var(--red)} /* Katakça rangi */
+.starin{display:flex;gap:2px;color:var(--red-ink)} /* Yulduz tanlaş */
+.starin button{width:44px;height:44px;display:grid;place-items:center} /* Yulduz tugmasi */
+.starin .i{width:26px;height:26px} /* Katta yulduz */
+.ph{display:flex;gap:10px;flex-wrap:wrap} /* Rasm tanlaş joyi */
+.ph figure{margin:0;position:relative;width:86px;height:86px;border-radius:12px;background:var(--line)} /* Tanlangan rasm */
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block} /* Rasm */
+.ph figure button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center} /* Olib taşlaş */
+.ph figure .i{width:16px;height:16px} /* Uning ikonkasi */
+.addph{width:86px;height:86px;border:1.5px dashed var(--mute);border-radius:12px;display:grid;place-items:center;color:var(--mute);cursor:pointer;position:relative} /* "Rasm qöşiş" */
+
+/* ===== KIRIŞ VA QULF EKRANLARI ===== */
+#gate,#lock{position:fixed;inset:0;background:var(--red) radial-gradient(120% 70% at 100% 0,#a3203a 0,transparent 60%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow:auto} /* Butun ekran qizil */
+#gate{z-index:35} /* Kiriş ekrani oynalardan yuqorida */
+#lock{z-index:40} /* Qulf ekrani hammasidan yuqorida */
+.g-box{width:100%;max-width:360px;display:grid;gap:14px;text-align:center;justify-items:center} /* Markazdagi blok */
+.g-box>*{width:100%} /* Içidagilar töliq kenglikda */
+.lk-w{font:italic 600 52px/1 "Playfair Display",Georgia,serif} /* Katta "Oişa" */
+.g-t{font:600 26px/1.2 "Playfair Display",Georgia,serif} /* Sarlavha */
+.g-s{opacity:.88} /* Izoh matni */
+.g-f{display:grid;gap:6px;text-align:left;font-size:14px;font-weight:600} /* Maydon bloki */
+.g-f input{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:14px;min-height:50px;padding:10px 14px;font-size:16px;width:100%} /* Qizil fondagi maydon */
+.g-f input:focus{border-color:#fff;outline:none} /* Tanlangan maydon */
+.g-btn{background:#fff;color:#7a0e22;min-height:52px;border-radius:26px;font-weight:700;font-size:17px} /* Oq katta tugma */
+.g-err{min-height:22px;color:#ffd9df;font-weight:600;font-size:15px} /* Xato matni */
+.g-roles{display:grid;gap:10px} /* Rol tanlaş tugmalari */
+.lk-in{display:flex;flex-direction:column;align-items:center;gap:20px} /* PIN qismi */
+.dots{display:flex;gap:16px} /* PIN nuqtalari */
+.dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid #fff} /* Böş nuqta */
+.dots i.f{background:#fff} /* Tölgan nuqta */
+.pad3{display:grid;grid-template-columns:repeat(3,72px);gap:14px} /* Raqamlar klaviaturasi */
+.pad3 button{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.13);font-size:26px;font-weight:600;color:#fff;display:grid;place-items:center} /* Raqam tugmasi */
+.lk-f{color:#fff;opacity:.88;text-decoration:underline;text-underline-offset:3px;min-height:44px} /* Pastki havola-tugma */
+.shake{animation:sh .35s} /* Xato PINʼda silkiniş */
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}} /* Silkiniş harakati */
+
+/* ===== XABAR (toast) ===== */
+#toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:22px;font-size:15px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);text-align:center} /* Qisqa xabar (pastdan suzib çiqadi) */
+#toast.on{opacity:1;transform:translate(-50%,0)} /* Körinadigan holat */
+/* ===== ONLAYN HOLAT ===== */
+.pdot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;background:var(--mute)} /* Holat nuqtasi (oflayn: kulrang) */
+.pdot.on{background:var(--red-ink);--ring:rgba(163,32,58,.45);animation:ring 2.2s ease-out infinite} /* Onlayn: qizil, tölqinli */
+.hero .pdot,.pchip .pdot{background:rgba(255,255,255,.45)} /* Qizil fonda oflayn nuqta */
+.hero .pdot.on,.pchip .pdot.on{background:#fff;--ring:rgba(255,255,255,.6)} /* Qizil fonda onlayn nuqta */
+.pres{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px 6px 10px;border-radius:16px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600} /* Boş sahifadagi holat yorliği */
+.pchip{position:relative;width:42px;height:44px;display:grid;place-items:center} /* Sarlavhadagi şerik belgisi */
+.pchip .av{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);display:grid;place-items:center;font:italic 600 16px/1 "Playfair Display",Georgia,serif} /* Ismning boş harfi */
+.pchip .pdot{position:absolute;right:5px;bottom:8px;width:12px;height:12px;border:2px solid var(--red)} /* Burçakdagi holat nuqtasi */
+.lbl.pl{display:flex;align-items:center;gap:8px} /* Joylaşuvdagi holat qatori */
+
+/* ===== MAXFIYLIK ===== */
+.privsw{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--soft);margin:2px 0 14px;cursor:pointer} /* "Faqat men köraman" almaştirgiçi */
+.privsw b{display:flex;align-items:center;gap:6px;font-size:15px} /* Uning sarlavhasi */
+.privsw b .i{width:16px;height:16px} /* Qulf belgisi */
+.privsw small{display:block;color:var(--mute);font-size:13px;font-weight:500;margin-top:2px} /* Izohi */
+.privsw input:checked+.tog{background:var(--red)} /* Yoqilgan holat */
+.privsw input:checked+.tog::after{transform:translateX(22px)} /* Dumaloq öngga suriladi */
+.privsw input:focus-visible+.tog{outline:2px solid var(--red-ink);outline-offset:2px} /* Klaviatura fokusi */
+.lockb{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--red-ink);background:var(--soft);padding:2px 8px;border-radius:10px;vertical-align:middle} /* "Faqat siz" belgisi */
+.lockb .i{width:13px;height:13px} /* Kiçik qulf */
+.tile .lockb{align-self:flex-start;background:var(--bg)} /* Kafel içidagi belgi */
+.mkb{width:42px;height:42px;border-radius:21px;display:grid;place-items:center;color:var(--mute);flex:none;margin:-4px -6px 0 0} /* "Men sovğa qilaman" tugmasi */
+.mkb.on{color:var(--red-ink);background:var(--soft)} /* Belgilangan holat */
+.mkb .i{width:20px;height:20px} /* Uning ikonkasi */
+
+/* ===== ANIMATSIYALAR (yengil va qisqa) ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}} /* Pastdan kötarilib çiqiş */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}} /* Asta paydo böliş */
+@keyframes fadeOut{from{opacity:1}to{opacity:0}} /* Asta yöqoliş */
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}} /* Oyna pastdan çiqadi */
+@keyframes sheetDown{from{transform:none}to{transform:translateY(100%)}} /* Oyna pastga tuşadi */
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}} /* Kattalaşib çiqiş */
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}} /* Yengil "sakraş" */
+@keyframes ring{0%{box-shadow:0 0 0 0 var(--ring)}80%,100%{box-shadow:0 0 0 8px transparent}} /* Onlayn nuqta tölqini */
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}} /* Yulduzça miltillaşi */
+@keyframes shimmer{from{background-position:150% 0}to{background-position:-50% 0}} /* Rasm yuklanayotgandagi yaltiroq */
+@keyframes leave{to{opacity:0;transform:translateX(28px)}} /* Qator çiqib ketişi */
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-1)}} /* Konvert qopqoği oçilişi */
+@keyframes hearts{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:.95}70%{opacity:.8}100%{opacity:0;transform:translateY(-230px) scale(1.05)}} /* Yurakça kötarilib, asta yöqoladi */
+.view>*:not(.hero){animation:fadeUp .34s cubic-bezier(.2,.7,.2,1) both} /* Bölim almaşganda kontent kötarilib çiqadi */
+.view .list>li,.subv .list>li,.view .tiles>*,.subv .tiles>*{animation:fadeUp .4s cubic-bezier(.2,.7,.2,1) both} /* Röyxat elementlari ketma-ket çiqadi */
+.view .list>li:nth-child(2),.subv .list>li:nth-child(2),.view .tiles>:nth-child(2),.subv .tiles>:nth-child(2){animation-delay:.04s} /* 2-element */
+.view .list>li:nth-child(3),.subv .list>li:nth-child(3),.view .tiles>:nth-child(3),.subv .tiles>:nth-child(3){animation-delay:.08s} /* 3-element */
+.view .list>li:nth-child(4),.subv .list>li:nth-child(4),.view .tiles>:nth-child(4),.subv .tiles>:nth-child(4){animation-delay:.12s} /* 4-element */
+.view .list>li:nth-child(n+5),.subv .list>li:nth-child(n+5),.view .tiles>:nth-child(n+5),.subv .tiles>:nth-child(n+5){animation-delay:.16s} /* Qolganlari */
+.choose>button{animation:popIn .3s cubic-bezier(.2,.8,.2,1) both} /* "Nima qöşamiz" tugmalari */
+.choose>button:nth-child(2n){animation-delay:.03s} /* Juftlari biroz keçikib */
+.choose>button:nth-child(n+3){animation-delay:.06s} /* Pastki qatorlar */
+#sheet:not([hidden]) .sh-bg,#dlg:not([hidden]) .sh-bg{animation:fadeIn .22s both} /* Orqa fon asta qorayadi */
+#sheet:not([hidden]) .sh-card{animation:sheetUp .36s cubic-bezier(.2,.8,.2,1) both} /* Oyna pastdan suzib çiqadi */
+#sheet.closing{pointer-events:none} /* Yopilayotgan oyna bosilmaydi */
+#sheet.closing .sh-bg{animation:fadeOut .2s both} /* Fon asta oçiladi */
+#sheet.closing .sh-card{animation:sheetDown .22s cubic-bezier(.4,0,1,1) both} /* Oyna pastga tuşadi */
+#dlg:not([hidden]) .dlg-card{animation:popIn .22s cubic-bezier(.2,.8,.2,1) both} /* Tasdiqlaş oynasi */
+#gate.out,#lock.out{animation:fadeOut .28s ease both;pointer-events:none} /* Kiriş va qulf ekrani asta yöqoladi */
+.pri,.ghost,.chip,.tile,.env,.cd,.choose button,.fab,.g-btn,.pad3 button,.letter-n,.tabs button,.ib,.pill,.tick,.mkb,.pchip{transition:transform .14s ease} /* Bosiş effekti */
+.pri:active,.ghost:active,.chip:active,.tile:active,.env:active,.cd:active,.choose button:active,.fab:active,.g-btn:active,.pad3 button:active,.letter-n:active,.tabs button:active,.ib:active,.pill:active,.tick:active,.mkb:active,.pchip:active{transform:scale(.95)} /* Bosilganda biroz kiçrayadi */
+.popa{animation:pop .34s cubic-bezier(.2,.8,.2,1)} /* Tanlangan belgi sakraydi */
+.rise{animation:fadeUp .4s cubic-bezier(.2,.7,.2,1) both} /* Yangi kontent kötarilib çiqadi */
+.row.leaving{animation:leave .36s ease-in .14s both} /* Bajarilgan qator çiqib ketadi */
+.row.leaving .tick span{background:var(--red);border-color:var(--red);color:#fff;animation:pop .32s} /* Belgi tölib sakraydi */
+.rings .sp{animation:twinkle 3.2s ease-in-out infinite} /* Yulduzçalar miltillaydi */
+.rings .sp2{animation-delay:1.6s} /* Ikkinçisi keçikib */
+.strip button{background:linear-gradient(90deg,var(--line) 30%,var(--soft) 50%,var(--line) 70%) 0 0/200% 100%;animation:shimmer 1.4s linear infinite} /* Rasm yuklanayotganda yaltiraydi */
+.strip button.ok{animation:none;background:var(--line)} /* Rasm yuklandi */
+.strip img{opacity:0;transition:opacity .35s} /* Rasm asta körinadi */
+.strip img.ok{opacity:1} /* Yuklangan rasm */
+.quiz .a{animation:fadeUp .35s cubic-bezier(.2,.7,.2,1) both} /* Javob kötarilib çiqadi */
+.lenv{display:block;width:96px;height:68px;margin:38px auto 18px;overflow:visible;color:var(--red-ink)} /* Oçilayotgan konvert */
+.lenv .flap{transform-origin:50% 0;transform-box:fill-box;animation:flap .6s cubic-bezier(.5,0,.3,1) .2s both} /* Qopqoq oçiladi */
+.lenv~*{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) .6s both} /* Xat matni keyin çiqadi */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}} /* Harakatni yoqtirmaganlar uçun */
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Ikonkalar töplami (bir marta çiziladi, köp joyda işlatiladi) -->
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><!-- Uy -->
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 3 8 3a2 2 0 0 0 0 4zm0 0s1.5-4 4-4a2 2 0 0 1 0 4z"/></symbol><!-- Sovğa -->
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5zm0 0A2.5 2.5 0 0 1 6.5 17H20"/></symbol><!-- Kitob -->
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M3.5 5h17v16h-17zM3.5 10h17M8 3v4M16 3v4"/></symbol><!-- Kalendar -->
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8-5.1-8-11A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8 3.1c0 5.9-8 11-8 11z"/></symbol><!-- Yurak -->
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><!-- Qöşiş -->
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.5 20.5 16 16"/></symbol><!-- Qidiruv -->
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol><!-- Sozlamalar -->
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><!-- Yopiş -->
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><!-- Belgi -->
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol><!-- Yulduz -->
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><!-- Havola -->
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol><!-- Xat -->
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol><!-- Joylaşuv -->
+  <symbol id="i-shuf" viewBox="0 0 24 24"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c2 0 3.2-1.5 4.2-3.3M13.3 10.3C14.3 8.5 15.5 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol><!-- Aralaştiriş -->
+  <symbol id="i-img" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol><!-- Rasm -->
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol><!-- Bayroq (reja) -->
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><!-- Öq -->
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M21 5H8l-6 7 6 7h13zM12 9l6 6M18 9l-6 6"/></symbol><!-- Öçiriş (klaviatura) -->
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5.5 11h13v10h-13zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></symbol><!-- Qulf (maxfiy) -->
+</svg>
+
+<div class="app"><!-- Ilovaning asosiy ustuni -->
+  <header class="top"><!-- Yuqori qizil panel -->
+    <button class="brand" data-act="tab" data-tab="home">Oişa</button><!-- Nomga bosilsa boş sahifaga qaytadi -->
+    <div class="tools"><!-- Öngdagi tugmalar -->
+      <button class="pchip" id="pchip" data-act="pres" hidden aria-label="Şerigingiz holati"><span class="av"></span><span class="pdot"></span></button><!-- Şerik onlaynmi: ismining boş harfi + nuqta -->
+      <span class="locon" id="locon" hidden role="img" aria-label="Joylaşuvingiz ulaşilmoqda"><svg class="i"><use href="#i-pin"/></svg></span><!-- Joylaşuv ulaşilayotganini doim körsatib turadi -->
+      <button class="ib" data-act="search" aria-label="Qidiruv"><svg class="i"><use href="#i-search"/></svg></button><!-- Qidiruv -->
+      <button class="ib" data-act="settings" aria-label="Sozlamalar"><svg class="i"><use href="#i-set"/></svg></button><!-- Sozlamalar -->
+    </div><!-- tools tugadi -->
+  </header><!-- Panel tugadi -->
+  <main id="main"></main><!-- Bölimlar şu yerga çiziladi -->
+</div><!-- app tugadi -->
+
+<button class="fab" data-act="fab" aria-label="Yangi yozuv qöşiş"><svg class="i"><use href="#i-plus"/></svg></button><!-- Qizil "+": yagona qöşiş funksiyasini çaqiradi -->
+
+<nav class="tabs" aria-label="Bölimlar"><!-- Pastki menyu -->
+  <button data-act="tab" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span>Boş</span></button><!-- Boş sahifa -->
+  <button data-act="tab" data-tab="wishes"><svg class="i"><use href="#i-gift"/></svg><span>Xohişlar</span></button><!-- Xohişlar -->
+  <button data-act="tab" data-tab="know"><svg class="i"><use href="#i-book"/></svg><span>Biliş</span></button><!-- Mumkin/emas, sevimlilar, test -->
+  <button data-act="tab" data-tab="plans"><svg class="i"><use href="#i-cal"/></svg><span>Rejalar</span></button><!-- Rejalar va sanalar -->
+  <button data-act="tab" data-tab="us"><svg class="i"><use href="#i-heart"/></svg><span>Biz</span></button><!-- Xotiralar, xatlar, joylaşuv -->
+</nav><!-- Menyu tugadi -->
+
+<div id="sheet" class="sh" hidden><!-- Pastdan çiqadigan oyna -->
+  <div class="sh-bg" data-act="close"></div><!-- Orqa fon: bosilsa yopiladi -->
+  <div class="sh-card" role="dialog" aria-modal="true"><!-- Oyna kartasi -->
+    <button class="x" data-act="close" aria-label="Yopiş"><svg class="i"><use href="#i-x"/></svg></button><!-- Yopiş -->
+    <div id="shc"></div><!-- Oyna kontenti -->
+  </div><!-- karta tugadi -->
+</div><!-- oyna tugadi -->
+
+<div id="dlg" class="sh dlg" hidden><!-- "Ha / Yöq" oynasi -->
+  <div class="sh-bg"></div><!-- Orqa fon -->
+  <div class="dlg-card" role="alertdialog" aria-labelledby="dlgt"><!-- Karta -->
+    <p id="dlgt"></p><!-- Savol -->
+    <div class="acts"><button id="dlgn" class="ghost">Yöq</button><button id="dlgy" class="pri">Ha</button></div><!-- Tugmalar -->
+  </div><!-- karta tugadi -->
+</div><!-- tasdiqlaş tugadi -->
+
+<div id="gate"><div class="g-box"><p class="lk-w">Oişa</p><p class="g-s" id="g0">Yuklanmoqda…</p></div></div><!-- Kiriş / yuklaniş ekrani -->
+
+<div id="lock" hidden><!-- PIN-kod qulf ekrani -->
+  <div class="lk-in" id="lk-pin"><!-- PIN kiritiş qismi -->
+    <p class="lk-w">Oişa</p><!-- Nom -->
+    <p>PIN-kodni kiriting</p><!-- Körsatma -->
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><!-- 4 ta nuqta -->
+    <div class="pad3"><!-- Raqamlar -->
+      <button data-act="key" data-v="1">1</button><button data-act="key" data-v="2">2</button><button data-act="key" data-v="3">3</button><!-- 1-qator -->
+      <button data-act="key" data-v="4">4</button><button data-act="key" data-v="5">5</button><button data-act="key" data-v="6">6</button><!-- 2-qator -->
+      <button data-act="key" data-v="7">7</button><button data-act="key" data-v="8">8</button><button data-act="key" data-v="9">9</button><!-- 3-qator -->
+      <span></span><button data-act="key" data-v="0">0</button><button data-act="key" data-v="del" aria-label="Öçiriş"><svg class="i"><use href="#i-del"/></svg></button><!-- 4-qator -->
+    </div><!-- klaviatura tugadi -->
+    <button class="lk-f" data-act="forgot">PINʼni unutdim</button><!-- Unutganlar uçun -->
+  </div><!-- PIN qismi tugadi -->
+  <form class="g-box" id="lk-pw" hidden novalidate><!-- PINʼni unutganda: hisob paroli bilan tasdiqlaş -->
+    <p class="lk-w">Oişa</p><!-- Nom -->
+    <p class="g-s">PIN-kodni öçiriş uçun hisobingiz parolini kiriting.</p><!-- Körsatma -->
+    <label class="g-f"><span>Parol</span><input id="lk-pass" type="password" autocomplete="current-password"></label><!-- Parol maydoni -->
+    <p class="g-err" id="lk-err" role="alert"></p><!-- Xato matni -->
+    <button class="g-btn" type="submit">PIN-kodni öçiriş</button><!-- Tasdiqlaş -->
+    <button class="lk-f" type="button" data-act="lkback">Orqaga</button><!-- PINʼga qaytiş -->
+  </form><!-- forma tugadi -->
+</div><!-- qulf tugadi -->
+
+<div id="toast" role="status" aria-live="polite"></div><!-- Qisqa xabarlar -->
+<noscript><p style="padding:24px">Bu sayt işlaşi uçun JavaScript yoqilgan bölişi kerak.</p></noscript><!-- JavaScript öçiq bölsa -->
+
+<script>setTimeout(function () { if (!window.__oisaOk) { var g = document.getElementById('g0'); if (g) g.textContent = "Sahifa yuklanmadi. Internetni tekşirib, saytni qayta oçing."; } }, 15000);</script><!-- Zaxira: 15 soniyada kod yuklanmasa, tuşunarli xabar çiqariş -->
+
+<script type="module">
+import * as fb from './firebase.js?v=13.4.0-b2'; // Firebase kutubxonasi (saytning özidagi fayl; ?v= versiya özgarsa eski nusxa işlatilmasin)
+window.__oisaOk = true; // Kod yuklanganini bildiriş (zaxira xabar çiqmasin)
+
+{ // Butun kod alohida blokda: özgaruvçilar taşqariga çiqmasin
+
+// ================== 0. FIREBASE SOZLAMALARI ==================
+// Bu qiymatlar Firebase konsolidan olinadi. Ular maxfiy emas: maʼlumotlarni Firestore qoidalari himoya qiladi.
+const FIREBASE_CONFIG = { // Loyiha sozlamalari
+  apiKey: 'AIzaSyCEnVeBQfoHEwEWs4VMGKDcpEZBJp1m1VM', // API kaliti (loyihani taniydi, parol emas)
+  authDomain: 'oisa-070207.firebaseapp.com', // Kiriş domeni
+  projectId: 'oisa-070207', // Loyiha nomi (ID)
+  storageBucket: 'oisa-070207.firebasestorage.app', // Fayl ombori (bizda işlatilmaydi)
+  messagingSenderId: '410392965679', // Xabar yuboruvçi raqami
+  appId: '1:410392965679:web:3ac6b1e1dc7fe9c797ccda', // Ilova raqami
+  measurementId: 'G-4K2E125G0N' // Analytics raqami (saytda Analytics kodi yöq, şuning uçun işlatilmaydi)
+}; // Sozlamalar tugadi
+const EMU = ['localhost', '127.0.0.1'].includes(location.hostname); // Kompyuterda sinaş rejimi (Firebase emulyatori)
+const CFG = EMU ? { apiKey: 'demo-key', authDomain: 'demo-oisa.firebaseapp.com', projectId: 'demo-oisa', appId: 'demo' } : FIREBASE_CONFIG; // Qaysi sozlama işlatiladi
+const READY = !String(CFG.apiKey || '').startsWith('SIZNING'); // Sozlamalar kiritilganmi
+
+// ================== 1. ASOSIY SOZLAMALAR ==================
+const VERSION = '3.1'; // Ilova versiyasi
+const PINKEY = 'oisa-pin'; // PIN-kod (faqat şu telefonda) saqlanadigan kalit
+const ROLEKEY = 'oisa-role-'; // "Men kimman" eslab qolinadigan kalit boşi
+const INSTKEY = 'oisa-inst'; // "Örnatiş" eslatmasi yopilganini eslab qoliş
+const ANNKEY = 'oisa-ann-'; // Yubiley kuni yurakçalar körsatilganini eslab qoliş (kalit boşi)
+const CATS = ["Sovğalar", 'Taomlar', 'Sayohat', "Kiyim va gözallik", 'Birga qilamiz']; // Boşlanğiç xohiş bölimlari
+const MON = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']; // Oy nomlari
+const MOODS = [ // Kayfiyatlar va şerikka maslahat
+  { id: 'happy', l: 'Xursand', a: "Kayfiyati aʼlo. Birga sayrga çiqiş yoki kiçik syurpriz uçun ayni vaqt." }, // Xursand
+  { id: 'tired', l: 'Çarçagan', a: "Ortiqça savol bermang. Çoy damlab bering, tinç dam olişiga şaroit yarating." }, // Çarçagan
+  { id: 'sad', l: 'Xafa', a: "Hozir maslahat emas, tinglaş kerak. Gapini bölmay eşiting va yonida böling." }, // Xafa
+  { id: 'angry', l: 'Jahli çiqqan', a: "Bahslaşmang. Biroz vaqt bering, keyin muloyim ohangda gaplaşing." }, // Jahli çiqqan
+  { id: 'miss', l: "Soğingan", a: "Qönğiroq qiling yoki imkon bölsa kutilmaganda kelib qoling." }, // Soğingan
+  { id: 'sick', l: 'Betob', a: "Issiq şörva, dori va ğamxörlik. Kerak bölsa şifokorga borişga unday." } // Betob
+]; // MOODS tugadi
+const SUGG = [ // Sevimlilar uçun tez qöşiş takliflari
+  ["Kiyim ölçami", 'size'], ["Poyabzal ölçami", 'size'], ["Uzuk ölçami", 'size'], ["Barmoq/qöl ölçami", 'size'], // Ölçamlar
+  ['Sevimli gul', 'love'], ['Sevimli rang', 'love'], ['Sevimli atir', 'love'], ['Sevimli taom', 'love'], // Sevimlilar
+  ['Sevimli şirinlik', 'love'], ['Sevimli içimlik', 'love'], ['Sevimli film', 'love'], ["Sevimli qöşiq", 'love'] // Yana sevimlilar
+]; // SUGG tugadi
+const T = { // Yozuv turlari: nomi, ikonkasi, qaysi bölimda turişi
+  wish: { n: 'Xohiş', i: 'gift', tab: 'wishes' }, // Xohiş
+  rule: { n: 'Mumkin / mumkin emas', i: 'check', tab: 'know', sub: 'rules' }, // Qoida
+  fav: { n: "Sevimli yoki ölçam", i: 'star', tab: 'know', sub: 'favs' }, // Sevimli
+  plan: { n: 'Kelajak rejasi', i: 'flag', tab: 'plans', sub: 'plans' }, // Reja
+  date: { n: 'Muhim sana', i: 'cal', tab: 'plans', sub: 'dates' }, // Sana
+  memory: { n: 'Xotira', i: 'img', tab: 'us', sub: 'mem' }, // Xotira
+  letter: { n: 'Yopiq xat', i: 'mail', tab: 'us', sub: 'letters' } // Xat
+}; // T tugadi
+const who = () => [['b', nm('b')], ['a', nm('a')]]; // "Kim haqida" tanlovi uçun ikki ism
+const F = { // Har bir tur formasidagi maydonlar (bitta umumiy forma şu jadvaldan quriladi)
+  wish: [ // Xohiş
+    { k: 'about', t: 'seg', l: 'Kimning xohişi', o: who }, // Kimning xohişi
+    { k: 'title', t: 'text', l: 'Xohiş', req: 1, ph: 'Masalan: oq atirgullar guldastasi' }, // Nomi
+    { k: 'cat', t: 'select', l: "Bölim", o: () => st.meta.cats.map(c => [c, c]) }, // Bölimi
+    { k: 'prio', t: 'stars', l: 'Muhimligi' }, // Muhimligi (1-3 yulduz)
+    { k: 'price', t: 'text', l: 'Taxminiy narx', ph: "Masalan: 300 000 söm" }, // Narx
+    { k: 'link', t: 'url', l: "Havola (dökon yoki rasm)", ph: 'https://…' }, // Havola
+    { k: 'note', t: 'area', l: 'Izoh', ph: "Rangi, ölçami, qayerdan oliş…" }, // Izoh
+    { k: 'priv', t: 'priv', l: "Faqat men köraman" } // Maxfiylik: faqat menga körinadi
+  ], // wish tugadi
+  rule: [ // Qoida
+    { k: 'kind', t: 'seg', l: 'Turi', o: () => [['ok', 'Mumkin'], ['no', 'Mumkin emas']] }, // Turi
+    { k: 'about', t: 'seg', l: 'Kim haqida', o: who }, // Kim haqida
+    { k: 'title', t: 'text', l: 'Nima', req: 1, ph: 'Masalan: keçikib keliş' }, // Nima
+    { k: 'note', t: 'area', l: 'Izoh yoki sabab', ph: 'Nega muhim…' }, // Izoh
+    { k: 'priv', t: 'priv', l: "Faqat men köraman" } // Maxfiylik: faqat menga körinadi
+  ], // rule tugadi
+  fav: [ // Sevimli
+    { k: 'about', t: 'seg', l: 'Kim haqida', o: who }, // Kim haqida
+    { k: 'group', t: 'seg', l: 'Turi', o: () => [['size', "Ölçam"], ['love', 'Sevimli']] }, // Turi
+    { k: 'label', t: 'text', l: 'Nomi', req: 1, ph: "Masalan: uzuk ölçami" }, // Nomi
+    { k: 'value', t: 'text', l: 'Qiymati', req: 1, ph: 'Masalan: 16,5' }, // Qiymati
+    { k: 'priv', t: 'priv', l: "Faqat men köraman" } // Maxfiylik: faqat menga körinadi
+  ], // fav tugadi
+  plan: [ // Reja
+    { k: 'title', t: 'text', l: 'Reja', req: 1, ph: "Masalan: dengiz böyida dam oliş" }, // Reja
+    { k: 'when', t: 'text', l: 'Qaçon', ph: '2027-yil yozi' }, // Muddati
+    { k: 'status', t: 'seg', l: 'Holati', o: () => [['todo', 'Rejada'], ['doing', 'Jarayonda'], ['done', 'Bajarildi']] }, // Holati
+    { k: 'note', t: 'area', l: 'Tafsilotlar', ph: 'Qanday amalga oşiramiz…' }, // Tafsilot
+    { k: 'priv', t: 'priv', l: "Faqat men köraman" } // Maxfiylik: faqat menga körinadi
+  ], // plan tugadi
+  date: [ // Sana
+    { k: 'title', t: 'text', l: 'Nomi', req: 1, ph: 'Masalan: tanişgan kunimiz' }, // Nomi
+    { k: 'date', t: 'date', l: 'Sana', req: 1 }, // Sana
+    { k: 'yearly', t: 'check', l: 'Har yili takrorlanadi' }, // Har yili
+    { k: 'priv', t: 'priv', l: "Faqat men köraman" } // Maxfiylik: faqat menga körinadi
+  ], // date tugadi
+  memory: [ // Xotira
+    { k: 'title', t: 'text', l: 'Sarlavha', req: 1, ph: 'Masalan: birinçi qor' }, // Sarlavha
+    { k: 'date', t: 'date', l: 'Sana' }, // Sana
+    { k: 'text', t: 'area', l: "Nima bölgan edi", ph: 'Şu kunni eslab yozing…' }, // Matn
+    { k: 'photos', t: 'photos', l: 'Rasmlar (3 tagaça)' }, // Rasmlar
+    { k: 'priv', t: 'priv', l: "Faqat men köraman" } // Maxfiylik: faqat menga körinadi
+  ], // memory tugadi
+  letter: [ // Xat
+    { k: 'title', t: 'text', l: 'Qaçon oçilsin', req: 1, ph: "Masalan: xafa bölganingda oç" }, // Sarlavha
+    { k: 'text', t: 'area', l: 'Xat matni', req: 1, ph: 'Yuragingizdagini yozing…' } // Matn
+  ] // letter tugadi
+}; // F tugadi
+
+// ================== 2. YORDAMÇI FUNKSIYALAR ==================
+const $ = (s, r = document) => r.querySelector(s); // Bitta elementni topiş
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); // Matnni xavfsiz qiliş
+const ic = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`; // Ikonka çiziş
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8); // Noyob ID
+const nm = w => st.meta.names[w] || (w === 'a' ? 'Yigit' : 'Oişa'); // Ism: 'a' yigit, 'b' qiz
+const other = w => (w === 'a' ? 'b' : 'a'); // Şerigini topiş
+const items = t => st.items.filter(i => i.type === t); // Bitta turdagi yozuvlar
+const today = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; }; // Bugun (soat 00:00)
+const okDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || ''); // Sana töğri körinişdami
+const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); }; // "2025-02-14" ni sanaga aylantiriş
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // Sanani "YYYY-MM-DD" körinişiga
+const diff = d => Math.round((d - today()) / 864e5); // Bugundan neça kun farq
+const fmt = (s, yr = true) => { if (!okDate(s)) return ''; const d = pd(s); return `${d.getDate()}-${MON[d.getMonth()]}${yr ? ', ' + d.getFullYear() : ''}`; }; // "14-fevral, 2025"
+const dayN = Math.floor(today().getTime() / 864e5); // Bugungi kun raqami
+const pickDay = (a, s = 0) => (a.length ? a[(dayN + s) % a.length] : null); // Har kuni bitta element (kun davomida özgarmaydi)
+const safeUrl = u => (/^https:\/\//i.test(u || '') ? u : ''); // Faqat xavfsiz https havolalar
+const safeImg = p => (/^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(p || '') ? p : ''); // Faqat haqiqiy rasmlar
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'havola'; } }; // Havoladan sayt nomi
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; // Ilova sifatida oçilganmi
+const norm = v => String(v ?? '').toLowerCase().replace(/[‘’ʻʼ`]/g, "'").replace(/o'/g, 'ö').replace(/g'/g, 'ğ').replace(/sh/g, 'ş').replace(/ch/g, 'ç'); // Qidirish uçun: eski (oʻ, gʻ, sh, ch) va yangi (ö, ğ, ş, ç) yozuvni bir xil qilish
+
+function ago(ms) { // "5 daqiqa oldin" kabi matn
+  const s = (Date.now() - (Number(ms) || 0)) / 1000; // Ötgan soniyalar
+  if (s < 60) return 'hozirgina'; // 1 daqiqadan kam
+  if (s < 3600) return `${Math.floor(s / 60)} daqiqa oldin`; // 1 soatdan kam
+  if (s < 86400) return `${Math.floor(s / 3600)} soat oldin`; // 1 kundan kam
+  const d = Math.floor(s / 86400); // Kunlar
+  return d < 30 ? `${d} kun oldin` : fmt(iso(new Date(Number(ms)))); // 30 kundan köp bölsa sana
+} // ago tugadi
+function nextOcc(it) { // Sana keyingi marta qaçon kelişi
+  const d = pd(it.date); // Asl sana
+  if (!it.yearly) return d; // Takrorlanmasa, özi
+  const t = today(); // Bugun
+  let n = new Date(t.getFullYear(), d.getMonth(), d.getDate()); // Şu yilgi sana
+  if (n < t) n = new Date(t.getFullYear() + 1, d.getMonth(), d.getDate()); // Ötgan bölsa, keyingi yil
+  return n; // Natija
+} // nextOcc tugadi
+const WD = ['yakşanba', 'duşanba', 'seşanba', 'çorşanba', 'payşanba', 'juma', 'şanba']; // Hafta kunlari (0 = yakşanba)
+const addMon = (s, k) => { const y = s.getFullYear(), m = s.getMonth() + k; return new Date(y, m, Math.min(s.getDate(), new Date(y, m + 1, 0).getDate())); }; // Sanaga k oy qöşiş (31-yanvar + 1 oy = fevralning oxirgi kuni)
+function annList(s) { // YUBILEYLAR: tanişgan kundan boşlab, bugundan 12 yil oldinga qadar
+  const t = today(), lim = new Date(t.getFullYear() + 12, t.getMonth(), t.getDate()), out = []; // Bugun, çegara, natija
+  const plus = n => new Date(s.getFullYear(), s.getMonth(), s.getDate() + n); // Tanişgan kunga n kun qöşiş
+  const add = (d, k, n) => { if (d > s && d <= lim) out.push({ d, k, n }); }; // Çegara içidagi yubileyni qöşiş
+  for (let n = 100; plus(n) <= lim; n += n < 1000 ? 100 : 500) add(plus(n), 'k', n); // 100, 200 … 1000 kun, keyin har 500 kunda
+  for (let r = 1; r <= 9; r++) add(plus(1111 * r), 'k', 1111 * r); // Çiroyli sonlar: 1111, 2222 … 9999 kun
+  for (let m = 1; m <= 11; m++) add(addMon(s, m), 'o', m); // Birinçi yilda har oy
+  for (let y = 1; addMon(s, 12 * y) <= lim; y++) add(addMon(s, 12 * y), 'y', y); // Har yili
+  return out.sort((a, b) => a.d - b.d); // Sana börlab tartiblaş
+} // annList tugadi
+const annT = x => `${x.n} ${{ k: 'kun', o: 'oy', y: 'yil' }[x.k]}`; // Yubiley nomi: "100 kun", "3 oy", "1 yil"
+const leftT = n => (n === 0 ? 'bugun' : n === 1 ? 'ertaga' : `${n} kundan keyin`); // "ertaga", "60 kundan keyin"
+function annNow() { // Bugungi, keyingi va ötgan yubileylar
+  if (!okDate(st.meta.start)) return null; // Tanişgan kun kiritilmagan
+  const s = pd(st.meta.start); if (diff(s) > 0) return null; // Kelajakdagi sana (xato kiritilgan) bölsa hisoblanmaydi
+  const l = annList(s).map(x => ({ ...x, left: diff(x.d) })); // Har biriga "neça kun qoldi"
+  return { s, up: l.filter(x => x.left >= 0), past: l.filter(x => x.left < 0).reverse(), now: l.filter(x => x.left === 0) }; // Kelayotganlar, ötganlar (eng yangisi oldin), bugungilar
+} // annNow tugadi
+function together(s) { // Birga ötgan vaqt: "2 yil 10 oy 1 kun"
+  const t = today(); let k = (t.getFullYear() - s.getFullYear()) * 12 + t.getMonth() - s.getMonth(); // Taxminiy oylar soni
+  if (addMon(s, k) > t) k--; // Oxirgi oy hali tölmagan bölsa
+  const d = -diff(addMon(s, k)), y = Math.floor(k / 12), m = k % 12; // Qolgan kunlar, yillar va oylar
+  return [y && `${y} yil`, m && `${m} oy`, d && `${d} kun`].filter(Boolean).join(' ') || 'bugun boşlandi'; // Böş qismlarsiz matn
+} // together tugadi
+function km(a, b) { // Ikki nuqta orasidagi masofa (km), Haversine formulasi
+  const R = 6371, r = x => (x * Math.PI) / 180; // Yer radiusi; gradus → radian
+  const dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); // Farqlar
+  const s = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; // Formula
+  return 2 * R * Math.asin(Math.sqrt(s)); // Masofa
+} // km tugadi
+const kmTxt = d => (d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1).replace('.', ',')} km`); // Masofani yoziş
+function shuffle(a) { // Massivni aralaştiriş (Fisher–Yates)
+  const b = a.slice(); // Nusxa
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } // Almaştiriş
+  return b; // Natija
+} // shuffle tugadi
+async function hash(s) { // PIN-kodni şifrlaş (asl raqam saqlanmaydi)
+  try { // Zamonaviy usul
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('oisa:' + s)); // SHA-256
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); // Matnga aylantiriş
+  } catch (e) { // Eski brauzer
+    let x = 7; for (const c of 'oisa:' + s) x = (x * 31 + c.charCodeAt(0)) | 0; return 'h' + x; // Oddiy xeş
+  } // try tugadi
+} // hash tugadi
+const mem = {}; // localStorage işlamasa, vaqtinçalik xotira
+const ls = { // Telefon xotirasi (faqat PIN va kiçik sozlamalar uçun)
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] ?? null; } }, // Öqiş
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }, // Yoziş
+  del(k) { try { localStorage.removeItem(k); } catch (e) { } delete mem[k]; } // Öçiriş
+}; // ls tugadi
+
+// ================== 3. HOLAT (STATE) ==================
+const blankMeta = () => ({ names: { a: 'Yigit', b: 'Oişa' }, start: '', cats: CATS.slice() }); // Boşlanğiç umumiy sozlamalar
+let st = { meta: blankMeta(), items: [], moods: {}, loc: {}, quiz: null, marks: {}, pres: {} }; // Barça maʼlumotlar (bazadan keladi)
+let shItems = [], myItems = []; // Umumiy va faqat özimga körinadigan yozuvlar (alohida keladi, keyin birlaştiriladi)
+const fx = {}; // Bir martalik animatsiya belgilari
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches; // Telefonda "harakatni kamaytiriş" yoqilganmi
+let me = null, user = null, unsubs = []; // Men kimman ('a'/'b'), kirgan hisob, kuzatuvlar röyxati
+const ui = { tab: 'home', know: 'rules', plans: 'plans', us: 'mem', cat: 'all', wf: 'open', about: 'b', quiz: null, pick: null }; // Ekran holati
+let form = null; // Oçiq forma
+const phCache = new Map(); // Yuklangan rasmlar xotirasi
+let online = navigator.onLine; // Internet bormi
+let installEvt = null; // Androidʼda "Örnatiş" oynasi uçun hodisa
+
+// ================== 4. FIREBASEʼNI IŞGA TUŞIRIŞ ==================
+let auth = null, db = null; // Kiriş va baza obyektlari
+if (READY) { // Sozlamalar bölsa
+  const app = fb.initializeApp(CFG); // Firebase ilovasini yaratiş
+  auth = fb.initializeAuth(app, { persistence: [fb.indexedDBLocalPersistence, fb.browserLocalPersistence] }); // Kiriş holatini telefonda eslab qoliş
+  db = fb.initializeFirestore(app, { localCache: fb.persistentLocalCache({ tabManager: fb.persistentMultipleTabManager() }), ignoreUndefinedProperties: true }); // Baza + internetsiz işlaş uçun telefondagi nusxa
+  if (EMU) { fb.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); fb.connectFirestoreEmulator(db, '127.0.0.1', 8080); } // Sinov rejimida kompyuterdagi emulyatorga ulaniş
+} // if tugadi
+
+// ================== 5. SAQLAŞ QATLAMI (Firebase) ==================
+// 1-bosqiçdagi localStorage örniga endi hammasi Firestoreʼga yoziladi. Internet yöq bölsa ham yozuv darhol körinadi va keyin yuboriladi.
+const ref = (c, id) => fb.doc(db, c, id); // Umumiy hujjat manzili (ikkalangiz körasiz)
+const own = (c, id) => fb.doc(db, 'users', user.uid, c, id); // Şaxsiy hujjat manzili: users/{men}/... (faqat özim köraman)
+const iRef = (id, priv) => (priv ? own('items', id) : ref('items', id)); // Yozuv qayerda turadi: maxfiy yoki umumiy joyda
+const pRef = (id, priv) => (priv ? own('photos', id) : ref('photos', id)); // Rasm qayerda turadi
+function errMsg(e) { // Baza xatolarini tuşunarli qiliş
+  const c = String(e?.code || ''); // Xato kodi
+  if (c.includes('permission-denied')) return "Ruxsat yöq. Firestore qoidalarini tekşiring."; // Ruxsat yöq
+  if (c.includes('resource-exhausted')) return "Bugungi bepul limit tugadi. Ertaga qayta urinib köring."; // Limit
+  if (c.includes('not-found')) return "Bu yozuv allaqaçon öçirilgan."; // Topilmadi
+  if (c.includes('unavailable')) return "Server bilan aloqa yöq. Keyinroq yuboriladi."; // Aloqa yöq
+  return "Saqlab bölmadi (" + (c || e?.message || 'xato') + ')'; // Boşqa xato
+} // errMsg tugadi
+const w = p => { p.catch(e => { console.error(e); toast(errMsg(e)); }); }; // Yozişni kutmasdan yuboriş, xato bölsa xabar beriş
+const quiet = p => { p.catch(e => console.warn(e)); }; // Jim yoziş: xato bölsa faqat konsolga (onlayn holat uçun)
+const DB = { // Baza bilan işlaş funksiyalari
+  put: (id, data, priv) => w(fb.setDoc(iRef(id, priv), data)), // Yangi yozuv
+  upd: (id, patch, priv) => w(fb.updateDoc(iRef(id, priv), patch)), // Yozuvni yangilaş
+  del: (id, priv) => w(fb.deleteDoc(iRef(id, priv))), // Yozuvni öçiriş
+  meta: patch => w(fb.setDoc(ref('meta', 'main'), patch, { merge: true })), // Umumiy sozlamalar (ismlar, sana, bölimlar)
+  mood: v => w(v ? fb.setDoc(ref('moods', me), v) : fb.deleteDoc(ref('moods', me))), // Kayfiyatim
+  loc: v => w(fb.setDoc(ref('loc', me), v)), // Joylaşuvim
+  quiz: v => w(fb.setDoc(own('data', 'quiz'), v)), // Test natijam (faqat özimga)
+  mark: (id, on) => w(on ? fb.setDoc(own('marks', id), { at: Date.now() }) : fb.deleteDoc(own('marks', id))), // "Men sovğa qilaman" belgisi (faqat özimga)
+  pres: on => quiet(fb.setDoc(ref('presence', me), { on, at: fb.serverTimestamp() })), // Onlayn holatim (vaqt serverdan olinadi)
+  photoAdd(d, priv) { const id = 'p' + uid(); w(fb.setDoc(pRef(id, priv), { d, by: me, at: Date.now() })); phCache.set(id, d); return id; }, // Rasm qöşiş (ID darhol qaytadi)
+  photoDel(id, priv) { if (!/^[\w-]+$/.test(id)) return; phCache.delete(id); w(fb.deleteDoc(pRef(id, priv))); } // Rasmni öçiriş
+}; // DB tugadi
+
+async function photoGet(id, priv) { // Rasmni oliş: avval telefondagi nusxadan, bölmasa serverdan
+  if (phCache.has(id)) return phCache.get(id); // Xotirada bor
+  if (!/^[\w-]+$/.test(id || '')) return ''; // Notöğri ID
+  const r = pRef(id, !!priv); let s = null; // Manzil va hujjat
+  try { s = await fb.getDocFromCache(r); } catch (e) { s = null; } // Telefondagi nusxa
+  if (!s || !s.exists()) { try { s = await fb.getDoc(r); } catch (e) { return ''; } } // Serverdan
+  const d = s && s.exists() ? safeImg(s.data().d) : ''; // Rasm matni
+  if (d) phCache.set(id, d); // Xotiraga qöyiş
+  return d; // Natija
+} // photoGet tugadi
+
+async function movePhoto(id, from, to) { // Rasmni maxfiy va umumiy joy orasida köçiriş
+  const d = phCache.get(id) || await photoGet(id, from); if (!d) return; // Rasmni oliş (xotirada bölsa darhol, yozuvlar tartibi buzilmasin)
+  w(fb.setDoc(pRef(id, to), { d, by: me, at: Date.now() })); // Yangi joyga yoziş
+  w(fb.deleteDoc(pRef(id, from))); // Eski joydan öçiriş
+} // movePhoto tugadi
+
+// YAGONA QÖŞIŞ FUNKSIYASI: istalgan bölimga yangi yozuv qöşadi yoki mavjudini yangilaydi
+function saveEntry(type, data, id) { // type: tur, data: maydonlar, id: tahrirlaşda yozuv IDʼsi
+  const now = Date.now(); // Hozirgi vaqt
+  const { priv: p, ...rest } = data, priv = !!p; // "Faqat men köraman" belgisi alohida olinadi
+  const cur = id ? st.items.find(i => i.id === id) : null; // Tahrirlanayotgan yozuv
+  if (cur && !!cur.priv !== priv) { // Maxfiylik özgargan: yozuvni boşqa joyga köçiriş
+    const { id: _id, priv: _pv, ...old } = cur; // Eski maydonlar (ID va belgisiz)
+    const b = fb.writeBatch(db); // Ikki amalni birga bajariş
+    b.set(iRef(id, priv), { ...old, ...rest, upd: now }); // Yangi joyga yoziş
+    b.delete(iRef(id, !priv)); // Eski joydan öçiriş
+    w(b.commit()); // Yuboriş
+  } else if (cur) DB.upd(id, { ...rest, upd: now }, priv); // Oddiy tahrirlaş
+  else DB.put(uid(), { type, by: me, at: now, upd: now, ...rest }, priv); // Yangi yozuv: kim va qaçon qöşgani bilan
+} // saveEntry tugadi
+
+function removeEntry(id) { // Yozuvni (va uning rasmlarini) öçiriş
+  const it = st.items.find(i => i.id === id); if (!it) return; // Yozuvni topiş
+  (Array.isArray(it.photos) ? it.photos : []).forEach(p => DB.photoDel(String(p), !!it.priv)); // Rasmlarini öçiriş
+  if (st.marks[id]) DB.mark(id, false); // Sovğa belgisini ham olib taşlaş
+  DB.del(id, !!it.priv); // Özini öçiriş
+} // removeEntry tugadi
+
+function normMeta(x = {}) { // Bazadan kelgan umumiy sozlamalarni tekşiriş
+  const b = blankMeta(), n = x.names && typeof x.names === 'object' ? x.names : {}; // Standart qiymatlar va ismlar
+  const cats = Array.isArray(x.cats) ? x.cats.filter(c => typeof c === 'string' && c) : []; // Bölimlar
+  return { names: { a: String(n.a || b.names.a), b: String(n.b || b.names.b) }, start: okDate(x.start) ? x.start : '', cats: cats.length ? cats : b.cats }; // Natija
+} // normMeta tugadi
+
+let raf = 0; // Çiziş navbati
+const later = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); }; // Bir neçta özgarişni bitta çizişga yiğiş
+let hinted = false; // "Qoidalarni yangilang" xabari faqat bir marta çiqsin
+const hint = e => { console.warn(e); if (!hinted && String(e?.code).includes('permission-denied')) { hinted = true; toast('Firestore qoidalari eskirgan. Yangi qoidalarni joylang.'); } }; // Qöşimça kuzatuvlardagi xato
+function listen() { // Bazadagi özgarişlarni real vaqtda kuzatiş
+  const err = e => { console.error(e); if (String(e.code).includes('permission-denied')) gateDenied(); }; // Asosiy kuzatuv xatosi
+  const map = (s, o = {}) => { s.forEach(d => { o[d.id] = d.data(); }); return o; }; // Kolleksiyani obyektga aylantiriş
+  const merge = () => { st.items = [...shItems, ...myItems].filter(i => T[i.type]); later(); }; // Umumiy va maxfiy yozuvlarni birlaştiriş
+  const ms = v => (typeof v?.toMillis === 'function' ? v.toMillis() : Number(v) || 0); // Server vaqtini millisekundga aylantiriş
+  unsubs = [ // Barça kuzatuvlar
+    fb.onSnapshot(fb.collection(db, 'items'), s => { shItems = s.docs.map(d => ({ ...d.data(), id: d.id, priv: false })); merge(); }, err), // Umumiy yozuvlar
+    fb.onSnapshot(fb.collection(db, 'users', user.uid, 'items'), s => { myItems = s.docs.map(d => ({ ...d.data(), id: d.id, priv: true })); merge(); }, hint), // Faqat menga körinadigan yozuvlar
+    fb.onSnapshot(fb.collection(db, 'users', user.uid, 'marks'), s => { st.marks = map(s); later(); }, hint), // "Men sovğa qilaman" belgilari
+    fb.onSnapshot(own('data', 'quiz'), s => { st.quiz = s.exists() ? s.data() : null; later(); }, hint), // Test natijam
+    fb.onSnapshot(ref('meta', 'main'), s => { if (s.exists()) st.meta = normMeta(s.data()); else if (!s.metadata.fromCache) DB.meta(blankMeta()); later(); }, err), // Umumiy sozlamalar (birinçi marta yaratiladi)
+    fb.onSnapshot(fb.collection(db, 'moods'), s => { st.moods = map(s); later(); }, err), // Kayfiyatlar
+    fb.onSnapshot(fb.collection(db, 'loc'), s => { st.loc = map(s); later(); autoLoc(); }, err), // Joylaşuvlar
+    fb.onSnapshot(fb.collection(db, 'presence'), s => { const o = {}; s.forEach(d => { const x = d.data({ serverTimestamps: 'estimate' }); o[d.id] = { on: !!x.on, at: ms(x.at) }; }); st.pres = o; presUI(); }, hint) // Onlayn holatlar (butun ekran qayta çizilmaydi)
+  ]; // röyxat tugadi
+} // listen tugadi
+function unlisten() { unsubs.forEach(u => u()); unsubs = []; } // Kuzatuvlarni töxtatiş
+
+// ================== 6. KIRIŞ (AUTH) VA ROL ==================
+function gate(html) { const g = $('#gate'); clearTimeout(g._t); g.classList.remove('out'); g.innerHTML = html; g.hidden = false; document.body.style.overflow = 'hidden'; } // Kiriş ekranini körsatiş
+function fadeHide(el, cb) { // Ekranni asta yöqotib, keyin yaşiriş
+  clearTimeout(el._t); el.classList.add('out'); // Yöqoliş animatsiyasini boşlaş
+  el._t = setTimeout(() => { el.hidden = true; el.classList.remove('out'); if (cb) cb(); }, reduced() ? 0 : 280); // Animatsiya tugagaç yaşiriş
+} // fadeHide tugadi
+const gWord = '<p class="lk-w">Oişa</p>'; // Katta nom
+function gateMsg(t, retry) { gate(`<div class="g-box">${gWord}<p class="g-s">${esc(t)}</p>${retry ? '<button class="g-btn" data-act="reload">Qayta uriniş</button>' : ''}</div>`); } // Oddiy xabar
+function gateConfig() { gate(`<div class="g-box">${gWord}<p class="g-t">Firebase hali ulanmagan</p><p class="g-s">Sayt tayyor. Firebase sozlamalari kiritilgaç, bu yerda kiriş oynasi paydo böladi.</p></div>`); } // Sozlamalar yöq
+
+function authMsg(e) { // Kiriş xatolarini tuşunarli qiliş
+  const c = String(e?.code || ''); // Xato kodi
+  if (/invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login/.test(c)) return "Email yoki parol notöğri."; // Notöğri maʼlumot
+  if (c.includes('too-many-requests')) return "Juda köp uriniş böldi. Birozdan keyin qayta urinib köring."; // Köp uriniş
+  if (c.includes('network-request-failed')) return "Internet aloqasi yöq."; // Internet yöq
+  if (c.includes('user-disabled')) return "Bu hisob öçirib qöyilgan."; // Hisob öçirilgan
+  if (c.includes('missing-password')) return 'Parolni kiriting.'; // Parol yöq
+  return "Bölmadi (" + (c || 'xato') + ')'; // Boşqa xato
+} // authMsg tugadi
+
+function gateLogin() { // Kiriş oynasi
+  gate(`<form class="g-box" id="login" novalidate>${gWord}<p class="g-s">Ikkimizning daftarimiz</p>
+    <label class="g-f"><span>Email</span><input id="l-email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+    <label class="g-f"><span>Parol</span><input id="l-pass" type="password" autocomplete="current-password"></label>
+    <p class="g-err" id="l-err" role="alert"></p>
+    <button class="g-btn" type="submit" id="l-btn">Kiriş</button>
+    <button class="lk-f" type="button" data-act="reset">Parolni unutdim</button></form>`); // Forma HTML
+  $('#login').addEventListener('submit', async e => { // "Kiriş" bosilganda
+    e.preventDefault(); // Sahifa qayta yuklanmasin
+    const em = $('#l-email').value.trim(), pw = $('#l-pass').value; // Email va parol
+    if (!em || !pw) { $('#l-err').textContent = 'Email va parolni kiriting.'; return; } // Böş bölsa
+    $('#l-btn').disabled = true; $('#l-err').textContent = ''; // Tugmani vaqtinça öçiriş
+    try { await fb.signInWithEmailAndPassword(auth, em, pw); } // Kirişga uriniş (muvaffaqiyatda onAuthStateChanged işlaydi)
+    catch (err) { $('#l-err').textContent = authMsg(err); $('#l-btn').disabled = false; } // Xato xabari
+  }); // submit tugadi
+} // gateLogin tugadi
+
+async function gateRole() { // "Siz kimsiz?" oynasi (faqat birinçi kirişda)
+  const taken = {}; let names = blankMeta().names; // Band rollar va ismlar
+  try { (await fb.getDocs(fb.collection(db, 'members'))).forEach(d => { if (d.id !== user.uid) taken[d.data().role] = true; }); } // Kim qaysi rolni olgan
+  catch (e) { if (String(e.code).includes('permission-denied')) return gateDenied(); } // Ruxsat yöq bölsa
+  try { const m = await fb.getDoc(ref('meta', 'main')); if (m.exists()) names = normMeta(m.data()).names; } catch (e) { } // Ismlarni oliş
+  const btn = r => `<button class="g-btn" data-act="role" data-v="${r}"${taken[r] ? ' disabled' : ''}>${esc(names[r])}${taken[r] ? ' (band)' : ''}</button>`; // Rol tugmasi
+  gate(`<div class="g-box">${gWord}<p class="g-t">Siz kimsiz?</p><p class="g-s">Bu faqat bir marta söraladi. Ismlarni keyin sozlamalarda özgartiriş mumkin.</p><div class="g-roles">${btn('a')}${btn('b')}</div><button class="lk-f" data-act="logout">Boşqa hisob bilan kiriş</button></div>`); // Oyna HTML
+} // gateRole tugadi
+
+function gateDenied() { // Ruxsat yöq oynasi
+  unlisten(); stopBeat(); // Kuzatuvlarni va "onlayn" belgisini töxtatiş
+  gate(`<div class="g-box">${gWord}<p class="g-t">Ruxsat berilmagan</p><p class="g-s">${esc(user?.email || '')} hisobiga bu daftarni oçiş ruxsati yöq. Firestore qoidalarida emailingiz töğri yozilganini tekşiring.</p><button class="g-btn" data-act="logout">Boşqa hisob bilan kiriş</button></div>`); // Oyna HTML
+} // gateDenied tugadi
+
+function enter() { // Ilovaga kiriş (rol aniq bölgaç)
+  unlisten(); listen(); // Kuzatuvlarni yangidan boşlaş
+  fadeHide($('#gate'), () => { if ($('#sheet').hidden) document.body.style.overflow = ''; }); // Kiriş ekranini asta yopiş
+  render(); startBeat(); // Çiziş va "onlayn" belgisini yoqiş
+} // enter tugadi
+
+async function checkMember(first) { // Bazadan "men kimman"ni tekşiriş
+  try { // Urinib köriş
+    const s = await fb.getDoc(ref('members', user.uid)); // Aʼzolik hujjati
+    const r = s.exists() ? s.data().role : null; // Rol
+    if (r === 'a' || r === 'b') { if (r !== me) { me = r; ls.set(ROLEKEY + user.uid, r); enter(); } return; } // Rol bor
+    if (me && !s.metadata.fromCache) { w(fb.setDoc(ref('members', user.uid), { role: me, email: user.email || '', at: Date.now() })); return; } // Rol telefonda bor, bazada yöq: tiklaş
+    if (first) gateRole(); // Birinçi kiriş: rol söraş
+  } catch (e) { // Xato
+    if (String(e.code).includes('permission-denied')) gateDenied(); // Ruxsat yöq
+    else if (first) gateMsg("Server bilan boğlanib bölmadi. Internetni tekşiring.", true); // Aloqa yöq
+  } // try tugadi
+} // checkMember tugadi
+
+function boot() { // Ilovani işga tuşiriş
+  if (!READY) { gateConfig(); return; } // Sozlamalar yöq
+  fb.onAuthStateChanged(auth, u => { // Kiriş holati özgarganda
+    unlisten(); stopWatch(); stopBeat(); user = u; me = null; $('#pchip').hidden = true; // Avvalgi holatni tozalaş
+    if (!u) { gateLogin(); return; } // Kirmagan: kiriş oynasi
+    const cached = ls.get(ROLEKEY + u.uid); // Telefonda eslab qolingan rol
+    if (cached === 'a' || cached === 'b') { me = cached; enter(); checkMember(false); return; } // Tez kiriş (internetsiz ham)
+    gateMsg('Tekşirilmoqda…'); checkMember(true); // Birinçi marta: bazadan tekşiriş
+  }); // onAuthStateChanged tugadi
+} // boot tugadi
+
+async function logout() { // Hisobdan çiqiş
+  try { if (me && st.loc[me]?.on) { stopWatch(); await Promise.race([fb.setDoc(ref('loc', me), { on: false, at: Date.now() }), new Promise(r => setTimeout(r, 4000))]); } } catch (e) { } // Joylaşuv ulaşişni öçiriş
+  stopBeat(); try { if (me) await Promise.race([fb.setDoc(ref('presence', me), { on: false, at: fb.serverTimestamp() }), new Promise(r => setTimeout(r, 3000))]); } catch (e) { } // "Oflayn" deb belgilaş
+  ls.del(PINKEY); if (user) ls.del(ROLEKEY + user.uid); // PIN va rolni unutiş
+  unlisten(); closeSheet(); gateMsg('Çiqilmoqda…'); // Ekranni yopiş
+  try { await fb.signOut(auth); } catch (e) { } // Hisobdan çiqiş
+  try { await fb.terminate(db); await fb.clearIndexedDbPersistence(db); } catch (e) { } // Telefondagi nusxani tozalaş
+  location.reload(); // Sahifani qayta oçiş
+} // logout tugadi
+
+// ================== 7. EKRANLAR ==================
+const offNote = () => (online ? '' : `<div class="note"><span>Internet yöq. Özgarişlar telefonda saqlanadi va internet kelganda yuboriladi.</span></div>`); // Internetsiz rejim xabari
+const instNote = () => (!standalone() && !ls.get(INSTKEY) ? `<div class="note"><span>Oişani telefoningiz boş ekraniga qöşing</span><span style="display:flex;gap:2px"><button data-act="insthelp">Qanday?</button><button data-act="instx" aria-label="Yopiş">${ic('x')}</button></span></div>` : ''); // Örnatiş eslatmasi
+const segBtns = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button data-act="set" data-k="${key}" data-v="${v}" aria-pressed="${ui[key] === v}">${esc(l)}</button>`).join('')}</div>`; // Segment tugmalari
+const aboutSeg = () => segBtns('about', who()); // "Kim haqida" segmenti
+const byLine = it => `<p class="by">${esc(nm(it.by))} qöşdi · ${ago(it.at)}</p>`; // "Kim qöşdi"
+const lockB = () => `<span class="lockb">${ic('lock')} Faqat siz</span>`; // "Buni faqat siz körasiz" belgisi
+const lk = x => (x.priv ? ' ' + lockB() : ''); // Maxfiy yozuv bölsa belgini qöşiş
+const empty = (txt, type, btn) => `<div class="empty"><p>${txt}</p>${type ? `<button class="pri" data-act="add" data-type="${type}">${btn}</button>` : ''}</div>`; // Böş holat
+
+function annLine(an) { // Boş sahifadagi yubiley qatori (qizil blok ostida)
+  if (an.now.length) return `<button class="ann on" data-act="ann">${ic('star')}<span>Bugun — <b>${an.now.map(annT).join(' va ')}</b>!</span></button>`; // Bugun yubiley
+  const x = an.up[0]; // Eng yaqin yubiley
+  return x ? `<button class="ann" data-act="ann">${ic('star')}<span>Keyingi yubiley: <b>${annT(x)}</b> · ${leftT(x.left)}</span></button>` : ''; // Keyingisi
+} // annLine tugadi
+
+const V = {}; // Ekranlar töplami
+
+V.home = () => { // BOŞ SAHIFA
+  const p = other(me), d0 = okDate(st.meta.start) ? -diff(pd(st.meta.start)) : null, days = d0 !== null && d0 >= 0 ? d0 : null; // Şerik va birga ötgan kunlar (kelajakdagi sana hisoblanmaydi)
+  const an = annNow(); // Yubileylar
+  const pm = st.moods[p], mm = st.moods[me]; // Kayfiyatlar
+  const mood = pm ? MOODS.find(m => m.id === pm.m) : null; // Şerik kayfiyati
+  const ok = items('rule').filter(r => r.about === p && r.kind === 'ok'); // Şerikka yoqadiganlar
+  const no = items('rule').filter(r => r.about === p && r.kind === 'no'); // Şerikka yoqmaydiganlar
+  const up = items('date').filter(it => okDate(it.date)).map(it => ({ it, n: diff(nextOcc(it)) })).filter(x => x.n >= 0).sort((a, b) => a.n - b.n).slice(0, 3); // Eng yaqin 3 ta sana
+  const sealed = items('letter').filter(l => l.to === me && !l.opened).length; // Yopiq xatlar soni
+  const pk = ui.pick ? st.items.find(i => i.id === ui.pick) : null; // Tanlangan ğoya
+  return `
+  <section class="hero">
+    <div>
+      <p class="kick">Ikkimizning daftarimiz</p>
+      <h1 class="word">Oişa</h1>
+      <p class="days">${days !== null ? `<b>${days}</b>kun birgamiz` : `<button data-act="settings">Tanişgan kuningizni kiriting</button>`}</p>
+      <p class="pres" data-pres>${presInner()}</p>
+    </div>
+    <svg class="rings" viewBox="0 0 200 150" aria-hidden="true">
+      <circle cx="122" cy="88" r="44" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="5"/>
+      <circle cx="78" cy="88" r="44" fill="none" stroke="#fff" stroke-width="5"/>
+      <path d="M122 44 A44 44 0 0 0 100 49.9" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="5"/>
+      <path d="M78 26 86 36 78 46 70 36z" fill="#fff"/>
+      <path class="sp" d="M150 22v10M145 27h10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="sp sp2" d="M168 50v6M165 53h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    ${an ? annLine(an) : ''}
+  </section>
+  ${instNote()}
+  ${an && an.now.length ? `<section class="blk" style="padding-bottom:0"><div class="annc">
+    <p class="lbl">Bugun yubiley</p>
+    <p class="big">${an.now.map(annT).join(' va ')} birgamiz</p>
+    <p>Tabriklaymiz! Bu kunni nişonlang: bir-biringizga xat yozing yoki birga biror xohişni bajaring.</p>
+    <div class="acts l"><button class="pri" data-act="add" data-type="letter">${ic('mail')} Xat yoziş</button><button class="ghost" data-act="ann">Barça yubileylar</button></div>
+  </div></section>` : ''}
+  ${sealed ?`<div class="blk" style="padding-bottom:0"><button class="letter-n" data-act="go" data-tab="us" data-k="us" data-v="letters">${ic('mail')}<span style="flex:1">Sizga ${sealed} ta yopiq xat bor</span>${ic('arrow')}</button></div>` : ''}
+  <section class="blk">
+    <h2>Bugungi kayfiyat</h2>
+    <div class="mood">
+      ${mood ? `<p class="lbl">${esc(nm(p))} hozir</p><p class="big">${mood.l}</p><p class="mute" style="font-size:14px">${ago(pm.at)} belgilandi</p>
+      <p class="adv">${mood.a}</p>
+      <ul class="tips">
+        ${pickDay(ok) ? `<li><span class="mk ok">${ic('check')}</span><span>Unga yoqadi: <b>${esc(pickDay(ok).title)}</b></span></li>` : ''}
+        ${pickDay(no, 1) ? `<li><span class="mk no">${ic('x')}</span><span>Esda tuting: <b>${esc(pickDay(no, 1).title)}</b></span></li>` : ''}
+      </ul>` : `<p class="mute">${esc(nm(p))} hali kayfiyatini belgilamagan.</p>`}
+      <div class="mine">
+        <p class="lbl">Sizning kayfiyatingiz${mm ? ` · ${ago(mm.at)}` : ''}</p>
+        <div class="chips">${MOODS.map(m => `<button class="chip${fx.mood === m.id ? ' popa' : ''}" data-act="mood" data-v="${m.id}" aria-pressed="${mm?.m === m.id}">${m.l}</button>`).join('')}</div>
+      </div>
+    </div>
+  </section>
+  <section class="blk">
+    <h2>Yaqin sanalar</h2>
+    ${up.length ? up.map(({ it, n }) => `<button class="cd" data-act="go" data-tab="plans" data-k="plans" data-v="dates"><span class="n"><b>${n || 'Bugun'}</b><small>${n ? 'kun qoldi' : ''}</small></span><span><span class="rt" style="display:block">${esc(it.title)}${lk(it)}</span><span class="mute" style="font-size:14px">${fmt(iso(nextOcc(it)))}</span></span></button>`).join('') : empty("Hali muhim sana qöşilmagan.", 'date', "Sana qöşiş")}
+  </section>
+  <section class="blk">
+    <h2>Bugun nima qilsam ekan?</h2>
+    <div class="pick">
+      ${pk ? `<p class="lbl">${esc(pk.cat || '')}</p><p class="idea${fx.pick ? ' rise' : ''}">${esc(pk.title)}</p>${pk.note ? `<p class="mute">${esc(pk.note)}</p>` : ''}` : `<p class="mute">${esc(nm(p))}ning bajarilmagan xohişlaridan biri tasodifiy tanlanadi.</p>`}
+      <div class="acts l" style="margin:0"><button class="pri" data-act="pick">${ic('shuf')} ${pk ? 'Boşqasini tanlaş' : 'Tasodifiy tanlaş'}</button>${pk ? `<button class="ghost" data-act="go" data-tab="wishes">Barça xohişlar</button>` : ''}</div>
+    </div>
+  </section>`; // Boş sahifa HTML tugadi
+}; // V.home tugadi
+
+V.wishes = () => { // XOHIŞLAR
+  const all = items('wish').filter(x => (x.about || 'b') === ui.about); // Tanlangan odamning xohişlari
+  const inCat = ui.cat === 'all' ? all : all.filter(x => x.cat === ui.cat); // Bölim böyiça
+  const open = inCat.filter(x => !x.done), done = inCat.filter(x => x.done); // Kutilayotgan va bajarilgan
+  const list = (ui.wf === 'open' ? open : done).sort((a, b) => (b.prio || 1) - (a.prio || 1) || b.at - a.at); // Tartiblaş
+  const row = x => { const mk = !!st.marks[x.id], can = !x.done && !x.priv && (x.about || 'b') === other(me); // Sovğa belgisi bormi va qöyiş mumkinmi (faqat şerik xohişiga)
+    return `<li class="row ${x.done ? 'done' : ''}">
+    <button class="tick" data-act="done" data-id="${esc(x.id)}" aria-label="${x.done ? 'Bajarilmagan deb belgilaş' : 'Bajarildi deb belgilaş'}"><span>${ic('check')}</span></button>
+    <div class="rb" data-act="edit" data-id="${esc(x.id)}">
+      <p class="rt">${esc(x.title)}</p>
+      <p class="rm">${x.priv ? lockB() : ''}${mk && can ? `<span class="lockb">${ic('gift')} Siz sovğa qilasiz</span>` : ''}<span>${esc(x.cat || '')}</span><span class="stars" aria-label="Muhimligi ${Number(x.prio) || 1}">${[1, 2, 3].map(i => ic('star', i <= (x.prio || 1) ? 'on' : '')).join('')}</span>${x.price ? `<span>${esc(x.price)}</span>` : ''}${safeUrl(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${ic('link')}${esc(host(x.link))}</a>` : ''}</p>
+      ${x.note ? `<p class="rn">${esc(x.note)}</p>` : ''}
+      ${x.done && x.doneAt ? `<p class="by">Bajarildi · ${ago(x.doneAt)}</p>` : byLine(x)}
+    </div>${can ? `<button class="mkb${mk ? ' on' : ''}${fx.mark === x.id ? ' popa' : ''}" data-act="mark" data-id="${esc(x.id)}" aria-pressed="${mk}" aria-label="Buni men sovğa qilaman (faqat siz körasiz)">${ic('gift')}</button>` : ''}</li>`; }; // Bitta xohiş
+  return `<div class="pad">
+    <div class="vh"><h2>Xohişlar</h2>${aboutSeg()}</div>
+    <div class="chips scroll" data-keep="cats">${[['all', 'Hammasi'], ...st.meta.cats.map(c => [c, c])].map(([v, l]) => `<button class="chip" data-act="set" data-k="cat" data-v="${esc(v)}" aria-pressed="${ui.cat === v}">${esc(l)}</button>`).join('')}</div>
+    <div style="height:12px"></div>
+    ${segBtns('wf', [['open', `Kutilmoqda · ${open.length}`], ['done', `Bajarildi · ${done.length}`]])}
+    ${list.length ? `<ul class="list">${list.map(row).join('')}</ul>` : empty(ui.wf === 'open' ? "Bu yerda hali xohiş yöq." : "Hali bajarilgan xohiş yöq.", ui.wf === 'open' ? 'wish' : '', "Xohiş qöşiş")}
+  </div>`; // Xohişlar HTML tugadi
+}; // V.wishes tugadi
+
+V.know = () => { // BILIŞ
+  const top = segBtns('know', [['rules', 'Mumkin/emas'], ['favs', 'Sevimlilar'], ['quiz', 'Test']]); // Içki tablar
+  if (ui.know === 'quiz') return `<div class="pad">${top}${quizView()}</div>`; // Test
+  if (ui.know === 'favs') { // Sevimlilar
+    const f = items('fav').filter(x => (x.about || 'b') === ui.about); // Tanlangan odam haqida
+    const tiles = g => f.filter(x => x.group === g).map(x => `<button class="tile" data-act="edit" data-id="${esc(x.id)}"><span class="k">${esc(x.label)}</span><span class="v">${esc(x.value)}</span>${x.priv ? lockB() : ''}</button>`).join(''); // Kafellar
+    const have = new Set(f.map(x => norm(x.label))); // Bor nomlar (qaysi alifboda yozilganidan qatʼi nazar)
+    const miss = SUGG.filter(([l]) => !have.has(norm(l))); // Hali yöqlari
+    return `<div class="pad">${top}
+      <div class="vh"><h2>Sevimlilar</h2>${aboutSeg()}</div>
+      <p class="sub">Ölçamlar <small>${f.filter(x => x.group === 'size').length}</small></p>
+      ${tiles('size') ? `<div class="tiles">${tiles('size')}</div>` : `<p class="mute">Hali ölçam yöq.</p>`}
+      <p class="sub">Sevimlilar <small>${f.filter(x => x.group === 'love').length}</small></p>
+      ${tiles('love') ? `<div class="tiles">${tiles('love')}</div>` : `<p class="mute">Hali sevimli narsa yöq.</p>`}
+      ${miss.length ? `<div class="sugg"><p class="lbl">Tez qöşiş</p><div class="chips">${miss.map(([l, g]) => `<button class="chip" data-act="addfav" data-l="${esc(l)}" data-g="${g}">${ic('plus')}${esc(l)}</button>`).join('')}</div></div>` : ''}
+    </div>`; // Sevimlilar HTML tugadi
+  } // favs tugadi
+  const r = items('rule').filter(x => (x.about || 'b') === ui.about); // Qoidalar
+  const rows = k => r.filter(x => x.kind === k).sort((a, b) => b.at - a.at).map(x => `<li class="row"><span class="mk ${k}">${ic(k === 'ok' ? 'check' : 'x')}</span><div class="rb" data-act="edit" data-id="${esc(x.id)}"><p class="rt">${esc(x.title)}${lk(x)}</p>${x.note ? `<p class="rn mute">${esc(x.note)}</p>` : ''}${byLine(x)}</div></li>`).join(''); // Qatorlar
+  return `<div class="pad">${top}
+    <div class="vh"><h2>${esc(nm(ui.about))} uçun</h2>${aboutSeg()}</div>
+    <p class="sub">Mumkin <small>${r.filter(x => x.kind === 'ok').length}</small></p>
+    ${rows('ok') ? `<ul class="list">${rows('ok')}</ul>` : `<p class="mute" style="padding:8px 0">Hali yozilmagan.</p>`}
+    <p class="sub">Mumkin emas <small>${r.filter(x => x.kind === 'no').length}</small></p>
+    ${rows('no') ? `<ul class="list">${rows('no')}</ul>` : `<p class="mute" style="padding:8px 0">Hali yozilmagan.</p>`}
+  </div>`; // Qoidalar HTML tugadi
+}; // V.know tugadi
+
+function quizView() { // TEST
+  const p = other(me), pool = items('fav').filter(x => (x.about || 'b') === p); // Şerik haqidagi savollar
+  const best = st.quiz; // Eng yaxşi natijam (faqat özimga körinadi)
+  if (pool.length < 2) return empty(`Test uçun ${esc(nm(p))} haqida kamida 2 ta sevimli yoki ölçam kerak.`, 'fav', "Sevimli qöşiş"); // Yetarli emas
+  const q = ui.quiz; // Test holati
+  if (!q) return `<div class="quiz"><div><p class="lbl" style="color:#fff;opacity:.8">${esc(nm(p))}ni qançalik bilasiz?</p><p class="q">${pool.length} ta savol</p>${best && best.t ? `<p style="margin-top:8px;opacity:.85">Eng yaxşi natijangiz: ${Number(best.s)}/${Number(best.t)}</p>` : ''}</div><div class="acts"><button class="pri" data-act="qstart">Boşlaş</button></div></div>`; // Boşlaniş
+  if (q.i >= q.ids.length) return `<div class="quiz"><div><p class="lbl" style="color:#fff;opacity:.8">Natija</p><p class="q">${q.ok} / ${q.ids.length}</p><p style="margin-top:8px">${q.ok === q.ids.length ? 'Ajoyib! Siz uni juda yaxşi bilasiz.' : q.ok >= q.ids.length / 2 ? "Yaxşi natija, lekin hali örganadigan narsa bor." : "Sevimlilar bölimini yana bir bor közdan keçiring."}</p></div><div class="acts"><button class="pri" data-act="qstart">Qayta boşlaş</button></div></div>`; // Yakun
+  const it = st.items.find(i => i.id === q.ids[q.i]); // Joriy savol
+  if (!it) { q.i++; return quizView(); } // Öçirilgan bölsa keyingisi
+  return `<div class="quiz"><div><p class="lbl" style="color:#fff;opacity:.8">Savol ${q.i + 1} / ${q.ids.length} · ${esc(nm(p))} haqida</p><p class="q">${esc(it.label)}?</p>${q.show ? `<p class="a" style="margin-top:14px">${esc(it.value)}</p>` : ''}</div>
+    <div class="acts">${q.show ? `<button class="pri" data-act="qans" data-v="1">${ic('check')} Bildim</button><button class="ghost" data-act="qans" data-v="0">Bilmadim</button>` : `<button class="pri" data-act="qshow">Javobni köriş</button>`}</div></div>`; // Savol kartasi
+} // quizView tugadi
+
+V.plans = () => { // REJALAR
+  const top = segBtns('plans', [['plans', 'Kelajak rejalari'], ['dates', 'Muhim sanalar']]); // Içki tablar
+  if (ui.plans === 'dates') { // Sanalar
+    const ds = items('date').map(it => ({ it, n: okDate(it.date) ? diff(nextOcc(it)) : null })).sort((a, b) => (a.n === null) - (b.n === null) || (a.n < 0) - (b.n < 0) || Math.abs(a.n) - Math.abs(b.n)); // Kelayotganlar oldin
+    const an = annNow(), ax = an && an.up[0]; // Eng yaqin yubiley
+    const ar = !an ? `<button class="cd" data-act="settings"><span class="n">${ic('star')}</span><span><span class="rt" style="display:block">Yubileylar</span><span class="mute" style="font-size:14px">Köriş uçun tanişgan kuningizni kiriting</span></span></button>` // Sana yöq: sozlamalarga
+      : ax ? `<button class="cd" data-act="ann"><span class="n"><b>${ax.left || 'Bugun'}</b><small>${ax.left ? 'kun qoldi' : ''}</small></span><span><span class="rt" style="display:block">Yubiley: ${annT(ax)}</span><span class="mute" style="font-size:14px">${fmt(iso(ax.d))} · ${WD[ax.d.getDay()]}</span></span></button>` : ''; // Eng yaqin yubiley qatori
+    return `<div class="pad">${top}<div class="vh"><h2>Muhim sanalar</h2></div>
+      ${ar}
+      ${ds.length ? ds.map(({ it, n }) => `<button class="cd" data-act="edit" data-id="${esc(it.id)}"><span class="n"><b>${n === null ? '—' : n === 0 ? 'Bugun' : Math.abs(n)}</b><small>${n > 0 ? 'kun qoldi' : n < 0 ? 'kun oldin' : ''}</small></span><span><span class="rt" style="display:block">${esc(it.title)}${lk(it)}</span><span class="mute" style="font-size:14px">${n === null ? 'Sana kiritilmagan' : it.yearly ? `${fmt(it.date, false)} · har yili` : fmt(it.date)}</span></span></button>`).join('') : empty("Tuğilgan kun, tanişgan kun kabi sanalarni qöşing.", 'date', "Sana qöşiş")}
+    </div>`; // Sanalar HTML tugadi
+  } // dates tugadi
+  const order = { doing: 0, todo: 1, done: 2 }, lab = { todo: 'Rejada', doing: 'Jarayonda', done: 'Bajarildi' }; // Holatlar
+  const stt = x => (lab[x.status] ? x.status : 'todo'); // Holatni tekşiriş
+  const ps = items('plan').sort((a, b) => order[stt(a)] - order[stt(b)] || b.at - a.at); // Tartiblaş
+  return `<div class="pad">${top}<div class="vh"><h2>Kelajak rejalari</h2></div>
+    ${ps.length ? `<ul class="list">${ps.map(x => `<li class="row ${stt(x) === 'done' ? 'done' : ''}"><div class="rb" data-act="edit" data-id="${esc(x.id)}"><p class="rt">${esc(x.title)}${lk(x)}</p><p class="rm">${x.when ? `<span>${ic('cal')} ${esc(x.when)}</span>` : ''}</p>${x.note ? `<p class="rn">${esc(x.note)}</p>` : ''}${byLine(x)}</div><button class="pill ${stt(x)}" data-act="status" data-id="${esc(x.id)}" aria-label="Holatni almaştiriş">${lab[stt(x)]}</button></li>`).join('')}</ul>` : empty('Birgalikdagi orzu va maqsadlaringizni yozing.', 'plan', "Reja qöşiş")}
+  </div>`; // Rejalar HTML tugadi
+}; // V.plans tugadi
+
+function locDyn() { // Joylaşuv sahifasining özgaruvçan qismi
+  const p = other(me), L = st.loc[me] || {}, P = st.loc[p] || {}; // Mening va şerik joylaşuvi
+  const pHas = P.on && P.lat != null, mHas = L.on && L.lat != null; // Koordinatalar bormi
+  const d = pHas && mHas ? km({ lat: +L.lat, lng: +L.lng }, { lat: +P.lat, lng: +P.lng }) : null; // Masofa
+  const fresh = pHas && Date.now() - (Number(P.at) || 0) < 15 * 6e4; // 15 daqiqadan yangimi
+  return `<div class="sw"><div><p class="rt">Joylaşuvimni ulaşiş</p><p class="mute" style="font-size:14px">${L.on ? (mHas ? `Yoqilgan · ${ago(L.at)} yangilandi` : 'Aniqlanmoqda…') : "Öçirilgan"}</p></div><button class="tog" role="switch" aria-checked="${!!L.on}" aria-label="Joylaşuvni ulaşiş" data-act="loc"></button></div>
+    <div class="card"><p class="lbl pl" data-pres>${presInner()}</p>
+      ${pHas ? `<p class="rt">${fresh ? 'Hozir ulaşilmoqda' : "Oxirgi maʼlum joylaşuv"}</p><p class="mute" style="font-size:14px">${ago(P.at)} yangilangan · aniqlik ±${esc(P.acc ?? '?')} m</p>
+        ${d !== null ? `<div class="dist"><span class="dot"></span><span class="ln"></span><span class="km">${kmTxt(d)}</span><span class="ln"></span><span class="dot r"></span></div><p class="mute" style="font-size:14px;text-align:center">Siz va ${esc(nm(p))} orasidagi masofa</p>` : `<p class="mute" style="margin-top:8px">Masofani köriş uçun özingiz ham ulaşişni yoqing.</p>`}
+        <p style="margin-top:12px"><a href="https://www.google.com/maps?q=${Number(P.lat)},${Number(P.lng)}" target="_blank" rel="noopener">Google Mapsʼda oçiş →</a></p>` : P.on ? `<p class="mute">Joylaşuv aniqlanmoqda…</p>` : `<p class="mute">Hozir joylaşuv ulaşilmayapti.</p>`}
+    </div>`; // HTML tugadi
+} // locDyn tugadi
+
+function osm(p, m) { // OpenStreetMap xaritasi manzilini yasaş
+  let wst = p.lng, est = p.lng, sth = p.lat, nth = p.lat; // Çegara: avval şerik nuqtasi
+  if (m) { wst = Math.min(wst, m.lng); est = Math.max(est, m.lng); sth = Math.min(sth, m.lat); nth = Math.max(nth, m.lat); } // Mening nuqtam ham siğsin
+  const px = Math.max((est - wst) * 0.25, 0.006), py = Math.max((nth - sth) * 0.25, 0.004); // Çetdan böş joy
+  const bb = [wst - px, sth - py, est + px, nth + py].map(x => x.toFixed(5)).join(','); // Çegara matni
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bb}&layer=mapnik&marker=${p.lat.toFixed(5)},${p.lng.toFixed(5)}`; // Manzil
+} // osm tugadi
+let mapP = null, mapM = null; // Xaritadagi oxirgi nuqtalar
+function syncMap(force) { // Xaritani faqat kerak bölganda yangilaş (har safar qayta yuklanmasin)
+  const box = $('#mapbox'), fr = $('#mapf'); if (!box || !fr) return; // Xarita joyi yöq
+  const P = st.loc[other(me)] || {}, L = st.loc[me] || {}; // Joylaşuvlar
+  const p = P.on && P.lat != null ? { lat: Number(P.lat), lng: Number(P.lng) } : null; // Şerik nuqtasi
+  const m = L.on && L.lat != null ? { lat: Number(L.lat), lng: Number(L.lng) } : null; // Mening nuqtam
+  box.hidden = !p; if (!p) { mapP = mapM = null; return; } // Şerik ulaşmasa xarita yaşirin
+  const moved = (a, b) => (a && b ? km(a, b) > 0.05 : !!a !== !!b); // 50 metrdan köp siljidimi
+  if (force || !fr.getAttribute('src') || moved(mapP, p) || moved(mapM, m)) { mapP = p; mapM = m; fr.src = osm(p, m); } // Kerak bölsa yangilaş
+} // syncMap tugadi
+
+V.us = () => { // BIZ
+  const top = segBtns('us', [['mem', 'Xotiralar'], ['letters', 'Xatlar'], ['loc', 'Joylaşuv']]); // Içki tablar
+  if (ui.us === 'letters') { // XATLAR
+    const mine = items('letter').filter(l => l.to === me).sort((a, b) => !!a.opened - !!b.opened || b.at - a.at); // Menga yozilgan
+    const sent = items('letter').filter(l => l.by === me).sort((a, b) => b.at - a.at); // Men yozgan
+    const env = (l, toMe) => `<button class="env" data-act="${toMe && !l.opened ? 'openLetter' : 'edit'}" data-id="${esc(l.id)}">
+      <svg class="e" viewBox="0 0 52 40" aria-hidden="true"><rect x="1" y="1" width="50" height="38" rx="4" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M2 3l24 19L50 3" fill="none" stroke="currentColor" stroke-width="1.5"/>${l.opened ? '' : '<circle cx="26" cy="22" r="7.5" fill="var(--red)"/><path d="M26 25.6s-3.6-2.2-3.6-4.5a1.8 1.8 0 0 1 3.6-.8 1.8 1.8 0 0 1 3.6.8c0 2.3-3.6 4.5-3.6 4.5z" fill="#fff"/>'}</svg>
+      <span style="flex:1"><span class="t" style="display:block">${esc(l.title)}</span><span class="mute" style="font-size:14px">${toMe ? `${esc(nm(l.by))}dan · ` : `${esc(nm(l.to))}ga · `}${l.opened ? `oçildi, ${ago(l.opened)}` : 'yopiq'}</span></span></button>`; // Konvert
+    return `<div class="pad">${top}<div class="vh"><h2>"Oçgin, qaçonki…"</h2></div>
+      <p class="mute">Bir-biringizga yopiq xat qoldiring. U faqat aytilgan holatda oçiladi.</p>
+      <p class="sub">Sizga yozilgan <small>${mine.length}</small></p>
+      ${mine.length ? mine.map(l => env(l, true)).join('') : `<p class="mute">Hali xat yöq.</p>`}
+      <p class="sub">Siz yozgan <small>${sent.length}</small></p>
+      ${sent.length ? sent.map(l => env(l, false)).join('') : empty(`${esc(nm(other(me)))}ga birinçi xatni yozing.`, 'letter', 'Xat yoziş')}
+    </div>`; // Xatlar HTML tugadi
+  } // letters tugadi
+  if (ui.us === 'loc') return `<div class="pad">${top}<div class="vh"><h2>Joylaşuv</h2></div>
+    <p class="mute">Har kim öz joylaşuvini özi yoqadi va özi öçiradi. Sayt ekranda oçiq turganda yangilanadi.</p>
+    <div id="locdyn">${locDyn()}</div>
+    <div id="mapbox" hidden><p class="sub">Xarita</p><iframe id="mapf" title="${esc(nm(other(me)))} joylaşuvi xaritada" loading="lazy"></iframe></div>
+    <div class="card"><p class="rt">Doimiy ulaşiş kerakmi?</p><p class="mute" style="margin:6px 0 10px">Sayt yopilganda joylaşuv yangilanmaydi. Fonda ham işlaşi uçun Google Mapsʼdagi "Joylaşuvni ulaşiş" funksiyasidan foydalaning. U iPhoneʼda ham, Androidʼda ham işlaydi.</p><a href="https://support.google.com/maps/answer/7326816" target="_blank" rel="noopener">Google Maps yöriqnomasi →</a></div>
+  </div>`; // Joylaşuv HTML tugadi
+  const ms = items('memory').sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || b.at - a.at); // Xotiralar (yangilari tepada)
+  const phs = m => (Array.isArray(m.photos) ? m.photos.filter(x => typeof x === 'string' && /^[\w-]+$/.test(x)) : []); // Xotiradagi rasm IDʼlari
+  return `<div class="pad">${top}<div class="vh"><h2>Xotiralar</h2></div>
+    ${ms.length ? ms.map(m => `<article class="mem"><time>${fmt(m.date)}</time><h3>${esc(m.title)}${lk(m)}</h3>${m.text ? `<p class="rn">${esc(m.text)}</p>` : ''}
+      ${phs(m).length ? `<div class="strip">${phs(m).map((id, i) => `<button${phCache.has(id) ? ' class="ok"' : ''} data-act="photo" data-id="${esc(m.id)}" data-i="${i}" aria-label="Rasmni kattalaştiriş"><img ${phCache.has(id) ? `class="ok" src="${esc(phCache.get(id))}" ` : ''}data-ph="${esc(id)}" data-priv="${m.priv ? 1 : 0}" alt=""></button>`).join('')}</div>` : ''}
+      <div class="acts l"><button class="ghost" data-act="edit" data-id="${esc(m.id)}">Tahrirlaş</button></div>${byLine(m)}</article>`).join('') : empty("Birga ötkazgan yoqimli kunlaringizni rasmlar bilan saqlang.", 'memory', "Xotira qöşiş")}
+  </div>`; // Xotiralar HTML tugadi
+}; // V.us tugadi
+
+function hydrate(root) { // Rasmlarni bazadan yuklab, joyiga qöyiş
+  if (!root) return; // Joy yöq
+  root.querySelectorAll('img[data-ph]:not([src])').forEach(async img => { // Hali yuklanmagan har bir rasm
+    const d = await photoGet(img.dataset.ph, img.dataset.priv === '1'); // Rasmni oliş (maxfiy yoki umumiy joydan)
+    if (!d) return; // Topilmadi
+    img.onload = img.onerror = () => { img.classList.add('ok'); img.parentElement?.classList.add('ok'); }; // Yuklangaç yaltiroqni töxtatib, rasmni asta körsatiş
+    img.src = d; // Joyiga qöyiş
+    const f = form?.photos.find(x => x.id === img.dataset.ph); if (f) f.src = d; // Formadagi nusxani ham yangilaş
+  }); // forEach tugadi
+} // hydrate tugadi
+
+// ================== 8. ÇIZIŞ (RENDER) ==================
+let lastView = '', lastTab = '', lastSub = '', counted = false; // Oxirgi çizilgan ekran, bölim, içki holat; kunlar sanalganmi
+function countUp() { // Boş sahifadagi kunlar sonini 0 dan sanab çiqariş
+  const n = Number($('.days b')?.textContent) || 0, t0 = performance.now(); // Asl son va boşlaniş vaqti
+  if (n < 2 || reduced()) return; // Kiçik son yoki harakat öçirilgan bölsa şart emas
+  const step = t => { const b = $('.days b'), k = Math.min(1, Math.max(0, (t - t0) / 900)); if (!b) return; b.textContent = Math.round(n * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; // Har kadrda raqamni yangilaş (oxirida sekinlaşadi)
+  requestAnimationFrame(step); // Boşlaş
+} // countUp tugadi
+function celebrate() { // Yubiley kuni: qizil blok ustida yengil uçadigan yurakçalar (kuniga bir marta)
+  const an = annNow(), h = $('.hero'), k = ANNKEY + iso(today()), lock = $('#lock'); // Yubileylar, qizil blok, bugungi kalit, qulf ekrani
+  if (!an || !an.now.length || !h || (lock && !lock.hidden) || !$('#sheet').hidden || ls.get(k) || reduced()) return; // Yubiley emas, qulf yoki oyna oçiq, körsatilgan yoki harakat öçirilgan
+  ls.set(k, '1'); const r = h.getBoundingClientRect(), top = Math.max(0, r.top); // Belgilab qöyiş; blokning ekrandagi örni
+  const box = document.createElement('div'); box.className = 'conf'; box.setAttribute('aria-hidden', 'true'); // Yurakçalar idişi
+  box.style.top = top + 'px'; box.style.height = Math.max(0, r.bottom - top) + 'px'; // Faqat qizil blok ustida
+  box.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="left:${(4 + Math.random() * 88).toFixed(1)}%;animation-delay:${(i * 0.1 + Math.random() * 0.25).toFixed(2)}s;--s:${(0.6 + Math.random() * 0.7).toFixed(2)};color:${i % 3 ? '#fff' : '#ffc9d4'}">${ic('heart')}</i>`).join(''); // 14 ta yurakça (har xil joy, kattalik va keçikiş)
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4300); // Qöşiş va tugagaç olib taşlaş
+} // celebrate tugadi
+function render() { // Ekranni çiziş
+  if (!me) return; // Hali kirilmagan
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === ui.tab ? 'page' : 'false')); // Menyuda tanlanganini belgilaş
+  $('.top').classList.toggle('hero-on', ui.tab === 'home'); // Boş sahifada kiçik nomni yaşiriş
+  $('#locon').hidden = !st.loc[me]?.on; // Joylaşuv belgisini körsatiş
+  const view = ui.tab === 'us' ? 'us/' + ui.us : ui.tab; // Joriy ekran nomi
+  if (view === 'us/loc' && lastView === view && $('#mapf')) { $('#offn').innerHTML = offNote(); $('#locdyn').innerHTML = locDyn(); syncMap(false); presUI(); return; } // Joylaşuv sahifasida faqat özgaruvçan qismni yangilaş (xarita qayta yuklanmasin)
+  const sub = [ui.tab, ui.us, ui.know, ui.plans, ui.about, ui.wf, ui.cat].join('|'); // Içki holat (segment, bölim, kim haqida)
+  const cls = ui.tab !== lastTab ? 'view' : sub !== lastSub ? 'subv' : ''; // Animatsiya: yangi bölim, içki tab yoki heç narsa (oddiy yangilaniş)
+  const keep = [...document.querySelectorAll('[data-keep]')].map(e => [e.dataset.keep, e.scrollLeft]); // Yonga surilgan qatorlar holatini eslab qoliş
+  $('#main').innerHTML = `<div id="offn">${offNote()}</div><div class="${cls}">${V[ui.tab]()}</div>`; // Tanlangan ekranni çiziş
+  keep.forEach(([k, x]) => { const e = document.querySelector(`[data-keep="${k}"]`); if (e) e.scrollLeft = x; }); // Surilgan holatni tiklaş
+  lastView = view; lastTab = ui.tab; lastSub = sub; // Eslab qoliş
+  fx.mood = fx.pick = fx.mark = null; // Bir martalik animatsiya belgilarini tozalaş
+  if (view === 'us/loc') syncMap(true); // Xaritani örnatiş
+  if (view === 'us/mem') hydrate($('#main')); // Xotira rasmlarini yuklaş
+  if (!counted && ui.tab === 'home' && $('.days b')) { counted = true; countUp(); } // Kunlar sonini bir marta sanab körsatiş
+  if (ui.tab === 'home') celebrate(); // Yubiley kuni yurakçalar
+  presUI(); // Onlayn holatni yangilaş
+} // render tugadi
+
+// ================== 9. OYNALAR ==================
+let shT = 0; // Oyna yopiliş taymeri
+function sheet(html) { clearTimeout(shT); const s = $('#sheet'); s.classList.remove('closing'); $('#shc').innerHTML = html; s.hidden = false; document.body.style.overflow = 'hidden'; $('.sh-card').scrollTop = 0; } // Pastdan çiqadigan oynani oçiş
+function closeSheet() { // Oynani yopiş (pastga tuşib ketadi)
+  const s = $('#sheet'); form = null; // Forma holatini tozalaş
+  if (s.hidden || s.classList.contains('closing')) return; // Allaqaçon yopiq yoki yopilmoqda
+  s.classList.add('closing'); // Yopiliş animatsiyasi
+  shT = setTimeout(() => { s.hidden = true; s.classList.remove('closing'); if ($('#gate').hidden) document.body.style.overflow = ''; if (me && ui.tab === 'home') celebrate(); }, reduced() ? 0 : 220); // Animatsiya tugagaç yaşiriş (yubiley bölsa, yurakçalar)
+} // closeSheet tugadi
+function annSheet() { // YUBILEYLAR oynasi
+  const an = annNow(); // Hisoblaş
+  if (!an) { sheet(`<h3>Yubileylar</h3><p class="mute">Yubileylarni hisoblaş uçun tanişgan kuningizni kiriting.</p><div class="acts l"><button class="pri" data-act="settings">Sozlamalarni oçiş</button></div>`); return; } // Sana kiritilmagan
+  const row = x => `<div class="cd${x.left < 0 ? ' past' : ''}"><span class="n"><b>${x.left === 0 ? 'Bugun' : Math.abs(x.left)}</b><small>${x.left > 0 ? 'kun qoldi' : x.left < 0 ? 'kun oldin' : ''}</small></span><span><span class="rt" style="display:block">${annT(x)}</span><span class="mute" style="font-size:14px">${fmt(iso(x.d))} · ${WD[x.d.getDay()]}</span></span></div>`; // Bitta yubiley qatori
+  sheet(`<h3>Yubileylar</h3>
+    <p class="mute">Tanişgan kuningiz: ${fmt(st.meta.start)}<br>Birga: ${together(an.s)}</p>
+    <h4 class="annh">Keyingilari</h4>${an.up.slice(0, 6).map(row).join('')}
+    ${an.past.length ? `<h4 class="annh">Ötganlari</h4>${an.past.slice(0, 5).map(row).join('')}` : ''}
+    <div class="acts l"><button class="ghost" data-act="settings">Sanani özgartiriş</button></div>`); // Oyna HTML
+} // annSheet tugadi
+function ask(msg, yes = 'Ha') { // "Ha / Yöq" söraş
+  return new Promise(res => { // Javobni kutiş
+    $('#dlgt').textContent = msg; $('#dlgy').textContent = yes; $('#dlg').hidden = false; // Körsatiş
+    const fin = v => { $('#dlg').hidden = true; $('#dlgy').onclick = $('#dlgn').onclick = null; res(v); }; // Yopiş va javob
+    $('#dlgy').onclick = () => fin(true); $('#dlgn').onclick = () => fin(false); // Tugmalar
+    $('#dlgy').focus(); // Fokus
+  }); // Promise tugadi
+} // ask tugadi
+let tt = 0; // Xabar taymeri
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); } // Qisqa xabar
+
+// ================== 10. UMUMIY FORMA ==================
+function defaults(type) { // Har bir tur uçun boşlanğiç qiymatlar
+  return { // Qiymatlar
+    wish: { about: ui.about, cat: ui.cat !== 'all' ? ui.cat : st.meta.cats[0], prio: 2 }, // Xohiş
+    rule: { kind: 'ok', about: ui.about }, // Qoida
+    fav: { about: ui.about, group: 'love' }, // Sevimli
+    plan: { status: 'todo' }, // Reja
+    date: { date: iso(today()), yearly: true }, // Sana
+    memory: { date: iso(today()), photos: [] }, // Xotira
+    letter: {} // Xat
+  }[type]; // Kerakli tur
+} // defaults tugadi
+
+function field(f, d) { // Bitta maydon HTMLʼi
+  const v = d[f.k] ?? '', id = 'f-' + f.k, req = f.req ? ' required' : ''; // Qiymat, ID, majburiylik
+  if (f.t === 'area') return `<label class="fld"><span>${f.l}</span><textarea id="${id}" name="${f.k}" placeholder="${esc(f.ph || '')}"${req}>${esc(v)}</textarea></label>`; // Köp qatorli
+  if (f.t === 'select') { const o = f.o(); if (v && !o.some(x => x[0] === v)) o.push([v, v]); return `<label class="fld"><span>${f.l}</span><select id="${id}" name="${f.k}">${o.map(([a, b]) => `<option value="${esc(a)}"${a === v ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`; } // Röyxatdan tanlaş
+  if (f.t === 'seg') return `<fieldset class="fld"><legend>${f.l}</legend><div class="seg" style="margin:0">${f.o().map(([a, b]) => `<label><input class="sr" type="radio" name="${f.k}" value="${esc(a)}"${a === v ? ' checked' : ''}><span>${esc(b)}</span></label>`).join('')}</div></fieldset>`; // Segment
+  if (f.t === 'stars') return `<div class="fld"><span class="lbl" style="display:block">${f.l}</span><input type="hidden" id="${id}" name="${f.k}" value="${Number(v) || 2}"><div class="starin">${[1, 2, 3].map(i => `<button type="button" data-act="star" data-v="${i}" aria-label="${i} yulduz">${ic('star', i <= (Number(v) || 2) ? 'on' : '')}</button>`).join('')}</div></div>`; // Yulduzlar
+  if (f.t === 'check') return `<label class="chk"><input type="checkbox" id="${id}" name="${f.k}"${v ? ' checked' : ''}><span>${f.l}</span></label>`; // Katakça
+  if (f.t === 'priv') return `<label class="privsw"><input class="sr" type="checkbox" id="${id}" name="${f.k}"${v ? ' checked' : ''}><span class="tog" aria-hidden="true"></span><span><b>${ic('lock')}${f.l}</b><small>${esc(nm(other(me)))}ga körinmaydi va uning telefoniga yuborilmaydi</small></span></label>`; // Maxfiylik almaştirgiçi
+  if (f.t === 'photos') return `<div class="fld"><span class="lbl" style="display:block">${f.l}</span><div class="ph" id="ph"></div></div>`; // Rasmlar joyi
+  return `<label class="fld"><span>${f.l}</span><input id="${id}" name="${f.k}" type="${f.t === 'date' ? 'date' : f.t === 'url' ? 'url' : 'text'}" value="${esc(v)}" placeholder="${esc(f.ph || '')}"${f.t === 'url' ? ' inputmode="url" autocapitalize="off"' : ''}${req}></label>`; // Matn, sana yoki havola
+} // field tugadi
+
+function photosUI() { // Formadagi rasmlarni çiziş
+  const box = $('#ph'); if (!box) return; // Joy yöq
+  box.innerHTML = form.photos.map((p, i) => `<figure>${p.src ? `<img src="${esc(safeImg(p.src))}" alt="">` : `<img data-ph="${esc(p.id)}" data-priv="${form.priv0 ? 1 : 0}" alt="">`}<button type="button" data-act="rmph" data-i="${i}" aria-label="Rasmni olib taşlaş">${ic('x')}</button></figure>`).join('') // Tanlangan rasmlar
+    + (form.photos.length < 3 ? `<label class="addph" aria-label="Rasm qöşiş">${ic('plus')}<input class="sr" id="f-file" type="file" accept="image/*" multiple></label>` : ''); // "Rasm qöşiş"
+  hydrate(box); // Bazadagi rasmlarni yuklaş
+} // photosUI tugadi
+
+function openForm(type, id, preset = {}) { // YAGONA FORMA: istalgan tur uçun qöşiş/tahrirlaş oynasi
+  const it = id ? st.items.find(i => i.id === id) : null; // Tahrirlanayotgan yozuv
+  const d = { ...defaults(type), ...preset, ...(it || {}) }; // Qiymatlarni birlaştiriş
+  const ph = Array.isArray(d.photos) ? d.photos.filter(x => typeof x === 'string').slice(0, 3) : []; // Mavjud rasmlar
+  form = { type, id: it ? it.id : null, orig: ph, priv0: !!it?.priv, photos: ph.map(x => (x.startsWith('data:') ? { src: safeImg(x) } : { id: x, src: phCache.get(x) || '' })).filter(x => x.id || x.src) }; // Forma holati
+  sheet(`<form id="f" novalidate><h3>${it ? 'Tahrirlaş' : 'Yangi'}: ${T[type].n.toLowerCase()}</h3>
+    ${F[type].map(f => field(f, d)).join('')}
+    <div class="acts">${it ? `<button type="button" class="ghost danger" data-act="del" data-id="${esc(it.id)}">Öçiriş</button>` : ''}<button class="pri" type="submit">Saqlaş</button></div></form>`); // Formani oçiş
+  photosUI(); // Rasmlar
+  $('#f').addEventListener('submit', submitForm); // Saqlaş tugmasi
+} // openForm tugadi
+
+function submitForm(e) { // Formani saqlaş
+  e.preventDefault(); // Sahifa qayta yuklanmasin
+  const f = e.target, data = {}; let bad = null; // Forma, maʼlumot, xato maydon
+  for (const fld of F[form.type]) { // Har bir maydon
+    if (fld.t === 'photos') continue; // Rasmlar keyinroq
+    const el = f.elements[fld.k]; // Element
+    if (fld.t === 'check' || fld.t === 'priv') { data[fld.k] = !!el?.checked; continue; } // Katakça yoki maxfiylik
+    let v = String(el?.value ?? '').trim(); // Qiymat
+    if (fld.t === 'stars') v = Number(v) || 2; // Yulduzlar soni
+    if (fld.t === 'url' && v && !/^[a-z]+:\/\//i.test(v)) v = 'https://' + v; // https:// qöşiş
+    if (fld.req && !v) { bad = bad || fld.k; el?.classList?.add('err'); } // Majburiy maydon böş
+    data[fld.k] = v; // Yoziş
+  } // for tugadi
+  if (bad) { f.elements[bad]?.focus?.(); toast("Majburiy maydonni töldiring"); return; } // Xato bölsa töxtaş
+  if (F[form.type].some(x => x.t === 'photos')) { // Rasmli forma
+    const pv = !!data.priv, was = form.priv0; // Yangi va eski maxfiylik
+    const ids = form.photos.map(p => p.id || DB.photoAdd(p.src, pv)); // Yangi rasmlarni kerakli joyga yuklaş
+    form.orig.filter(x => !x.startsWith('data:') && !ids.includes(x)).forEach(x => DB.photoDel(x, was)); // Olib taşlanganlarini eski joydan öçiriş
+    if (pv !== was) form.orig.filter(x => ids.includes(x)).forEach(x => movePhoto(x, was, pv)); // Maxfiylik özgargan bölsa qolgan rasmlarni köçiriş
+    data.photos = ids; // Yozuvda faqat IDʼlar saqlanadi
+  } // rasmlar tugadi
+  if (form.type === 'letter' && !form.id) data.to = other(me); // Xat şeriga boradi
+  const t = T[form.type], wasEdit = !!form.id; // Tur va tahrirlaş belgisi
+  saveEntry(form.type, data, form.id); // YAGONA FUNKSIYA orqali saqlaş
+  ui.tab = t.tab; if (t.sub) ui[t.tab] = t.sub; // Tegişli bölimga ötiş
+  if (data.about) ui.about = data.about; // Kim haqida ekaniga ötiş
+  if (form.type === 'wish') { ui.wf = 'open'; if (ui.cat !== 'all' && ui.cat !== data.cat) ui.cat = 'all'; } // Yangi xohiş körinsin
+  closeSheet(); render(); toast(wasEdit ? "Özgarişlar saqlandi" : "Qöşildi"); // Yopiş va xabar
+} // submitForm tugadi
+
+function compress(file) { // Rasmni kiçraytiriş (eng uzun tomoni 1000px, JPEG, ~350 KB gaça)
+  return new Promise((res, rej) => { // Tayyor bölişini kutiş
+    const r = new FileReader(); // Fayl öquvçi
+    r.onload = () => { // Öqilganda
+      const img = new Image(); // Rasm
+      img.onload = () => { // Yuklanganda
+        const s = Math.min(1, 1000 / Math.max(img.width, img.height)); // Kiçraytiriş koeffitsienti
+        const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); // Kanvas
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); // Çiziş
+        let q = 0.75, out = c.toDataURL('image/jpeg', q); // Birinçi uriniş
+        while (out.length > 350000 && q > 0.36) { q -= 0.1; out = c.toDataURL('image/jpeg', q); } // Katta bölsa sifatni pasaytiriş
+        res(out); // Natija
+      }; // img.onload tugadi
+      img.onerror = rej; img.src = r.result; // Xato yoki yuklaş
+    }; // r.onload tugadi
+    r.onerror = rej; r.readAsDataURL(file); // Öqiş
+  }); // Promise tugadi
+} // compress tugadi
+
+// ================== 11. SOZLAMALAR, ZAXIRA, QIDIRUV ==================
+function setMeta(patch) { st.meta = normMeta({ ...st.meta, ...patch, names: { ...st.meta.names, ...(patch.names || {}) } }); DB.meta(patch); render(); } // Umumiy sozlamani darhol ekranda va bazada özgartiriş
+
+function settings() { // Sozlamalar oynasi
+  const pin = !!ls.get(PINKEY); // PIN bormi
+  sheet(`<h3>Sozlamalar</h3>
+    <section class="set"><h4>Hisob</h4><p>${esc(nm(me))} · <span class="mute">${esc(user?.email || '')}</span></p><div class="acts l"><button class="ghost" data-act="logout">Hisobdan çiqiş</button></div></section>
+    <section class="set"><h4>Maxfiylik</h4><p class="mute">Har bir yozuvda "Faqat men köraman" tugmasi bor. Uni yoqsangiz, yozuv ${esc(nm(other(me)))}ning telefoniga umuman yuborilmaydi. Sovğa belgilari va test natijangiz ham faqat sizga körinadi. Onlayn ekaningizni esa ikkalangiz körasiz.</p></section>
+    <section class="set"><h4>Ismlar va sana</h4>
+      <label class="fld"><span>Yigitning ismi</span><input id="s-na" type="text" data-meta="a" value="${esc(nm('a'))}"></label>
+      <label class="fld"><span>Qizning ismi</span><input id="s-nb" type="text" data-meta="b" value="${esc(nm('b'))}"></label>
+      <label class="fld"><span>Tanişgan kuningiz</span><input id="s-st" type="date" data-meta="start" max="${iso(today())}" value="${esc(st.meta.start)}"></label></section>
+    <section class="set"><h4>Xohiş bölimlari</h4>
+      <div class="chips">${st.meta.cats.map((c, i) => `<span class="chip">${esc(c)}<button data-act="rmcat" data-i="${i}" aria-label="${esc(c)} bölimini öçiriş">${ic('x')}</button></span>`).join('')}</div>
+      <form id="catf" class="row2"><input id="s-cat" type="text" placeholder="Yangi bölim nomi"><button class="ghost" type="submit">Qöşiş</button></form></section>
+    <section class="set"><h4>PIN-kod</h4>
+      <p class="mute" style="margin-bottom:10px">Sayt oçilganda 4 xonali kod söraladi. Kod faqat şu telefonda saqlanadi.</p>
+      ${pin ? `<div class="acts l"><button class="ghost danger" data-act="pindel">PIN-kodni öçiriş</button></div>` : `<form id="pinf" class="row2"><input id="s-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="4 ta raqam"><button class="ghost" type="submit">Örnatiş</button></form>`}</section>
+    ${standalone() ? '' : `<section class="set"><h4>Telefonga örnatiş</h4><p class="mute" style="margin-bottom:10px">Oişa ilova kabi boş ekrandan oçiladi va internetsiz ham işlaydi.</p><div class="acts l"><button class="ghost" data-act="insthelp">Qanday örnatiladi?</button></div></section>`}
+    <section class="set"><h4>Zaxira nusxa</h4>
+      <p class="mute" style="margin-bottom:10px">Maʼlumotlar bulutda saqlanadi. Şunga qaramay, vaqti-vaqti bilan fayl körinişida zaxira olib qöyiş foydali.</p>
+      <div class="acts l"><button class="ghost" data-act="exp">Zaxira fayli</button><button class="ghost" data-act="imp">Tiklaş</button></div></section>
+    <p class="mute" style="font-size:13px;padding-top:8px">Oişa · versiya ${VERSION}</p>`); // Sozlamalar HTML
+  $('#catf').addEventListener('submit', e => { // Yangi bölim
+    e.preventDefault(); const v = $('#s-cat').value.trim(); // Nomi
+    if (!v || st.meta.cats.includes(v)) { toast(v ? "Bu bölim allaqaçon bor" : 'Nomini yozing'); return; } // Tekşiriş
+    setMeta({ cats: [...st.meta.cats, v] }); settings(); toast("Bölim qöşildi"); // Saqlaş
+  }); // catf tugadi
+  $('#pinf')?.addEventListener('submit', async e => { // PIN örnatiş
+    e.preventDefault(); const v = $('#s-pin').value; // Kod
+    if (!/^\d{4}$/.test(v)) { toast('Aynan 4 ta raqam kiriting'); return; } // Tekşiriş
+    ls.set(PINKEY, await hash(v)); settings(); toast("PIN-kod örnatildi"); // Saqlaş
+  }); // pinf tugadi
+} // settings tugadi
+
+function installHelp() { // Telefonga örnatiş yöriqnomasi
+  sheet(`<h3>Telefonga örnatiş</h3>
+    ${installEvt ? `<button class="pri" data-act="install" style="width:100%;margin-bottom:8px">Hozir örnatiş</button>` : ''}
+    <p class="sub">iPhone (Safari)</p>
+    <ol class="steps"><li>Saytni <b>Safari</b>da oçing.</li><li>Pastdagi <b>Ulaşiş</b> tugmasini bosing (yuqoriga öq çiqqan kvadrat).</li><li><b>"Add to Home Screen"</b> / <b>"На экран «Домой»"</b> bandini tanlang.</li><li><b>Qöşiş</b> (Add / Добавить) tugmasini bosing.</li></ol>
+    <p class="sub">Android (Chrome)</p>
+    <ol class="steps"><li>Saytni <b>Chrome</b>da oçing.</li><li>Yuqoridagi <b>⋮</b> menyuni bosing.</li><li><b>"Install app"</b> / <b>"Установить приложение"</b> yoki <b>"Add to Home screen"</b> bandini tanlang.</li></ol>
+    <p class="mute" style="margin-top:14px">iPhoneʼda boş ekrandagi Oişaga birinçi marta kirganda emailingiz va parolingizni yana bir bor kiritasiz.</p>`); // Yöriqnoma HTML
+} // installHelp tugadi
+
+let expFile = null; // Tayyorlangan zaxira fayli
+async function exportPrep() { // Zaxira faylini tayyorlaş (1-qadam)
+  expFile = null; sheet(`<h3>Zaxira fayli</h3><p class="mute" id="expm">Tayyorlanmoqda…</p><div class="acts" id="expa"></div>`); // Oyna
+  const grab = async c => { const o = {}; try { (await fb.getDocs(c)).forEach(d => { const v = safeImg(d.data().d); if (v) o[d.id] = v; }); } catch (e) { } return o; }; // Bitta joydagi barça rasmlarni yiğiş
+  const photos = await grab(fb.collection(db, 'photos')), pphotos = await grab(fb.collection(db, 'users', user.uid, 'photos')); // Umumiy va faqat menga körinadigan rasmlar
+  const name = `oisa-zaxira-${iso(today())}.json`, np = Object.keys(photos).length + Object.keys(pphotos).length; // Fayl nomi va rasmlar soni
+  expFile = new File([JSON.stringify({ app: 'oisa', v: 3, at: Date.now(), meta: st.meta, items: st.items, photos, pphotos, marks: Object.keys(st.marks) })], name, { type: 'application/json' }); // Fayl
+  if (!$('#expm')) return; // Oyna yopilgan bölsa
+  $('#expm').textContent = `${st.items.length} ta yozuv va ${np} ta rasm tayyor (${(expFile.size / 1048576).toFixed(1).replace('.', ',')} MB). Faylda faqat sizga körinadigan yozuvlar ham bor, uni işonçli joyga saqlang: "Fayllar" ilovasi yoki Telegramʼdagi "Saqlangan xabarlar".`; // Maʼlumot
+  $('#expa').innerHTML = '<button class="pri" data-act="expsave">Saqlaş</button>'; // Saqlaş tugmasi
+} // exportPrep tugadi
+async function exportSave() { // Zaxira faylini saqlaş (2-qadam)
+  if (!expFile) return; // Fayl yöq
+  if (navigator.canShare?.({ files: [expFile] })) { try { await navigator.share({ files: [expFile] }); closeSheet(); return; } catch (e) { if (e.name === 'AbortError') return; } } // Telefonning "Ulaşiş" oynasi
+  const a = document.createElement('a'); a.href = URL.createObjectURL(expFile); a.download = expFile.name; document.body.append(a); a.click(); a.remove(); // Oddiy yuklab oliş
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000); closeSheet(); toast('Fayl yuklab olindi'); // Tozalaş
+} // exportSave tugadi
+
+function importUI() { // Tiklaş oynasi
+  sheet(`<h3>Tiklaş</h3><p class="mute" style="margin-bottom:12px">Zaxira faylini tanlang yoki matnini joylang. Maʼlumotlar birlaştiriladi, heç narsa öçmaydi.</p><textarea id="impt" placeholder='{"app":"oisa", …}' style="min-height:140px;font-size:13px"></textarea><label class="ghost" style="margin-top:10px;cursor:pointer">${ic('plus')} Fayl tanlaş<input class="sr" id="impf" type="file" accept=".json,.txt,application/json,text/plain"></label><div class="acts"><button class="pri" data-act="doimp">Birlaştiriş</button></div>`); // Oyna HTML
+} // importUI tugadi
+
+function mergeData(txt) { // Zaxira bilan birlaştiriş
+  let o; try { o = JSON.parse(txt); } catch (e) { toast("Matn notöğri"); return; } // Öqiş
+  if (!o || o.app !== 'oisa' || !Array.isArray(o.items)) { toast('Bu Oişa zaxirasi emas'); return; } // Tekşiriş
+  const obj = x => (x && typeof x === 'object' ? x : {}); // Obyekt ekanini tekşiriş
+  const pics = obj(o.photos), ppics = obj(o.pphotos); // Zaxiradagi umumiy va maxfiy rasmlar
+  const batch = fb.writeBatch(db); let ops = 0, add = 0, upd = 0; // Bir martada yoziladigan töplam va hisoblagiçlar
+  for (const raw of o.items) { // Har bir yozuv
+    if (!raw || typeof raw.id !== 'string' || !/^[\w-]+$/.test(raw.id) || !T[raw.type]) continue; // Notöğri yozuvni ötkazib yuboriş
+    const { id, priv: p, ...it } = raw, priv = !!p && raw.type !== 'letter', cur = st.items.find(i => i.id === id); // Maxfiylik belgisi va bizdagi nusxa
+    if (cur && (Number(it.upd) || 0) <= (Number(cur.upd) || 0)) continue; // Bizdagisi yangiroq bölsa tegmaslik
+    if (ops + 2 > 450) break; // Bir töplamda 500 ta amaldan oşmasin
+    if (Array.isArray(it.photos)) it.photos = it.photos.map(ph => { // Rasmlarni köçiriş
+      if (typeof ph !== 'string') return null; // Notöğri
+      if (ph.startsWith('data:')) return safeImg(ph) ? DB.photoAdd(ph, priv) : null; // 1-versiya zaxirasi: rasm içida
+      if (!/^[\w-]+$/.test(ph)) return null; // Notöğri ID
+      const d = safeImg(pics[ph]) || safeImg(ppics[ph]); // 2-3-versiya: rasm alohida
+      if (d) { w(fb.setDoc(pRef(ph, priv), { d, by: me, at: Date.now() })); phCache.set(ph, d); } // Rasmni yozuv turgan joyga yoziş
+      return ph; // ID
+    }).filter(Boolean); // Böşlarini olib taşlaş
+    batch.set(iRef(id, priv), it); ops++; cur ? upd++ : add++; // Töplamga qöşiş
+    if (cur && !!cur.priv !== priv) { batch.delete(iRef(id, !priv)); ops++; } // Maxfiyligi boşqaça bölsa eski joydan öçiriş
+  } // for tugadi
+  if (ops) w(batch.commit()); // Yoziş
+  if (Array.isArray(o.marks)) o.marks.filter(x => typeof x === 'string' && /^[\w-]+$/.test(x) && !st.marks[x]).slice(0, 200).forEach(x => DB.mark(x, true)); // Sovğa belgilarini tiklaş
+  if (o.meta && typeof o.meta === 'object') { const m = normMeta(o.meta); setMeta({ cats: [...new Set([...st.meta.cats, ...m.cats])], ...(!st.meta.start && m.start ? { start: m.start } : {}) }); } // Bölimlar va sana
+  closeSheet(); render(); toast(`${add} ta yangi, ${upd} ta yangilandi`); // Xabar
+} // mergeData tugadi
+
+function search() { // Qidiruv oynasi
+  sheet(`<h3>Qidiruv</h3><input id="q" type="search" placeholder="Nimani qidiramiz?" autocomplete="off" aria-label="Qidiruv"><ul class="list" id="qr" style="margin-top:8px"></ul>`); // Oyna
+  const q = $('#q'); q.focus(); // Fokus
+  q.addEventListener('input', () => { // Har harf yozilganda
+    const s = norm(q.value.trim()); // Söz (eski yoki yangi alifboda yozilgan bölsa ham topiladi)
+    if (!s) { $('#qr').innerHTML = ''; return; } // Böş
+    const hit = st.items.filter(i => { // Mos keladiganlar
+      const secret = i.type === 'letter' && i.to === me && !i.opened; // Yopiq xat matni qidirilmasin
+      return norm([i.title, i.label, i.value, i.note, i.when, i.cat, secret ? '' : i.text].join(' ')).includes(s); // Matnda bormi
+    }).slice(0, 40); // Köpi bilan 40 ta
+    $('#qr').innerHTML = hit.length ? hit.map(i => `<li class="row"><span class="mk ok" style="background:var(--soft);color:var(--red-ink)">${ic(T[i.type].i)}</span><button class="rb" data-act="goto" data-id="${esc(i.id)}"><p class="rt">${esc(i.title || i.label)}${lk(i)}</p><p class="rm">${T[i.type].n}${i.value ? ` · ${esc(i.value)}` : ''}</p></button></li>`).join('') : `<li class="mute" style="padding:14px 0">Heç narsa topilmadi.</li>`; // Natijalar
+  }); // input tugadi
+} // search tugadi
+
+function readLetter(l, fresh) { // Xatni öqiş (yangi oçilganda konvert animatsiyasi bilan)
+  const env = fresh && !reduced() ? '<svg class="lenv" viewBox="0 0 96 68" aria-hidden="true"><rect x="2" y="4" width="92" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 63l31-24M91 63L60 39" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".45"/><path class="flap" d="M4 4l44 32L92 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' : ''; // Oçilayotgan konvert
+  sheet(`${env}<p class="lbl">${esc(nm(l.by))}dan · ${fmt(iso(new Date(Number(l.at) || Date.now())))}</p><h3>${esc(l.title)}</h3><p class="letter">${esc(l.text)}</p>${l.by === me && !l.opened ? `<div class="acts"><button class="ghost" data-act="del" data-id="${esc(l.id)}">Öçiriş</button></div>` : ''}`); // Xat oynasi
+} // readLetter tugadi
+
+// ================== 12. PIN QULF ==================
+let pinBuf = ''; // Kiritilayotgan PIN
+const dots = () => document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); // Nuqtalarni yangilaş
+function unlock() { fadeHide($('#lock'), () => { $('#lk-pw').hidden = true; $('#lk-pin').hidden = false; $('#lk-pass').value = ''; $('#lk-err').textContent = ''; pinBuf = ''; dots(); if (ui.tab === 'home') celebrate(); }); } // Qulfni asta oçiş (yubiley bölsa, keyin yurakçalar)
+async function key(v) { // Raqam bosilganda
+  if (v === 'del') pinBuf = pinBuf.slice(0, -1); else if (pinBuf.length < 4) pinBuf += v; // Öçiriş yoki qöşiş
+  dots(); if (pinBuf.length < 4) return; // Hali 4 ta emas
+  if ((await hash(pinBuf)) === ls.get(PINKEY)) { unlock(); return; } // Töğri
+  const d = $('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); // Xato: silkitiş
+  pinBuf = ''; setTimeout(dots, 300); // Tozalaş
+} // key tugadi
+$('#lk-pw').addEventListener('submit', async e => { // PINʼni unutganda parol bilan tasdiqlaş
+  e.preventDefault(); $('#lk-err').textContent = ''; // Tozalaş
+  if (auth) await auth.authStateReady(); // Kiriş holati aniqlanişini kutiş
+  const u = auth?.currentUser; if (!u) { ls.del(PINKEY); unlock(); return; } // Kirilmagan bölsa PIN keraksiz
+  try { await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, $('#lk-pass').value)); ls.del(PINKEY); unlock(); toast("PIN-kod öçirildi. Xohlasangiz, sozlamalarda yangisini örnating."); } // Parol töğri
+  catch (err) { $('#lk-err').textContent = authMsg(err); } // Xato
+}); // submit tugadi
+
+// ================== 13. ONLAYN HOLAT ==================
+// Har kim ilova ekranda oçiq turganda har daqiqada "men şu yerdaman" deb yozadi. 2,5 daqiqa yangilanmasa, oflayn hisoblanadi.
+const PRES_MS = 150000; // Onlayn hisoblaniş muddati (millisekund)
+const presOf = w => { const x = st.pres[w]; return { on: !!(x && x.on && Date.now() - x.at < PRES_MS), at: x ? x.at : 0 }; }; // Bir kişining holati
+const presTxt = x => (x.on ? 'onlayn' : x.at ? `${ago(x.at)} onlayn edi` : 'hali kirmagan'); // Holat matni
+function presInner() { const p = other(me), x = presOf(p); return `<span class="pdot${x.on ? ' on' : ''}"></span><span>${esc(nm(p))} · ${presTxt(x)}</span>`; } // Nuqta + ism + holat
+function presUI() { // Onlayn holatni ekranda yangilaş (butun sahifani qayta çizmasdan)
+  if (!me) return; // Hali kirilmagan
+  const p = other(me), x = presOf(p), c = $('#pchip'), h = presInner(); // Şerik, uning holati, sarlavhadagi belgi
+  c.hidden = false; c.querySelector('.av').textContent = (nm(p)[0] || '?').toUpperCase(); // Ismning boş harfi
+  c.querySelector('.pdot').classList.toggle('on', x.on); c.setAttribute('aria-label', `${nm(p)}: ${presTxt(x)}`); // Nuqta rangi va ekran öquvçi uçun matn
+  document.querySelectorAll('[data-pres]').forEach(e => { if (e._h !== h) { e._h = h; e.innerHTML = h; } }); // Boş sahifa va joylaşuvdagi yozuvlar (faqat özgarganda)
+} // presUI tugadi
+let beatT = 0, beatN = 0; // Taymer va hisoblagiç
+function beat() { if (me && user && document.visibilityState === 'visible') DB.pres(true); } // "Men onlaynman" deb yoziş
+function startBeat() { stopBeat(); beat(); beatT = setInterval(() => { presUI(); if (++beatN % 2 === 0) beat(); }, 30000); } // Har 30 soniyada ekranni, har daqiqada bazani yangilaş
+function stopBeat() { clearInterval(beatT); beatT = 0; } // Töxtatiş
+
+// ================== 14. JOYLAŞUV ==================
+let watchId = null, lastSent = 0, autoTried = false, locErr = false; // Kuzatuv holati
+function stopWatch() { if (watchId !== null) navigator.geolocation.clearWatch(watchId); watchId = null; } // Kuzatuvni töxtatiş
+function stopLoc(msg) { stopWatch(); if (me) DB.loc({ on: false, at: Date.now() }); if (msg) toast(msg); } // Ulaşişni öçiriş (koordinatalar bazadan öçadi)
+function startLoc(resume = false) { // Ulaşişni boşlaş
+  if (!('geolocation' in navigator)) { toast('Bu qurilmada joylaşuv mavjud emas'); return; } // Qöllab-quvvatlanmaydi
+  stopWatch(); lastSent = 0; locErr = false; // Tozalaş
+  if (!resume) DB.loc({ on: true, at: Date.now() }); // "Yoqilgan" deb belgilaş
+  watchId = navigator.geolocation.watchPosition(p => { // Har yangi joylaşuvda
+    const now = Date.now(); if (now - lastSent < 20000) return; lastSent = now; // 20 soniyada bir martadan köp yozmaslik
+    DB.loc({ on: true, lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), at: now }); // Bazaga yoziş
+  }, err => { // Xato bölsa
+    if (err.code === 1) stopLoc('Joylaşuvga ruxsat berilmadi. Telefon sozlamalarida ruxsat bering.'); // Ruxsat yöq
+    else if (!locErr) { locErr = true; toast("Joylaşuvni aniqlab bölmayapti, qayta urinilmoqda…"); } // Vaqtinça xato
+  }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 30000 }); // Sozlamalar
+} // startLoc tugadi
+function autoLoc() { if (autoTried || !me) return; autoTried = true; if (st.loc[me]?.on) startLoc(true); } // Ilova oçilganda ulaşiş yoqilgan bölsa davom ettiriş
+
+// ================== 15. BOSIŞLARNI BOŞQARIŞ ==================
+document.addEventListener('click', async e => { // Barça bosişlar şu yerda
+  if (e.target.closest('a[href]')) return; // Havolalar öz işini qilsin
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return; // data-act bölmasa çiqiş
+  const a = el.dataset.act, id = el.dataset.id, v = el.dataset.v; // Amal, ID, qiymat
+  const it = id ? st.items.find(i => i.id === id) : null; // Tegişli yozuv
+  switch (a) { // Amal turiga qarab
+    case 'tab': { ui.tab = el.dataset.tab; ui.quiz = null; render(); scrollTo(0, 0); // Bölimga ötiş
+      const ico = el.closest('.tabs') ? el.querySelector('svg') : null; if (ico) { ico.classList.remove('popa'); void ico.getBoundingClientRect(); ico.classList.add('popa'); } break; } // Menyu ikonkasi yengil sakraydi
+    case 'go': closeSheet(); ui.tab = el.dataset.tab; if (el.dataset.k) ui[el.dataset.k] = v; render(); scrollTo(0, 0); break; // Bölim + içki tab
+    case 'set': ui[el.dataset.k] = v; if (el.dataset.k === 'know') ui.quiz = null; render(); break; // Segment yoki chip
+    case 'close': closeSheet(); break; // Oynani yopiş
+    case 'fab': { const c = { wishes: 'wish', know: ui.know === 'rules' ? 'rule' : 'fav', plans: ui.plans === 'plans' ? 'plan' : 'date', us: ui.us === 'mem' ? 'memory' : ui.us === 'letters' ? 'letter' : null }[ui.tab]; // Mos tur
+      if (c) openForm(c); else sheet(`<h3>Nima qöşamiz?</h3><div class="choose">${Object.entries(T).map(([k, t]) => `<button data-act="add" data-type="${k}">${ic(t.i)}<span>${t.n}</span></button>`).join('')}</div>`); break; } // Bölmasa tanlov oynasi
+    case 'add': openForm(el.dataset.type); break; // Tanlangan tur formasi
+    case 'addfav': openForm('fav', null, { label: el.dataset.l, group: el.dataset.g, about: ui.about }); break; // Tez qöşiş
+    case 'edit': if (!it) break; if (it.type === 'letter' && (it.to === me || it.opened)) { readLetter(it); break; } openForm(it.type, it.id); break; // Tahrirlaş yoki xatni öqiş
+    case 'del': if (it && await ask("Rostdan ham öçirilsinmi?", "Öçiriş")) { removeEntry(id); closeSheet(); render(); toast("Öçirildi"); } break; // Öçiriş
+    case 'done': if (it) { const d = !it.done, row = el.closest('.row'); // Yangi holat va qator
+      const go = () => { DB.upd(id, { done: d, doneAt: d ? Date.now() : null, upd: Date.now() }, it.priv); if (d && st.marks[id]) DB.mark(id, false); }; // Bazaga yoziş (bajarilsa sovğa belgisi ham olinadi)
+      if (d) toast('Ajoyib, bajarildi!'); // Xabar
+      if (row && !reduced()) { row.classList.add('leaving'); setTimeout(go, 480); } else go(); } break; // Qator çiqib ketgaç yoziş
+    case 'status': if (it) DB.upd(id, { status: { todo: 'doing', doing: 'done', done: 'todo' }[it.status] || 'doing', upd: Date.now() }, it.priv); break; // Reja holati
+    case 'star': $('#f-prio').value = v; el.parentElement.querySelectorAll('button').forEach((b, i) => { b.innerHTML = ic('star', i < v ? 'on' : ''); }); break; // Yulduz tanlaş
+    case 'rmph': form.photos.splice(Number(el.dataset.i), 1); photosUI(); break; // Rasmni olib taşlaş
+    case 'photo': { const pid = it?.photos?.[Number(el.dataset.i)]; if (!pid) break; sheet(`<h3>${esc(it.title)}</h3><img class="big-img" id="bigimg" alt="">`); const d = await photoGet(String(pid), !!it.priv); if (d && $('#bigimg')) $('#bigimg').src = d; break; } // Rasmni katta köriş
+    case 'mood': fx.mood = v; DB.mood(st.moods[me]?.m === v ? null : { m: v, at: Date.now() }); break; // Kayfiyat (tanlangan belgi sakraydi)
+    case 'pick': { const c = items('wish').filter(x => (x.about || 'b') === other(me) && !x.done && x.id !== ui.pick); // Nomzodlar
+      if (!c.length) { toast(ui.pick ? "Boşqa xohiş yöq" : "Hali bajarilmagan xohiş yöq"); break; } // Böş
+      ui.pick = c[Math.floor(Math.random() * c.length)].id; fx.pick = 1; render(); break; } // Tasodifiy tanlaş (yangi ğoya kötarilib çiqadi)
+    case 'qstart': ui.quiz = { ids: shuffle(items('fav').filter(x => (x.about || 'b') === other(me)).map(x => x.id)), i: 0, ok: 0, show: false }; render(); break; // Testni boşlaş
+    case 'qshow': if (ui.quiz) { ui.quiz.show = true; render(); } break; // Javobni körsatiş
+    case 'qans': { const q = ui.quiz; if (!q) break; q.ok += Number(v); q.i++; q.show = false; // Javob
+      if (q.i >= q.ids.length) { const b = st.quiz; if (!b || !b.t || q.ok / q.ids.length >= b.s / b.t) DB.quiz({ s: q.ok, t: q.ids.length, at: Date.now() }); } // Eng yaxşi natija
+      render(); break; } // Keyingi savol
+    case 'openLetter': if (it && await ask(`"${it.title}" xatini hozir oçasizmi?`, 'Oçiş')) { const now = Date.now(); DB.upd(id, { opened: now, upd: now }, false); readLetter({ ...it, opened: now }, true); } break; // Xatni oçiş (konvert animatsiyasi bilan)
+    case 'loc': if (st.loc[me]?.on) stopLoc("Joylaşuv ulaşiş öçirildi"); else startLoc(); break; // Joylaşuv
+    case 'mark': if (it) { const on = !st.marks[id]; fx.mark = id; DB.mark(id, on); toast(on ? "Belgilandi. Buni faqat siz körasiz." : 'Belgi olib taşlandi'); } break; // "Men sovğa qilaman" belgisi
+    case 'pres': { const p = other(me); if (p) toast(`${nm(p)} · ${presTxt(presOf(p))}`); break; } // Şerik holati
+    case 'search': search(); break; // Qidiruv
+    case 'goto': if (it) { const t = T[it.type]; closeSheet(); ui.tab = t.tab; if (t.sub) ui[t.tab] = t.sub; if (it.about) ui.about = it.about; if (it.type === 'wish') { ui.cat = 'all'; ui.wf = it.done ? 'done' : 'open'; } render(); scrollTo(0, 0); } break; // Topilganga ötiş
+    case 'settings': settings(); break; // Sozlamalar
+    case 'ann': annSheet(); break; // Yubileylar oynasi
+    case 'rmcat': { const i = Number(el.dataset.i); if (st.meta.cats.length < 2) { toast("Kamida bitta bölim qolişi kerak"); break; } // Oxirgisi qolsin
+      if (await ask(`"${st.meta.cats[i]}" bölimi öçirilsinmi? Undagi xohişlar "Hammasi"da qoladi.`, "Öçiriş")) { if (ui.cat === st.meta.cats[i]) ui.cat = 'all'; setMeta({ cats: st.meta.cats.filter((_, j) => j !== i) }); settings(); } break; } // Öçiriş
+    case 'pindel': if (await ask("PIN-kod öçirilsinmi?", "Öçiriş")) { ls.del(PINKEY); settings(); toast("PIN-kod öçirildi"); } break; // PIN öçiriş
+    case 'key': key(v); break; // PIN klaviaturasi
+    case 'forgot': $('#lk-pin').hidden = true; $('#lk-pw').hidden = false; $('#lk-pass').focus(); break; // PINʼni unutdim
+    case 'lkback': $('#lk-pw').hidden = true; $('#lk-pin').hidden = false; break; // Orqaga
+    case 'exp': exportPrep(); break; // Zaxira tayyorlaş
+    case 'expsave': exportSave(); break; // Zaxirani saqlaş
+    case 'imp': importUI(); break; // Tiklaş oynasi
+    case 'doimp': mergeData($('#impt').value); break; // Birlaştiriş
+    case 'insthelp': installHelp(); break; // Örnatiş yöriqnomasi
+    case 'instx': ls.set(INSTKEY, '1'); render(); break; // Eslatmani yopiş
+    case 'install': if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; closeSheet(); if (r.outcome === 'accepted') toast("Örnatildi!"); } break; // Android: örnatiş
+    case 'logout': if (!me || await ask("Hisobdan çiqasizmi? Bu telefondagi nusxa tozalanadi, maʼlumotlar bulutda qoladi.", 'Çiqiş')) logout(); break; // Çiqiş
+    case 'reset': { const em = $('#l-email')?.value.trim(); if (!em) { $('#l-err').textContent = 'Avval emailingizni yozing.'; break; } // Parolni tiklaş
+      try { await fb.sendPasswordResetEmail(auth, em); $('#l-err').textContent = ''; toast('Parolni tiklaş havolasi emailingizga yuborildi. Spam papkasini ham tekşiring.'); } catch (err) { $('#l-err').textContent = authMsg(err); } break; } // Yuboriş
+    case 'role': { if (!user) break; el.disabled = true; // Rolni tanlaş
+      try { await fb.setDoc(ref('members', user.uid), { role: v, email: user.email || '', at: Date.now() }); me = v; ls.set(ROLEKEY + user.uid, v); enter(); toast(`Xuş kelibsiz, ${nm(v)}!`); } // Saqlaş va kiriş
+      catch (err) { el.disabled = false; if (String(err.code).includes('permission-denied')) gateDenied(); else toast(errMsg(err)); } break; } // Xato
+    case 'reload': location.reload(); break; // Qayta yuklaş
+  } // switch tugadi
+}); // click tugadi
+
+document.addEventListener('change', async e => { // Maydon qiymati özgarganda
+  const t = e.target; // Özgargan element
+  if (t.dataset.meta) { // Sozlamalardagi maydon
+    const k = t.dataset.meta, v = t.value.trim(); // Kalit va qiymat
+    if (k === 'start') setMeta({ start: okDate(v) ? v : '' }); else setMeta({ names: { [k]: v || (k === 'a' ? 'Yigit' : 'Oişa') } }); // Sana yoki ism
+    toast('Saqlandi'); // Xabar
+  } // meta tugadi
+  if (t.id === 'f-file' && form) { // Rasm tanlanganda
+    const files = [...t.files].slice(0, 3 - form.photos.length); // Köpi bilan 3 ta
+    for (const f of files) { try { form.photos.push({ src: await compress(f) }); } catch (err) { toast("Rasmni öqib bölmadi"); } } // Kiçraytirib qöşiş
+    photosUI(); // Qayta çiziş
+  } // file tugadi
+  if (t.id === 'impf' && t.files[0]) $('#impt').value = await t.files[0].text(); // Zaxira faylini öqiş
+}); // change tugadi
+
+document.addEventListener('input', e => e.target.classList?.remove('err')); // Yozişni boşlaganda xato belgisini oliş
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden && $('#dlg').hidden) closeSheet(); }); // Esc oynani yopadi
+addEventListener('online', () => { online = true; later(); }); // Internet qaytdi
+addEventListener('offline', () => { online = false; later(); }); // Internet uzildi
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; }); // Android: örnatiş imkoniyati
+addEventListener('pagehide', () => { if (me) DB.pres(false); }); // Sahifa yopilayotganda "oflayn" deb yoziş
+document.addEventListener('visibilitychange', () => { // Ilova fonga ötganda yoki qaytganda
+  if (document.visibilityState !== 'visible') { if (me) DB.pres(false); return; } // Fonga ötdi: "oflayn" deb yoziş
+  if (me) { beat(); presUI(); } // Qaytdi: "onlayn" deb yoziş
+  if (me && st.loc[me]?.on) startLoc(true); // Joylaşuv kuzatuvini yangilaş (iPhone fonda töxtatib qöyadi)
+  later(); // "... daqiqa oldin" yozuvlarini yangilaş
+}); // visibilitychange tugadi
+
+// ================== 16. IŞGA TUŞIRIŞ ==================
+if (ls.get(PINKEY)) $('#lock').hidden = false; // PIN bölsa qulf ekrani
+boot(); // Kirişni tekşiriş va boşlaş
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || EMU)) navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW', err)); // Internetsiz işlaş uçun yordamçi (service worker)
+
+} // Blok tugadi
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+rules_version = '2'; // Qoidalar tilining 2-versiyasi
+// Oişa uçun Firestore xavfsizlik qoidalari (Firebase konsoli → Firestore → Rules)
+service cloud.firestore { // Firestore bazasi uçun qoidalar
+  match /databases/{database}/documents { // Bazadagi barça hujjatlar
+
+    function isUs() { // "Bu bizmi?" degan tekşiruv
+      return request.auth != null // Saytga kirgan bölişi şart
+        && request.auth.token.email.lower() in ['EMAIL1', 'EMAIL2']; // Faqat şu ikki email (EMAIL1 va EMAIL2 örniga emaillarni kiçik harflar bilan yozing)
+    } // Tekşiruv tugadi
+
+    match /{col}/{id} { // Umumiy maʼlumotlar: ikkalangiz körasiz va yozasiz
+      allow read, write: if isUs() && col in ['items', 'photos', 'meta', 'moods', 'loc', 'presence']; // Faqat şu bölimlarga ruxsat
+    } // Umumiy qism tugadi
+
+    match /members/{uid} { // "Men kimman" yozuvi
+      allow read: if isUs(); // Ikkalangiz öqiysiz
+      allow write: if isUs() && request.auth.uid == uid; // Har kim faqat özinikini yozadi
+    } // "Men kimman" qismi tugadi
+
+    match /users/{uid}/{document=**} { // Şaxsiy maʼlumotlar (maxfiy yozuvlar, sovğa belgilari, test natijasi)
+      allow read, write: if isUs() && request.auth.uid == uid; // Faqat egasining özi köradi
+    } // Şaxsiy qism tugadi
+  } // Hujjatlar qismi tugadi
+} // Qoidalar tugadi
