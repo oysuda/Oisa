@@ -79,7 +79,7 @@ p{margin:0} /* Paragraf böşliqlarini olib taşlaş */
 .fab .i{width:28px;height:28px;stroke-width:2} /* "+" belgisi kattaroq */
 
 /* ===== BOŞ SAHIFA ===== */
-.hero{background:var(--red) radial-gradient(120% 90% at 100% 0,#a3203a 0,transparent 62%);color:#fff;padding:12px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;border-radius:0 0 30px 30px} /* Qizil sarlavha bloki */
+.hero{position:relative;isolation:isolate;background:radial-gradient(90% 75% at 0 100%,var(--hg,transparent) 0,transparent 70%),radial-gradient(120% 90% at 100% 0,var(--hh,#a3203a) 0,transparent 62%),var(--hb,var(--red));color:#fff;padding:12px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;border-radius:0 0 30px 30px} /* Rangli sarlavha bloki: rangi fasl va bayramga qarab özgaradi (pastda "MAVZULAR") */
 .kick{font-size:15px;opacity:.85;margin-bottom:4px} /* "Ikkimizning daftarimiz" */
 .word{font-size:clamp(46px,13vw,60px);font-style:italic;line-height:1.05} /* Katta "Oişa" yozuvi */
 .days{margin-top:14px;font-size:16px} /* "... kun birgamiz" */
@@ -295,6 +295,68 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
 @keyframes nyfall{to{transform:translate3d(0,calc(100vh + 28px),0)}} /* Qor parçasi pastga tuşadi */
 @keyframes nysway{from{transform:translateX(-12px)}to{transform:translateX(12px)}} /* Qor parçasi yonga tebranadi */
 
+/* ===== FASL VA BAYRAM MAVZULARI (faqat boş sahifadagi rangli blok) ===== */
+[data-th=winter]{--hb:#5c0b1f;--hh:#8c3352;--hg:rgba(214,232,255,.16)} /* Qiş: sovuqroq qizil, muzday yoruğlik */
+[data-th=newyear]{--hb:#5a0a1c;--hh:#9e1b32;--hg:rgba(255,205,105,.13)} /* Yangi yil: töq qizil, oltin nur */
+[data-th=spring]{--hb:#7b1634;--hh:#bf4a6c;--hg:rgba(255,196,214,.2)} /* Bahor: puşti-qizil, gul rangi */
+[data-th=summer]{--hb:#84191c;--hh:#cf542c;--hg:rgba(255,196,96,.15)} /* Yoz: issiq qizil, quyoş nuri */
+[data-th=autumn]{--hb:#6c1a12;--hh:#b2461b;--hg:rgba(255,170,64,.12)} /* Kuz: zang rang, sarğiş nur */
+[data-th=feb14]{--hb:#880f2e;--hh:#d4396a;--hg:rgba(255,150,184,.24)} /* 14-fevral: yorqin qizil-puşti */
+[data-th=mar8]{--hb:#781240;--hh:#c0457a;--hg:rgba(255,226,92,.14)} /* 8-mart: puşti-binafşa, mimoza nuri */
+[data-th=navruz]{--hb:#0f4a35;--hh:#2e8a5d;--hg:rgba(255,214,102,.22)} /* Navröz: zumrad yaşil, quyoş */
+[data-th=hayit]{--hb:#10263f;--hh:#1f4f6e;--hg:rgba(255,210,122,.12)} /* Hayit: tungi kök, oltin oy nuri */
+[data-th=bday]{--hb:#6a0f2a;--hh:#b0304e;--hg:rgba(255,206,112,.14)} /* Tuğilgan kun: qizil, oltin */
+.top.hero-on{background:var(--hb,var(--red))} /* Boş sahifada yuqori panel ham mavzu rangida */
+.top.hero-on .pchip .pdot{border-color:var(--hb,var(--red))} /* Şerik belgisidagi nuqta çeti */
+.top.hero-on .locon::after{box-shadow:0 0 0 2px var(--hb,var(--red))} /* Joylaşuv belgisidagi nuqta çeti */
+.hero .ann.on{color:var(--hb,var(--red))} /* Bugungi yubiley yorliği mavzu rangida */
+[data-th=newyear] .hero,[data-th=bday] .hero{padding-top:38px} /* Tepadagi çiroqlar yoki bayroqçalar uçun joy */
+.fx{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none} /* Bezak qatlami: matn ortida, blok içida */
+.fx-p{position:absolute;inset:0} /* Harakatlanuvçi zarraçalar maydoni */
+.fx-p i{position:absolute;top:0;height:100%;width:var(--w);animation:fxfall var(--t) linear infinite;animation-delay:var(--dl)} /* Zarraça yöli (blok balandligiça): tepadan pastga */
+.fx-p i.up{animation-name:fxrise} /* Pastdan tepaga kötariladiganlar */
+.fx-p i.st{height:var(--w);animation:none} /* Joyida turadiganlar (yulduzlar) */
+.fx-p b{position:absolute;left:0;top:0;width:var(--w);height:var(--w);color:var(--c);opacity:var(--o);animation:fxsway var(--r) ease-in-out infinite alternate;animation-delay:var(--dl)} /* Zarraça yonga tebranadi */
+.fx-p i.st b{animation:none} /* Yulduzlar tebranmaydi */
+.fx-p b::after{content:"";position:absolute;inset:0} /* Zarraçaning şakli (pastda turiga qarab) */
+.fx-p svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;overflow:visible} /* SVG şakllar: gul, yurak, şar */
+.p-snow b::after{border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.6)} /* Qor parçasi */
+.p-petal b::after{inset:0 10%;border-radius:0 85% 0 85%;background:linear-gradient(135deg,#fff,var(--c) 70%);animation:fxtumble var(--r2) linear infinite;animation-delay:var(--dl)} /* Örik gulbargi: havoda ağdarilib tuşadi */
+.p-bloom svg{animation:fxspin calc(var(--r2) * 2) linear infinite;animation-delay:var(--dl)} /* Butun gul: sekin aylanadi */
+.p-gleaf b::after{border-radius:0 100% 0 100%;background:linear-gradient(45deg,transparent 46%,rgba(60,20,0,.3) 50%,transparent 54%),var(--c);animation:fxtumble var(--r2) linear infinite;animation-delay:var(--dl)} /* Barg: örtasida tomiri bor, ağdarilib tuşadi */
+.p-leaf svg{animation:fxtumble var(--r2) linear infinite;animation-delay:var(--dl)} /* Zarang bargi: havoda ağdarilib tuşadi */
+.p-glint b::after{border-radius:50%;background:radial-gradient(circle,#fffbe8 0,var(--c) 40%,transparent 70%);animation:fxtw var(--r2) ease-in-out infinite;animation-delay:var(--dl)} /* Quyoş zarrasi: miltillab kötariladi */
+.p-heart svg{animation:fxrock var(--r2) ease-in-out infinite alternate;animation-delay:var(--dl)} /* Yurakça: yengil çayqaladi */
+.p-puff b::after{border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff7b8 0,var(--c) 50%,#e3a800 100%);box-shadow:0 0 7px rgba(255,214,60,.45)} /* Mimoza ğuncasi */
+.p-star b::after{background:var(--c);-webkit-clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:fxtw var(--r) ease-in-out infinite;animation-delay:var(--dl)} /* Tört burçakli yulduz: miltillaydi */
+.p-conf b::after{inset:0 28%;border-radius:1px;background:var(--c);animation:fxtumble var(--r2) linear infinite;animation-delay:var(--dl)} /* Konfetti: ağdarilib tuşadi */
+.fx-p i.p-ball{animation-name:fxriseb} /* Havo şari: yuqoriroqqaça kötariladi */
+.p-ball b{height:calc(var(--w) * 1.9)} /* Şar ipi bilan birga */
+.p-ball svg{transform-origin:50% 30%;animation:fxrock calc(var(--r2) * 1.4) ease-in-out infinite alternate;animation-delay:var(--dl)} /* Şar yengil çayqaladi */
+.o-flake{position:absolute;top:-22px;right:-22px;width:120px;height:120px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;opacity:.13;animation:fxspin 160s linear infinite} /* Qiş: katta xira qor yulduzi, juda sekin aylanadi */
+.o-swag{position:absolute;left:0;right:0;top:0;height:44px} /* Tepadagi osilgan ip */
+.o-swag svg{position:absolute;left:0;top:0;width:100%;height:20px;overflow:visible} /* Ip çiziği (eni blokka moslaşadi) */
+.o-swag path{fill:none;stroke:rgba(255,255,255,.42);stroke-width:1.2;vector-effect:non-scaling-stroke} /* Ingiçka oq ip */
+.o-bl{position:absolute;width:8px;height:11px;margin:2px 0 0 -4px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 1px var(--c);animation:fxbulb 4.8s ease-in-out infinite} /* Yangi yil çiroqçasi: sekin yonib-öçadi */
+.o-bl::before{content:"";position:absolute;left:2px;right:2px;top:-3px;height:4px;border-radius:1px;background:rgba(255,255,255,.6)} /* Çiroq qalpoqçasi */
+.o-fl{position:absolute;width:13px;height:16px;margin-left:-6.5px;background:var(--c);-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:fxflag 3.6s ease-in-out infinite alternate} /* Tuğilgan kun bayroqçasi: yengil tebranadi */
+.o-moon{position:absolute;top:10px;right:18px;width:60px;height:60px;fill:#f7d98f;filter:drop-shadow(0 0 12px rgba(255,214,130,.5))} /* Hayit: oltin oy */
+.o-moon .o-ms{animation:twinkle 4s ease-in-out infinite} /* Oy yonidagi yulduz miltillaydi */
+.o-sun{position:absolute;top:-120px;right:-120px;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(rgba(255,226,150,.14) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);mask-image:radial-gradient(closest-side,#000 20%,transparent);animation:fxspin 140s linear infinite} /* Quyoş nurlari: juda sekin aylanadi */
+.o-sun::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,rgba(255,242,196,.6) 0,rgba(255,206,112,.22) 45%,transparent 72%)} /* Quyoşning özi */
+.o-twig{position:absolute;top:0;right:0;width:150px;height:110px;transform-origin:100% 0;animation:fxbough 8s ease-in-out infinite alternate} /* Gulli şox (bahor, 8-mart): şamolda sekin tebranadi */
+@keyframes fxfall{0%{transform:translateY(-26px);opacity:0}12%,88%{opacity:1}100%{transform:translateY(100%);opacity:0}} /* Tepada asta paydo bölib pastga tuşadi */
+@keyframes fxrise{0%{transform:translateY(100%);opacity:0}12%,88%{opacity:1}100%{transform:translateY(-30px);opacity:0}} /* Pastdan kötarilib, tepada asta yöqoladi */
+@keyframes fxriseb{0%{transform:translateY(100%);opacity:0}12%,85%{opacity:1}100%{transform:translateY(-90px);opacity:0}} /* Havo şari kötariladi */
+@keyframes fxsway{from{transform:translateX(-9px)}to{transform:translateX(9px)}} /* Yonga tebraniş */
+@keyframes fxspin{to{transform:rotate(360deg)}} /* Aylaniş */
+@keyframes fxtumble{to{transform:rotate3d(1,.6,.2,360deg)}} /* Havoda ağdariliş */
+@keyframes fxrock{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}} /* Çayqaliş */
+@keyframes fxtw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:none}} /* Miltillaş */
+@keyframes fxbulb{0%,100%{opacity:1}50%{opacity:.5}} /* Çiroq yonib-öçişi */
+@keyframes fxflag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}} /* Bayroqça tebranişi */
+@keyframes fxbough{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}} /* Şox tebranişi */
+
 /* ===== XABAR (toast) ===== */
 #toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:22px;font-size:15px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);text-align:center} /* Qisqa xabar (pastdan suzib çiqadi) */
 #toast.on{opacity:1;transform:translate(-50%,0)} /* Körinadigan holat */
@@ -395,6 +457,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><!-- Öq -->
   <symbol id="i-del" viewBox="0 0 24 24"><path d="M21 5H8l-6 7 6 7h13zM12 9l6 6M18 9l-6 6"/></symbol><!-- Öçiriş (klaviatura) -->
   <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5.5 11h13v10h-13zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></symbol><!-- Qulf (maxfiy) -->
+  <symbol id="fx-fl" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="5" r="4.3"/><circle cx="14.76" cy="8.45" r="4.3"/><circle cx="12.94" cy="14.05" r="4.3"/><circle cx="7.06" cy="14.05" r="4.3"/><circle cx="5.24" cy="8.45" r="4.3"/></g><circle cx="10" cy="10" r="2.5" fill="#f3c14f"/></symbol><!-- Örik guli: 5 gulbarg va sariq örta (bahor, Navröz) -->
+  <symbol id="fx-bal" viewBox="0 0 30 56"><path fill="currentColor" d="M15 2C7.6 2 3 8 3 15c0 8.2 6.6 15.6 11 17.6h2c4.4-2 11-9.4 11-17.6C27 8 22.4 2 15 2zM13.4 32.6h3.2L15 35.2z"/><ellipse cx="10.4" cy="10.6" rx="2.6" ry="4.6" transform="rotate(-24 10.4 10.6)" fill="#fff" opacity=".4"/><path d="M15 35.2c-2.4 4 2.4 7 0 10.4s2.4 5.6 0 9.6" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/></symbol><!-- Havo şari: ipi va yaltiraği bilan (tuğilgan kun) -->
+  <symbol id="fx-mp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l1.5 3.5 2.3-1-.8 4.5 4-2-.8 2.8 4.3.7-3 2.5 1 1.5-4.5.5 1 3-4-1.5-.4 3.5v4h-1.2v-4l-.4-3.5-4 1.5 1-3-4.5-.5 1-1.5-3-2.5 4.3-.7-.8-2.8 4 2-.8-4.5 2.3 1z"/></symbol><!-- Zarang bargi (kuz) -->
 </svg>
 
 <div class="app"><!-- Ilovaning asosiy ustuni -->
@@ -490,7 +555,7 @@ const CFG = EMU ? { apiKey: 'demo-key', authDomain: 'demo-oisa.firebaseapp.com',
 const READY = !String(CFG.apiKey || '').startsWith('SIZNING'); // Sozlamalar kiritilganmi
 
 // ================== 1. ASOSIY SOZLAMALAR ==================
-const VERSION = '3.2'; // Ilova versiyasi (3.2: Yangi yil tabrigi)
+const VERSION = '3.3'; // Ilova versiyasi (3.3: fasl va bayram mavzulari)
 const PINKEY = 'oisa-pin'; // PIN-kod (faqat şu telefonda) saqlanadigan kalit
 const ROLEKEY = 'oisa-role-'; // "Men kimman" eslab qolinadigan kalit boşi
 const INSTKEY = 'oisa-inst'; // "Örnatiş" eslatmasi yopilganini eslab qoliş
@@ -635,6 +700,31 @@ function together(s) { // Birga ötgan vaqt: "2 yil 10 oy 1 kun"
   const d = -diff(addMon(s, k)), y = Math.floor(k / 12), m = k % 12; // Qolgan kunlar, yillar va oylar
   return [y && `${y} yil`, m && `${m} oy`, d && `${d} kun`].filter(Boolean).join(' ') || 'bugun boşlandi'; // Böş qismlarsiz matn
 } // together tugadi
+// ----- Fasl va bayram mavzulari: qaysi kuni boş sahifa qanday bezaladi -----
+const HAYIT = { 2027: ['03-09', '05-16'], 2028: ['02-26', '05-05'], 2029: ['02-14', '04-24'], 2030: ['02-04', '04-13'] }; // Hayitlarning kutilayotgan birinçi kunlari (Ramazon, Qurbon); aniq sana 1 kun farq qilişi mumkin
+function hijri(y, m, d) { // Hijriy sanani milodiy sanaga aylantiriş (jadval usuli, ±1 kun aniqlikda)
+  const jd = d + Math.ceil(29.5 * (m - 1)) + (y - 1) * 354 + Math.floor((3 + 11 * y) / 30) + 1948439.5 - 1; // Julian kun raqami
+  return new Date(1970, 0, 1 + Math.round(jd - 2440587.5)); // 1970-yil 1-yanvardan neça kun ötgani → telefon vaqtidagi sana
+} // hijri tugadi
+function hayitDays(y) { // Şu milodiy yildagi hayitlarning birinçi kunlari
+  if (HAYIT[y]) return HAYIT[y].map(s => pd(`${y}-${s}`)); // Jadvalda bölsa, öşa sanalar
+  const h = Math.floor(((y - 622) * 33) / 32), out = []; // Taxminiy hijriy yil; natija
+  for (let k = h - 1; k <= h + 2; k++) [hijri(k, 10, 1), hijri(k, 12, 10)].forEach(d => { if (d.getFullYear() === y) out.push(d); }); // Şavvol 1 (Ramazon hayiti) va Zulhijja 10 (Qurbon hayiti)
+  return out; // Natija
+} // hayitDays tugadi
+function themeOf(t, bday) { // Sana börliça mavzu: tuğilgan kun > hayit > 14-fevral > 8-mart > Navröz > Yangi yil > fasl
+  const y = t.getFullYear(), m = t.getMonth() + 1, d = t.getDate(), md = m * 100 + d; // Yil, oy, kun va "oy-kun" soni (214 = 14-fevral)
+  if (okDate(bday)) { // Tuğilgan kun kiritilgan bölsa
+    const b = pd(bday), bm = b.getMonth() + 1, leap = new Date(y, 1, 29).getDate() === 29; // Tuğilgan oy; bu yil kabisami
+    if (m === bm && d === (bm === 2 && b.getDate() === 29 && !leap ? 28 : b.getDate())) return 'bday'; // 29-fevralda tuğilgan bölsa, oddiy yilda 28-fevral
+  } // tuğilgan kun tugadi
+  if ([...hayitDays(y - 1), ...hayitDays(y)].some(h => { const k = Math.round((t - h) / 864e5); return k >= 0 && k <= 2; })) return 'hayit'; // Hayitning 3 kuni (yil oxiridagi hayit yangi yilga ötsa ham)
+  if (md === 214) return 'feb14'; // 14-fevral
+  if (md === 308) return 'mar8'; // 8-mart
+  if (md === 321) return 'navruz'; // Navröz
+  if (md >= 1225 || md <= 102) return 'newyear'; // Yangi yil: 25-dekabrdan 2-yanvargaça
+  return m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn'; // Fasllar: qiş, bahor, yoz, kuz
+} // themeOf tugadi
 function km(a, b) { // Ikki nuqta orasidagi masofa (km), Haversine formulasi
   const R = 6371, r = x => (x * Math.PI) / 180; // Yer radiusi; gradus → radian
   const dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); // Farqlar
@@ -663,7 +753,7 @@ const ls = { // Telefon xotirasi (faqat PIN va kiçik sozlamalar uçun)
 }; // ls tugadi
 
 // ================== 3. HOLAT (STATE) ==================
-const blankMeta = () => ({ names: { a: 'Yigit', b: 'Oişa' }, start: '', cats: CATS.slice() }); // Boşlanğiç umumiy sozlamalar
+const blankMeta = () => ({ names: { a: 'Yigit', b: 'Oişa' }, start: '', bday: '', cats: CATS.slice() }); // Boşlanğiç umumiy sozlamalar (bday — qizning tuğilgan kuni)
 let st = { meta: blankMeta(), items: [], moods: {}, loc: {}, quiz: null, marks: {}, pres: {} }; // Barça maʼlumotlar (bazadan keladi)
 let shItems = [], myItems = []; // Umumiy va faqat özimga körinadigan yozuvlar (alohida keladi, keyin birlaştiriladi)
 const fx = {}; // Bir martalik animatsiya belgilari
@@ -756,7 +846,7 @@ function removeEntry(id) { // Yozuvni (va uning rasmlarini) öçiriş
 function normMeta(x = {}) { // Bazadan kelgan umumiy sozlamalarni tekşiriş
   const b = blankMeta(), n = x.names && typeof x.names === 'object' ? x.names : {}; // Standart qiymatlar va ismlar
   const cats = Array.isArray(x.cats) ? x.cats.filter(c => typeof c === 'string' && c) : []; // Bölimlar
-  return { names: { a: String(n.a || b.names.a), b: String(n.b || b.names.b) }, start: okDate(x.start) ? x.start : '', cats: cats.length ? cats : b.cats }; // Natija
+  return { names: { a: String(n.a || b.names.a), b: String(n.b || b.names.b) }, start: okDate(x.start) ? x.start : '', bday: okDate(x.bday) ? x.bday : '', cats: cats.length ? cats : b.cats }; // Natija (notöğri sana bölsa — böş)
 } // normMeta tugadi
 
 let raf = 0; // Çiziş navbati
@@ -901,7 +991,7 @@ V.home = () => { // BOŞ SAHIFA
   const sealed = items('letter').filter(l => l.to === me && !l.opened).length; // Yopiq xatlar soni
   const pk = ui.pick ? st.items.find(i => i.id === ui.pick) : null; // Tanlangan ğoya
   return `
-  <section class="hero">
+  <section class="hero">${fxHTML(curTh)}
     <div>
       <p class="kick">Ikkimizning daftarimiz</p>
       <h1 class="word">Oişa</h1>
@@ -1134,6 +1224,60 @@ function homeFx() { // Boş sahifa effektlari: kunlarni sanaş va yubiley yurak�
   celebrate(); // Yubiley kuni yurakçalar
 } // homeFx tugadi
 
+// ----- Mavzu bezaklari: rangli blok ortida doimiy, juda sekin harakat -----
+const thNow = () => themeOf(today(), st.meta.bday); // Bugungi mavzu (tuğilgan kun sozlamalardan)
+const THC = document.querySelector('meta[name=theme-color]'); // Telefon yuqori paneli rangi
+let curTh = ''; // Hozir çizilgan mavzu
+const PK = { // Zarraça turlari: m — harakat (fall: tuşadi, up: kötariladi, st: joyida), t — bir marta öziş vaqti (s), s — ölçam (px), o — şaffoflik, c — ranglar, x — gorizontal oraliq (%), svg — şakl
+  snow: { m: 'fall', t: [15, 24], s: [2.5, 5.5], o: [0.55, 1], c: ['#fff'] }, // Qor parçasi
+  petal: { m: 'fall', t: [16, 23], s: [8, 12], o: [0.7, 1], c: ['#ffc9d8', '#ffdbe5', '#ffeef3'] }, // Örik gulbargi
+  bloom: { m: 'fall', t: [18, 25], s: [11, 15], o: [0.75, 1], c: ['#fff', '#ffe3ec'], svg: '<svg><use href="#fx-fl"/></svg>' }, // Butun gul
+  glint: { m: 'up', t: [17, 24], s: [5, 9], o: [0.55, 1], c: ['#ffd77a', '#ffe9a8'] }, // Quyoş zarrasi
+  leaf: { m: 'fall', t: [15, 21], s: [13, 19], o: [0.75, 1], c: ['#f2b33d', '#e07a2f', '#d4532d', '#f5d27a'], svg: '<svg><use href="#fx-mp"/></svg>' }, // Kuzgi zarang bargi
+  heart: { m: 'up', t: [17, 24], s: [11, 19], o: [0.35, 0.75], c: ['#fff', '#ffc2d1', '#ff8fab'], svg: '<svg><use href="#i-heart"/></svg>' }, // Yurakça
+  puff: { m: 'fall', t: [17, 24], s: [6, 10], o: [0.75, 1], c: ['#ffe14d', '#ffd21f', '#ffe97a'] }, // Mimoza ğuncasi
+  gleaf: { m: 'fall', t: [16, 22], s: [10, 14], o: [0.7, 1], c: ['#8fd19e', '#b9e4a8', '#6cbf84'] }, // Yaşil barg
+  star: { m: 'st', t: [1, 1], s: [6, 11], o: [0.6, 1], c: ['#ffe6a3', '#fff'] }, // Yulduz (joyida miltillaydi)
+  conf: { m: 'fall', t: [14, 20], s: [7, 10], o: [0.8, 1], c: ['#ffd166', '#ff8fab', '#fff', '#9ad8ff'] }, // Konfetti
+  ball: { m: 'up', t: [24, 30], s: [24, 30], o: [0.85, 0.95], c: ['#ffcf5c', '#ff9fb7', '#fff'], x: [56, 92], svg: '<svg><use href="#fx-bal"/></svg>' } // Havo şari (öng tomonda, matnni yopmasin)
+}; // PK tugadi
+const FXK = { // Har bir mavzuda qaysi zarraçalardan neçta
+  winter: [['snow', 18]], newyear: [['snow', 20]], spring: [['petal', 10], ['bloom', 4]], summer: [['glint', 16]], autumn: [['leaf', 12]], // Fasllar va Yangi yil
+  feb14: [['heart', 11]], mar8: [['puff', 12]], navruz: [['bloom', 6], ['gleaf', 6]], hayit: [['star', 16]], bday: [['conf', 16], ['ball', 3]] // Bayramlar
+}; // FXK tugadi
+const swag = (cls, n, C) => `<div class="o-swag"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="${[0, 1, 2, 3].map(i => `M${i * 25} 2Q${i * 25 + 12.5} 28 ${i * 25 + 25} 2`).join('')}"/></svg>${Array.from({ length: n }, (_, i) => { const u = ((i + 0.5) / n) * 4, t = u % 1; return `<i class="${cls}" style="left:${(u * 25).toFixed(2)}%;top:${(2 + 52 * t * (1 - t)).toFixed(1)}px;--c:${C[i % C.length]};animation-delay:-${((i * 1.7) % 4.8).toFixed(1)}s"></i>`; }).join('')}</div>`; // Tepada 4 ta egik ip va unga osilgan çiroqlar yoki bayroqçalar (har biri ip egriligiga mos balandlikda)
+const puffs = (x, y) => [[0, 0], [6, -3], [-5, -4], [3, 6], [-6, 4], [8, 4], [-1, -8]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="3.4" fill="#ffd52e"/><circle cx="${x + a - 1}" cy="${y + b - 1.2}" r="1.3" fill="#fff3a0"/>`).join(''); // Mimoza ğuncalari töplami (yaltiroq nuqtasi bilan)
+const ORN = { // Har bir mavzuning doimiy bezagi (bir marta tayyorlanadi)
+  winter: `<svg class="o-flake" viewBox="-50 -50 100 100">${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a})" d="M0 0V-46M0-18l-10-10M0-18l10-10M0-33l-7-7M0-33l7-7"/>`).join('')}</svg>`, // Qiş: katta, xira qor yulduzi
+  newyear: swag('o-bl', 12, ['#ffd36b', '#fff1cf', '#ff9db4']), // Yangi yil: rangli çiroqlar
+  spring: `<svg class="o-twig" viewBox="0 0 150 110"><g fill="none" stroke="#3b0a16" stroke-linecap="round"><path stroke-width="3.4" d="M154-2C130 12 110 26 94 44S64 76 40 84"/><path stroke-width="2" d="M122 13C112 8 104 6 96 6M94 44c-2 9 0 18 4 26M70 68c-6-6-13-9-20-10"/></g><g color="#fff"><use href="#fx-fl" x="88" y="-2" width="16" height="16"/><use href="#fx-fl" x="90" y="62" width="16" height="16"/><use href="#fx-fl" x="32" y="76" width="16" height="16"/></g><g color="#ffe3ec"><use href="#fx-fl" x="104" y="2" width="12" height="12"/><use href="#fx-fl" x="43" y="51" width="14" height="14"/><use href="#fx-fl" x="74.5" y="52.5" width="11" height="11"/><use href="#fx-fl" x="132" y="4" width="12" height="12"/></g><g fill="#ffb3c6"><circle cx="118" cy="20" r="2.4"/><circle cx="104" cy="52" r="2.2"/><circle cx="60" cy="80" r="2.2"/><circle cx="86" cy="74" r="2.2"/></g></svg>`, // Bahor: gullagan örik şoxi
+  summer: '<i class="o-sun"></i>', // Yoz: quyoş nurlari
+  mar8: `<svg class="o-twig" viewBox="0 0 150 110"><g fill="none" stroke-linecap="round"><path stroke="#8fbf78" stroke-width="9" stroke-dasharray="1.4 1.8" stroke-linecap="butt" opacity=".8" d="M128 10C122 26 118 40 118 56M96 40C96 54 92 66 86 76"/><path stroke="#a9cf8e" stroke-width="1.6" d="M154-2C132 10 112 24 96 40S66 70 44 82"/><path stroke="#a9cf8e" stroke-width="1" d="M128 10C122 26 118 40 118 56M96 40C96 54 92 66 86 76M112 24c-4-7-9-11-16-13M66 68c-2 6-6 10-12 12"/></g>${puffs(94, 12)}${puffs(52, 84)}${puffs(70, 50)}</svg>`, // 8-mart: mimoza şoxçasi
+  navruz: '<i class="o-sun"></i>', // Navröz: quyoş nurlari
+  hayit: '<svg class="o-moon" viewBox="0 0 40 40"><path d="M16.92 7.16A14 14 0 1 0 32.36 25.17A12 12 0 0 1 16.92 7.16z"/><path class="o-ms" d="M29.5 9l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>', // Hayit: oltin oy va yulduz
+  bday: swag('o-fl', 16, ['#ffd36b', '#ff9db4', '#fff']) // Tuğilgan kun: rangli bayroqçalar
+}; // ORN tugadi
+let fxKey = '', fxParts = [], fxT0 = 0; // Zarraçalar qaysi mavzu uçun yaratilgan, özlari va paydo bölgan vaqti
+const rnd = ([a, b]) => a + Math.random() * (b - a); // Oraliqdan tasodifiy son
+function fxMake(th) { // Mavzu zarraçalarini bir marta yaratiş (ekran qayta çizilganda joyidan sakramasin)
+  const out = []; // Natija
+  (FXK[th] || []).forEach(([k, n]) => { // Har bir tur
+    const p = PK[k], ph = shuffle(Array.from({ length: n }, (_, i) => i / n)); // Turi; teng taqsimlangan, aralaştirilgan fazalar (hammasi bir vaqtda tuşmasin)
+    for (let i = 0; i < n; i++) { // Har bir zarraça
+      const x = (i + 0.15 + Math.random() * 0.7) / n, t = rnd(p.t); // Eni böylab teng taqsimlangan joy; bir marta öziş vaqti
+      out.push({ k, m: p.m, x: p.x ? p.x[0] + x * (p.x[1] - p.x[0]) : x * 100, y: 6 + Math.random() * 82, t, ph: ph[i] * t, s: rnd(p.s), o: rnd(p.o), c: p.c[i % p.c.length], r: rnd([3.5, 6.5]), r2: rnd([5, 10]) }); // Joy, vaqt, faza, ölçam, şaffoflik, rang, tebraniş va aylaniş tezligi
+    } // for tugadi
+  }); // forEach tugadi
+  return out; // Natija
+} // fxMake tugadi
+function fxHTML(th) { // Rangli blok ortidagi bezak va zarraçalar
+  const now = performance.now() / 1000; // Hozirgi vaqt (soniya)
+  if (fxKey !== th) { fxKey = th; fxParts = fxMake(th); fxT0 = now; } // Mavzu almaşdi: yangi zarraçalar
+  const el = now - fxT0; // Ular paydo bölgandan beri ötgan vaqt: qayta çizilganda harakat uzilmay davom etadi
+  const parts = reduced() ? '' : fxParts.map(p => `<i class="p-${p.k}${p.m === 'fall' ? '' : ' ' + p.m}" style="left:${p.x.toFixed(1)}%;${p.m === 'st' ? `top:${p.y.toFixed(1)}%;` : ''}--w:${p.s.toFixed(1)}px;--o:${p.o.toFixed(2)};--c:${p.c};--t:${p.t.toFixed(1)}s;--r:${p.r.toFixed(1)}s;--r2:${p.r2.toFixed(1)}s;--dl:-${(el + p.ph).toFixed(2)}s"><b>${PK[p.k].svg || ''}</b></i>`).join(''); // Har biri: joyi, ölçami, rangi, tezligi va fazasi ("harakatni kamaytiriş" yoqilgan bölsa — zarraçalar yöq)
+  return `<div class="fx" aria-hidden="true">${ORN[th] || ''}${parts && `<div class="fx-p">${parts}</div>`}</div>`; // Bezak va zarraçalar
+} // fxHTML tugadi
+
 // ----- Yangi yil tabrigi: faqat unga, 2-yanvargaça, ilova har oçilganda bir marta -----
 const NY_END = new Date(2027, 0, 3); // 3-yanvar 00:00 (telefon vaqti bilan): şundan boşlab tabrik körinmaydi
 let nySeen = false; // Bu oçilişda tabrik körsatildimi (ilova qaytadan oçilganda yana false böladi)
@@ -1156,6 +1300,8 @@ function render() { // Ekranni çiziş
   if (!me) return; // Hali kirilmagan
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === ui.tab ? 'page' : 'false')); // Menyuda tanlanganini belgilaş
   $('.top').classList.toggle('hero-on', ui.tab === 'home'); // Boş sahifada kiçik nomni yaşiriş
+  curTh = thNow(); if (document.documentElement.dataset.th !== curTh) document.documentElement.dataset.th = curTh; // Bugungi fasl yoki bayram mavzusi (ranglar CSSʼda)
+  const tc = ui.tab === 'home' ? getComputedStyle(document.documentElement).getPropertyValue('--hb').trim() || '#7a0e22' : '#7a0e22'; if (THC && THC.content !== tc) THC.content = tc; // Telefon paneli rangi: boş sahifada mavzu rangi
   $('#locon').hidden = !st.loc[me]?.on; // Joylaşuv belgisini körsatiş
   const view = ui.tab === 'us' ? 'us/' + ui.us : ui.tab; // Joriy ekran nomi
   if (view === 'us/loc' && lastView === view && $('#mapf')) { $('#offn').innerHTML = offNote(); $('#locdyn').innerHTML = locDyn(); syncMap(false); presUI(); return; } // Joylaşuv sahifasida faqat özgaruvçan qismni yangilaş (xarita qayta yuklanmasin)
@@ -1306,7 +1452,9 @@ function settings() { // Sozlamalar oynasi
     <section class="set"><h4>Ismlar va sana</h4>
       <label class="fld"><span>Yigitning ismi</span><input id="s-na" type="text" data-meta="a" value="${esc(nm('a'))}"></label>
       <label class="fld"><span>Qizning ismi</span><input id="s-nb" type="text" data-meta="b" value="${esc(nm('b'))}"></label>
-      <label class="fld"><span>Tanişgan kuningiz</span><input id="s-st" type="date" data-meta="start" max="${iso(today())}" value="${esc(st.meta.start)}"></label></section>
+      <label class="fld"><span>Tanişgan kuningiz</span><input id="s-st" type="date" data-meta="start" max="${iso(today())}" value="${esc(st.meta.start)}"></label>
+      <label class="fld"><span>Qizning tuğilgan kuni</span><input id="s-bd" type="date" data-meta="bday" max="${iso(today())}" value="${esc(st.meta.bday)}"></label>
+      <p class="mute" style="font-size:14px">Şu kuni boş sahifa bayramona bezaladi.</p></section>
     <section class="set"><h4>Xohiş bölimlari</h4>
       <div class="chips">${st.meta.cats.map((c, i) => `<span class="chip">${esc(c)}<button data-act="rmcat" data-i="${i}" aria-label="${esc(c)} bölimini öçiriş">${ic('x')}</button></span>`).join('')}</div>
       <form id="catf" class="row2"><input id="s-cat" type="text" placeholder="Yangi bölim nomi"><button class="ghost" type="submit">Qöşiş</button></form></section>
@@ -1386,7 +1534,7 @@ function mergeData(txt) { // Zaxira bilan birlaştiriş
   } // for tugadi
   if (ops) w(batch.commit()); // Yoziş
   if (Array.isArray(o.marks)) o.marks.filter(x => typeof x === 'string' && /^[\w-]+$/.test(x) && !st.marks[x]).slice(0, 200).forEach(x => DB.mark(x, true)); // Sovğa belgilarini tiklaş
-  if (o.meta && typeof o.meta === 'object') { const m = normMeta(o.meta); setMeta({ cats: [...new Set([...st.meta.cats, ...m.cats])], ...(!st.meta.start && m.start ? { start: m.start } : {}) }); } // Bölimlar va sana
+  if (o.meta && typeof o.meta === 'object') { const m = normMeta(o.meta); setMeta({ cats: [...new Set([...st.meta.cats, ...m.cats])], ...(!st.meta.start && m.start ? { start: m.start } : {}), ...(!st.meta.bday && m.bday ? { bday: m.bday } : {}) }); } // Bölimlar va sanalar (bazada böş bölsa)
   closeSheet(); render(); toast(`${add} ta yangi, ${upd} ta yangilandi`); // Xabar
 } // mergeData tugadi
 
@@ -1443,7 +1591,7 @@ function presUI() { // Onlayn holatni ekranda yangilaş (butun sahifani qayta ç
 } // presUI tugadi
 let beatT = 0, beatN = 0; // Taymer va hisoblagiç
 function beat() { if (me && user && document.visibilityState === 'visible') DB.pres(true); } // "Men onlaynman" deb yoziş
-function startBeat() { stopBeat(); beat(); beatT = setInterval(() => { presUI(); if (++beatN % 2 === 0) beat(); }, 30000); } // Har 30 soniyada ekranni, har daqiqada bazani yangilaş
+function startBeat() { stopBeat(); beat(); beatT = setInterval(() => { presUI(); if (++beatN % 2 === 0) beat(); if (thNow() !== document.documentElement.dataset.th) later(); }, 30000); } // Har 30 soniyada ekranni, har daqiqada bazani yangilaş; yarim tunda yangi mavzu
 function stopBeat() { clearInterval(beatT); beatT = 0; } // Töxtatiş
 
 // ================== 14. JOYLAŞUV ==================
@@ -1535,7 +1683,7 @@ document.addEventListener('change', async e => { // Maydon qiymati özgarganda
   const t = e.target; // Özgargan element
   if (t.dataset.meta) { // Sozlamalardagi maydon
     const k = t.dataset.meta, v = t.value.trim(); // Kalit va qiymat
-    if (k === 'start') setMeta({ start: okDate(v) ? v : '' }); else setMeta({ names: { [k]: v || (k === 'a' ? 'Yigit' : 'Oişa') } }); // Sana yoki ism
+    if (k === 'start' || k === 'bday') setMeta({ [k]: okDate(v) ? v : '' }); else setMeta({ names: { [k]: v || (k === 'a' ? 'Yigit' : 'Oişa') } }); // Sana (tanişgan yoki tuğilgan kun) yoki ism
     toast('Saqlandi'); // Xabar
   } // meta tugadi
   if (t.id === 'f-file' && form) { // Rasm tanlanganda

@@ -15,6 +15,7 @@ reset() {                                                     # Bazani va hisobl
   done                                                        # Hisoblar tayyor
 }                                                             # reset tugadi
 for tz in UTC America/New_York Asia/Tashkent Australia/Lord_Howe; do run "yubiley hisobi (TZ=$tz)" env TZ="$tz" node unit.cjs; done  # Yubiley hisobi 4 xil vaqt mintaqasida
+for tz in UTC America/New_York Asia/Tashkent Australia/Lord_Howe; do run "mavzu kalendari (TZ=$tz)" env TZ="$tz" node theme.cjs; done  # Fasl va bayram kunlari 4 xil vaqt mintaqasida
 sed "s/'EMAIL1'/'yigit@test.uz'/; s/'EMAIL2'/'oisa@test.uz'/" ../firestore.rules > firestore.rules  # Saytdagi qoidalar, sinov emaillari bilan
 setsid npx firebase emulators:start --project demo-oisa --only auth,firestore > emulator.log 2>&1 &  # Emulyatorlar (alohida jarayon guruhida)
 EMU=$!                                                        # Emulyator guruhi raqami
@@ -26,6 +27,7 @@ run "Firestore qoidalari (18 holat)" node rules-test.mjs firestore.rules filled 
 reset; run "töliq sinov (49 qadam)" node e2e.cjs             # Ikki foydalanuvçi bilan töliq sinov
 reset; run "yubiley ekranlari (15 qadam)" node ui.cjs        # Yubiley, yurakçalar, PIN, harakatni kamaytiriş
 reset; run "Yangi yil tabrigi (13 qadam)" node ny.cjs        # Faqat unga, 2-yanvargaça, ilova har oçilganda bir marta, qor
+reset; run "fasl va bayram mavzulari (18 qadam)" node th.cjs # Ranglar, zarraçalar, bezaklar, tuğilgan kun, yarim tun
 run "haqiqiy config (smoke)" node smoke.cjs                   # Haqiqiy Firebase sozlamalari bilan oçiliş
 printf '\n===== YAKUN =====\n'; printf '%s\n' "${RES[@]}"   # Natijalar röyxati
 ! printf '%s\n' "${RES[@]}" | grep -q '^FAIL'                # Bitta FAIL bölsa — xato kodi bilan çiqiş
