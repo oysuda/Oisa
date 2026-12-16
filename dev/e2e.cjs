@@ -37,6 +37,9 @@ const fsPatch = (path, token) => fetch(FS + path, { method: 'PATCH', headers: { 
 const scanOld = p => p.evaluate(() => { const t = [document.body.innerText, document.querySelector('#lock').textContent, document.querySelector('#dlg').textContent, ...[...document.querySelectorAll('[placeholder],[aria-label],[title]')].map(e => [e.getAttribute('placeholder'), e.getAttribute('aria-label'), e.getAttribute('title')].join(' '))].join(' '); return [...new Set(t.match(/[A-Za-zÀ-ž]*(?:[oOgG]['‘’ʻ`]|sh|ch)[A-Za-zÀ-ž]*/gi) || [])].filter(w => !/^Chrome/.test(w)); }); // Ekranda eski alifbo harflari (oʻ, gʻ, sh, ch) qolganmi
 const old = new Set(); // Topilgan eski so'zlar
 
+async function skipNy(p) { // Yangi yil tabrigi chiqqan bo'lsa, yopish (u alohida ny.cjs da sinaladi)
+  if (await p.isVisible('#ny')) { await p.click('#ny [data-act=nyclose]'); await p.waitForSelector('#ny', { state: 'hidden' }); } // Faqat ko'ringanda
+} // skipNy tugadi
 async function login(p, email) { // Kirish
   await p.goto(URL); // Saytni ochish
   await p.waitForSelector('#login', { timeout: 20000 }); // Kirish oynasi
@@ -53,7 +56,7 @@ async function login(p, email) { // Kirish
   await step('A: login sahifasi chiqadi', async () => { await a.goto(URL); await a.waitForSelector('#login', { timeout: 20000 }); await a.screenshot({ path: SH + '01-login.png' }); (await scanOld(a)).forEach(w => old.add('login:' + w)); }, a);
   await step("A: noto'g'ri parol xatosi", async () => { await a.fill('#l-email', 'yigit@test.uz'); await a.fill('#l-pass', 'xato'); await a.click('#l-btn'); await txt(a, '#l-err', "notöğri"); }, a);
   await step('A: kirish + rol tanlash', async () => { await a.fill('#l-pass', PASS); await a.click('#l-btn'); await a.waitForSelector('[data-act=role][data-v=a]:not([disabled])', { timeout: 15000 }); await a.screenshot({ path: SH + '02-role.png' }); await a.click('[data-act=role][data-v=a]'); await a.waitForSelector('#gate', { state: 'hidden', timeout: 15000 }); await a.waitForSelector('.hero'); }, a);
-  await step("B: kirish, 'a' rol band", async () => { await login(bp, 'oisa@test.uz'); await bp.waitForSelector('[data-act=role][data-v=b]', { timeout: 15000 }); if (!(await bp.isDisabled('[data-act=role][data-v=a]'))) throw new Error('a rol band emas'); await bp.click('[data-act=role][data-v=b]'); await bp.waitForSelector('#gate', { state: 'hidden', timeout: 15000 }); await bp.waitForSelector('.hero'); }, bp);
+  await step("B: kirish, 'a' rol band", async () => { await login(bp, 'oisa@test.uz'); await bp.waitForSelector('[data-act=role][data-v=b]', { timeout: 15000 }); if (!(await bp.isDisabled('[data-act=role][data-v=a]'))) throw new Error('a rol band emas'); await bp.click('[data-act=role][data-v=b]'); await bp.waitForSelector('#gate', { state: 'hidden', timeout: 15000 }); await bp.waitForSelector('.hero'); await skipNy(bp); }, bp);
 
   // ---------- YANGI ALIFBO: BARCHA EKRANLAR ----------
   await step("Yangi alifbo: ekranlarda eski harflar (oʻ, gʻ, sh, ch) yo'q", async () => {

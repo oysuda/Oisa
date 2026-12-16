@@ -25,6 +25,7 @@ for u in "$FS/" "$AU/" "http://127.0.0.1:5173/"; do curl -s --noproxy '*' --retr
 run "Firestore qoidalari (18 holat)" node rules-test.mjs firestore.rules filled  # Kim nimani köradi va yoza oladi
 reset; run "töliq sinov (49 qadam)" node e2e.cjs             # Ikki foydalanuvçi bilan töliq sinov
 reset; run "yubiley ekranlari (15 qadam)" node ui.cjs        # Yubiley, yurakçalar, PIN, harakatni kamaytiriş
+reset; run "Yangi yil tabrigi (13 qadam)" node ny.cjs        # Faqat unga, 2-yanvargaça, ilova har oçilganda bir marta, qor
 run "haqiqiy config (smoke)" node smoke.cjs                   # Haqiqiy Firebase sozlamalari bilan oçiliş
 printf '\n===== YAKUN =====\n'; printf '%s\n' "${RES[@]}"   # Natijalar röyxati
 ! printf '%s\n' "${RES[@]}" | grep -q '^FAIL'                # Bitta FAIL bölsa — xato kodi bilan çiqiş

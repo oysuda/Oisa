@@ -20,9 +20,10 @@ Kerak: Node.js 22+, Java 21+ (Firebase emulyatori uçun), Python 3, Playwright v
 | `rules-test.mjs` | Firestore qoidalari: kim nimani köradi va yoza oladi | 18/18 |
 | `e2e.cjs` | Ikki foydalanuvçi bilan töliq sinov: kiriş, xohişlar, maxfiylik, onlayn holat, joylaşuv, rasmlar, internetsiz rejim va boşqalar | 49/49 |
 | `ui.cjs` | Yubiley ekranlari, yurakçalar, PIN, "Harakatni kamaytiriş" | 15/15 |
+| `ny.cjs` | Yangi yil tabrigi: faqat unga, 2-yanvargaça, ilova har oçilganda bir marta (fondan qaytganda emas), PIN, qor | 13/13 |
 | `smoke.cjs` | Sayt haqiqiy Firebase sozlamalari bilan oçiladi. Google'ga ketadigan sörovlar yölda ushlab qolinadi, haqiqiy bazaga heç narsa yozilmaydi | PASS |
 
-`e2e.cjs` dagi ikkita HTTP 400 (ataylab notöğri parol) va internetsiz rejim xatolari kutilgan holat.
+`e2e.cjs` dagi ikkita HTTP 400 (ataylab notöğri parol) va internetsiz rejim xatolari kutilgan holat. `ny.cjs` dagi "update time that is in the future" yozuvlari ham kutilgan: sinovda telefon soati ataylab oldinga va orqaga suriladi.
 
 ## Qoidalar
 

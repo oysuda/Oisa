@@ -279,6 +279,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
 .shake{animation:sh .35s} /* Xato PINʼda silkiniş */
 @keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}} /* Silkiniş harakati */
 
+/* ===== YANGI YIL TABRIGI (faqat unga, 2-yanvargaça) ===== */
+#ny{position:fixed;inset:0;z-index:34;overflow:hidden;color:#fff;background:radial-gradient(120% 70% at 100% 0,#a3203a 0,transparent 60%),linear-gradient(180deg,#7a0e22 0%,#560916 62%,#2c040c 100%)} /* Butun ekran: töq qizildan qoramtirga ötadigan fon (kiriş va qulf ekranlaridan pastda turadi) */
+#ny.in{animation:fadeIn .5s ease both} /* Ustida boşqa ekran bölmasa, asta paydo böladi */
+.ny-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none} /* Qor yoğadigan qatlam (matn ortida) */
+.ny-snow i{position:absolute;top:-14px;animation:nyfall 14s linear infinite} /* Bitta qor parçasi: yuqoridan pastga sekin tuşadi */
+.ny-snow i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.55);opacity:var(--o,.8);animation:nysway 4s ease-in-out infinite alternate;animation-duration:var(--s,4s)} /* Parçaning özi: oq, yumşoq çetli, yonga yengil tebranadi */
+.ny-in{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;padding:calc(28px + env(safe-area-inset-top)) 28px calc(28px + env(safe-area-inset-bottom))} /* Matn qatlami (kiçik ekranda surilsa böladi) */
+.ny-box{margin:auto;gap:12px} /* Matn bloki ekran örtasida */
+.ny-y{display:flex;align-items:center;justify-content:center;gap:14px;font:italic 500 72px/1 "Playfair Display",Georgia,serif;margin-bottom:6px;animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) .15s both} /* Katta yil raqami */
+.ny-y::before,.ny-y::after{content:"";width:34px;height:1px;background:rgba(255,255,255,.55)} /* Yil yonidagi ingiçka çiziqlar */
+#ny-t{font-size:clamp(28px,10vw,40px);line-height:1.15;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) .35s both} /* Tabrik matni: pastdan kötarilib çiqadi */
+#ny-t em{display:block} /* "asal qizim" alohida qatorda, qiya */
+.ny-box .g-btn{margin-top:22px;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) .65s both} /* "Boşlaş" tugmasi eng oxirida çiqadi */
+@keyframes nyfall{to{transform:translate3d(0,calc(100vh + 28px),0)}} /* Qor parçasi pastga tuşadi */
+@keyframes nysway{from{transform:translateX(-12px)}to{transform:translateX(12px)}} /* Qor parçasi yonga tebranadi */
+
 /* ===== XABAR (toast) ===== */
 #toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:22px;font-size:15px;font-weight:600;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s,transform .28s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 32px);text-align:center} /* Qisqa xabar (pastdan suzib çiqadi) */
 #toast.on{opacity:1;transform:translate(-50%,0)} /* Körinadigan holat */
@@ -337,7 +353,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
 #sheet.closing .sh-bg{animation:fadeOut .2s both} /* Fon asta oçiladi */
 #sheet.closing .sh-card{animation:sheetDown .22s cubic-bezier(.4,0,1,1) both} /* Oyna pastga tuşadi */
 #dlg:not([hidden]) .dlg-card{animation:popIn .22s cubic-bezier(.2,.8,.2,1) both} /* Tasdiqlaş oynasi */
-#gate.out,#lock.out{animation:fadeOut .28s ease both;pointer-events:none} /* Kiriş va qulf ekrani asta yöqoladi */
+#gate.out,#lock.out,#ny.out{animation:fadeOut .28s ease both;pointer-events:none} /* Kiriş, qulf va tabrik ekrani asta yöqoladi */
 .pri,.ghost,.chip,.tile,.env,.cd,.choose button,.fab,.g-btn,.pad3 button,.letter-n,.tabs button,.ib,.pill,.tick,.mkb,.pchip{transition:transform .14s ease} /* Bosiş effekti */
 .pri:active,.ghost:active,.chip:active,.tile:active,.env:active,.cd:active,.choose button:active,.fab:active,.g-btn:active,.pad3 button:active,.letter-n:active,.tabs button:active,.ib:active,.pill:active,.tick:active,.mkb:active,.pchip:active{transform:scale(.95)} /* Bosilganda biroz kiçrayadi */
 .popa{animation:pop .34s cubic-bezier(.2,.8,.2,1)} /* Tanlangan belgi sakraydi */
@@ -422,6 +438,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
 
 <div id="gate"><div class="g-box"><p class="lk-w">Oişa</p><p class="g-s" id="g0">Yuklanmoqda…</p></div></div><!-- Kiriş / yuklaniş ekrani -->
 
+<div id="ny" role="dialog" aria-modal="true" aria-labelledby="ny-t" hidden></div><!-- Yangi yil tabrigi (içini JavaScript çizadi) -->
+
 <div id="lock" hidden><!-- PIN-kod qulf ekrani -->
   <div class="lk-in" id="lk-pin"><!-- PIN kiritiş qismi -->
     <p class="lk-w">Oişa</p><!-- Nom -->
@@ -472,7 +490,7 @@ const CFG = EMU ? { apiKey: 'demo-key', authDomain: 'demo-oisa.firebaseapp.com',
 const READY = !String(CFG.apiKey || '').startsWith('SIZNING'); // Sozlamalar kiritilganmi
 
 // ================== 1. ASOSIY SOZLAMALAR ==================
-const VERSION = '3.1'; // Ilova versiyasi
+const VERSION = '3.2'; // Ilova versiyasi (3.2: Yangi yil tabrigi)
 const PINKEY = 'oisa-pin'; // PIN-kod (faqat şu telefonda) saqlanadigan kalit
 const ROLEKEY = 'oisa-role-'; // "Men kimman" eslab qolinadigan kalit boşi
 const INSTKEY = 'oisa-inst'; // "Örnatiş" eslatmasi yopilganini eslab qoliş
@@ -816,8 +834,8 @@ function gateDenied() { // Ruxsat yöq oynasi
 
 function enter() { // Ilovaga kiriş (rol aniq bölgaç)
   unlisten(); listen(); // Kuzatuvlarni yangidan boşlaş
-  fadeHide($('#gate'), () => { if ($('#sheet').hidden) document.body.style.overflow = ''; }); // Kiriş ekranini asta yopiş
-  render(); startBeat(); // Çiziş va "onlayn" belgisini yoqiş
+  fadeHide($('#gate'), () => { if ($('#sheet').hidden && $('#ny').hidden) document.body.style.overflow = ''; }); // Kiriş ekranini asta yopiş (ostida tabrik bölsa, sahifa surilmasin)
+  newYear(); render(); startBeat(); // Yangi yil tabrigi (kerak bölsa), çiziş va "onlayn" belgisini yoqiş
 } // enter tugadi
 
 async function checkMember(first) { // Bazadan "men kimman"ni tekşiriş
@@ -1103,13 +1121,37 @@ function countUp() { // Boş sahifadagi kunlar sonini 0 dan sanab çiqariş
 } // countUp tugadi
 function celebrate() { // Yubiley kuni: qizil blok ustida yengil uçadigan yurakçalar (kuniga bir marta)
   const an = annNow(), h = $('.hero'), k = ANNKEY + iso(today()), lock = $('#lock'); // Yubileylar, qizil blok, bugungi kalit, qulf ekrani
-  if (!an || !an.now.length || !h || (lock && !lock.hidden) || !$('#sheet').hidden || ls.get(k) || reduced()) return; // Yubiley emas, qulf yoki oyna oçiq, körsatilgan yoki harakat öçirilgan
+  if (!an || !an.now.length || !h || (lock && !lock.hidden) || !$('#sheet').hidden || !$('#ny').hidden || ls.get(k) || reduced()) return; // Yubiley emas, qulf, oyna yoki tabrik oçiq, körsatilgan yoki harakat öçirilgan
   ls.set(k, '1'); const r = h.getBoundingClientRect(), top = Math.max(0, r.top); // Belgilab qöyiş; blokning ekrandagi örni
   const box = document.createElement('div'); box.className = 'conf'; box.setAttribute('aria-hidden', 'true'); // Yurakçalar idişi
   box.style.top = top + 'px'; box.style.height = Math.max(0, r.bottom - top) + 'px'; // Faqat qizil blok ustida
   box.innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="left:${(4 + Math.random() * 88).toFixed(1)}%;animation-delay:${(i * 0.1 + Math.random() * 0.25).toFixed(2)}s;--s:${(0.6 + Math.random() * 0.7).toFixed(2)};color:${i % 3 ? '#fff' : '#ffc9d4'}">${ic('heart')}</i>`).join(''); // 14 ta yurakça (har xil joy, kattalik va keçikiş)
   document.body.appendChild(box); setTimeout(() => box.remove(), 4300); // Qöşiş va tugagaç olib taşlaş
 } // celebrate tugadi
+function homeFx() { // Boş sahifa effektlari: kunlarni sanaş va yubiley yurakçalari (tabrik yopiq bölganda)
+  if (ui.tab !== 'home' || !$('#ny').hidden) return; // Boşqa bölim yoki tabrik oçiq: keyinroq
+  if (!counted && $('.days b')) { counted = true; countUp(); } // Kunlar sonini bir marta sanab körsatiş
+  celebrate(); // Yubiley kuni yurakçalar
+} // homeFx tugadi
+
+// ----- Yangi yil tabrigi: faqat unga, 2-yanvargaça, ilova har oçilganda bir marta -----
+const NY_END = new Date(2027, 0, 3); // 3-yanvar 00:00 (telefon vaqti bilan): şundan boşlab tabrik körinmaydi
+let nySeen = false; // Bu oçilişda tabrik körsatildimi (ilova qaytadan oçilganda yana false böladi)
+function newYear() { // Tabrik ekranini oçiş (şartlar mos kelsa)
+  if (me !== 'b' || nySeen || Date.now() >= NY_END.getTime()) return; // Faqat uning roli, bu oçilişda hali körsatilmagan va muddat ötmagan bölsa
+  nySeen = true; const n = $('#ny'); // Bu oçilişda qayta körsatilmasin; tabrik ekrani
+  const snow = reduced() ? '' : Array.from({ length: 30 }, () => { // 30 ta qor parçasi ("harakatni kamaytiriş" yoqilgan bölsa, qor yöq)
+    const d = 2.5 + Math.random() ** 2 * 4.5, t = 18 - (d - 2.5) * 1.5 + Math.random() * 3 - 1.5; // Kattaligi (köpi mayda) va tuşiş vaqti (kattasi tezroq: yaqinroqdek körinadi)
+    return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;animation-duration:${t.toFixed(1)}s;animation-delay:-${(Math.random() * t).toFixed(1)}s;--o:${(0.45 + (d - 2.5) / 9 + Math.random() * 0.2).toFixed(2)};--s:${(2.5 + Math.random() * 2.5).toFixed(1)}s"></i>`; // Joyi, ölçami, tezligi, boşlaniş nuqtasi (ekran darhol qorli), ravşanligi, tebraniş tezligi
+  }).join(''); // Hammasini birlaştiriş
+  n.innerHTML = `<div class="ny-snow" aria-hidden="true">${snow}</div><div class="ny-in"><div class="g-box ny-box"><p class="ny-y" aria-hidden="true">${NY_END.getFullYear()}</p><h2 id="ny-t">Yangi yiliz bilan<em>asal qizim</em></h2><button class="g-btn" data-act="nyclose">Boşlaş</button></div></div>`; // Qor, yil, tabrik matni va tugma
+  n.classList.toggle('in', $('#gate').hidden && $('#lock').hidden); // Ustida kiriş yoki qulf ekrani bölmasa, asta paydo bölsin
+  clearTimeout(n._t); n.classList.remove('out'); n.hidden = false; document.body.style.overflow = 'hidden'; // Körsatiş; orqadagi sahifa surilmasin
+} // newYear tugadi
+function nyClose() { // Tabrikni yopiş
+  const n = $('#ny'); if (n.hidden || n.classList.contains('out')) return; // Allaqaçon yopiq yoki yopilmoqda
+  fadeHide(n, () => { n.innerHTML = ''; n.classList.remove('in'); if ($('#sheet').hidden && $('#gate').hidden) document.body.style.overflow = ''; homeFx(); }); // Asta yopiş, qorni töxtatiş, sahifa yana surilsin, keyin boş sahifa effektlari
+} // nyClose tugadi
 function render() { // Ekranni çiziş
   if (!me) return; // Hali kirilmagan
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === ui.tab ? 'page' : 'false')); // Menyuda tanlanganini belgilaş
@@ -1126,8 +1168,7 @@ function render() { // Ekranni çiziş
   fx.mood = fx.pick = fx.mark = null; // Bir martalik animatsiya belgilarini tozalaş
   if (view === 'us/loc') syncMap(true); // Xaritani örnatiş
   if (view === 'us/mem') hydrate($('#main')); // Xotira rasmlarini yuklaş
-  if (!counted && ui.tab === 'home' && $('.days b')) { counted = true; countUp(); } // Kunlar sonini bir marta sanab körsatiş
-  if (ui.tab === 'home') celebrate(); // Yubiley kuni yurakçalar
+  homeFx(); // Boş sahifada: kunlarni sanaş va yubiley yurakçalari (tabrik oçiq bölsa, keyinroq)
   presUI(); // Onlayn holatni yangilaş
 } // render tugadi
 
@@ -1138,7 +1179,7 @@ function closeSheet() { // Oynani yopiş (pastga tuşib ketadi)
   const s = $('#sheet'); form = null; // Forma holatini tozalaş
   if (s.hidden || s.classList.contains('closing')) return; // Allaqaçon yopiq yoki yopilmoqda
   s.classList.add('closing'); // Yopiliş animatsiyasi
-  shT = setTimeout(() => { s.hidden = true; s.classList.remove('closing'); if ($('#gate').hidden) document.body.style.overflow = ''; if (me && ui.tab === 'home') celebrate(); }, reduced() ? 0 : 220); // Animatsiya tugagaç yaşiriş (yubiley bölsa, yurakçalar)
+  shT = setTimeout(() => { s.hidden = true; s.classList.remove('closing'); if ($('#gate').hidden && $('#ny').hidden) document.body.style.overflow = ''; if (me && ui.tab === 'home') celebrate(); }, reduced() ? 0 : 220); // Animatsiya tugagaç yaşiriş (yubiley bölsa, yurakçalar)
 } // closeSheet tugadi
 function annSheet() { // YUBILEYLAR oynasi
   const an = annNow(); // Hisoblaş
@@ -1483,9 +1524,10 @@ document.addEventListener('click', async e => { // Barça bosişlar şu yerda
     case 'reset': { const em = $('#l-email')?.value.trim(); if (!em) { $('#l-err').textContent = 'Avval emailingizni yozing.'; break; } // Parolni tiklaş
       try { await fb.sendPasswordResetEmail(auth, em); $('#l-err').textContent = ''; toast('Parolni tiklaş havolasi emailingizga yuborildi. Spam papkasini ham tekşiring.'); } catch (err) { $('#l-err').textContent = authMsg(err); } break; } // Yuboriş
     case 'role': { if (!user) break; el.disabled = true; // Rolni tanlaş
-      try { await fb.setDoc(ref('members', user.uid), { role: v, email: user.email || '', at: Date.now() }); me = v; ls.set(ROLEKEY + user.uid, v); enter(); toast(`Xuş kelibsiz, ${nm(v)}!`); } // Saqlaş va kiriş
+      try { await fb.setDoc(ref('members', user.uid), { role: v, email: user.email || '', at: Date.now() }); me = v; ls.set(ROLEKEY + user.uid, v); enter(); if ($('#ny').hidden) toast(`Xuş kelibsiz, ${nm(v)}!`); } // Saqlaş va kiriş
       catch (err) { el.disabled = false; if (String(err.code).includes('permission-denied')) gateDenied(); else toast(errMsg(err)); } break; } // Xato
     case 'reload': location.reload(); break; // Qayta yuklaş
+    case 'nyclose': nyClose(); break; // Yangi yil tabrigini yopiş
   } // switch tugadi
 }); // click tugadi
 
@@ -1505,7 +1547,11 @@ document.addEventListener('change', async e => { // Maydon qiymati özgarganda
 }); // change tugadi
 
 document.addEventListener('input', e => e.target.classList?.remove('err')); // Yozişni boşlaganda xato belgisini oliş
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden && $('#dlg').hidden) closeSheet(); }); // Esc oynani yopadi
+document.addEventListener('keydown', e => { // Esc tugmasi
+  if (e.key !== 'Escape') return; // Boşqa tugma
+  if (!$('#ny').hidden) { if ($('#lock').hidden) nyClose(); return; } // Avval tabrik yopiladi
+  if (!$('#sheet').hidden && $('#dlg').hidden) closeSheet(); // Keyin oyna
+}); // keydown tugadi
 addEventListener('online', () => { online = true; later(); }); // Internet qaytdi
 addEventListener('offline', () => { online = false; later(); }); // Internet uzildi
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; }); // Android: örnatiş imkoniyati

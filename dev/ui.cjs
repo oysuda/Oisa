@@ -33,6 +33,7 @@ async function enter(p, email, role) { // Kirish va rol tanlash
   const r = await Promise.race([p.waitForSelector(`[data-act=role][data-v=${role}]:not([disabled])`, { timeout: 20000 }).then(() => 'role', () => 'x'), p.waitForSelector('.hero', { timeout: 20000 }).then(() => 'home', () => 'x')]); // Rol so'raladimi yoki darhol kiradimi
   if (r === 'role') { await p.click(`[data-act=role][data-v=${role}]`); } // Rol tanlash
   await p.waitForSelector('#gate', { state: 'hidden', timeout: 20000 }); await p.waitForSelector('.hero'); // Bosh sahifa
+  if (await p.isVisible('#ny')) { await p.click('#ny [data-act=nyclose]'); await p.waitForSelector('#ny', { state: 'hidden' }); } // Yangi yil tabrigi chiqsa, yopish (u ny.cjs da sinaladi)
 } // enter tugadi
 async function setStart(p, v) { // Tanishgan kunni sozlamalarda o'zgartirish
   await p.click('header [data-act=settings]'); await p.waitForSelector('#s-st'); // Sozlamalar
