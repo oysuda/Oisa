@@ -1,0 +1,17 @@
+{
+  "name": "oisa-dev",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "firebase": "13.4.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "15.37.0"
+  },
+  "scripts": {
+    "test": "./run-tests.sh",
+    "build:firebase": "esbuild --bundle --format=esm --minify --target=es2020 --legal-comments=eof --sourcefile=fb-entry.js --outfile=../firebase.js < ../fb-entry.js"
+  }
+}

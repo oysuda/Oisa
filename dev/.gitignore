@@ -1,0 +1,8 @@
+# Kutubxonalar (npm ci bilan qayta örnatiladi)
+node_modules
+# Sinov rasmlari va zaxira fayllari
+shots/
+# Emulyator va server jurnallari
+*.log
+# run-tests.sh yasaydigan sinov qoidalari (../firestore.rules dan)
+firestore.rules
