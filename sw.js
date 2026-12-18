@@ -1,5 +1,6 @@
 // Oişa service worker: sayt fayllarini telefonda saqlab, internetsiz ham oçilişini taʼminlaydi
-const CACHE = 'oisa-v3'; // Saqlaş joyi nomi (yangilanişda raqam özgartiriladi)
+const CACHE = 'oisa-v4'; // Saqlaş joyi nomi (yangilanişda raqam özgartiriladi)
+const SLOW_MS = 3500; // Internet sekin bölsa, şunça kutgaç telefondagi nusxa oçiladi (yangisi fonda yuklanadi)
 const SHELL = ['./', './index.html', './firebase.js?v=13.4.0-b2', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png']; // Örnatişda oldindan saqlanadigan fayllar
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com']; // Şrift serverlari
 
@@ -20,9 +21,14 @@ self.addEventListener('fetch', e => { // Sahifa har bir fayl söraganda
   if (req.method !== 'GET') return; // Faqat öqiş sörovlari (yozişlarga tegilmaydi)
   const url = new URL(req.url); // Sörov manzili
   if (req.mode === 'navigate' && url.origin === location.origin) { // Sahifaning özi oçilayotganda
-    e.respondWith(fetch(req) // Avval internetdan eng yangi versiya
-      .then(res => keep('./index.html', res)) // Uni saqlab qöyiş
-      .catch(() => caches.match('./index.html').then(hit => hit || Response.error()))); // Internet yöq: saqlangan nusxa
+    const net = fetch(req).then(res => ((res.headers.get('content-type') || '').includes('text/html') ? keep('./index.html', res) : res)); // Avval internetdan eng yangi versiya (faqat HTML sahifa saqlanadi)
+    e.waitUntil(net.then(() => {}, () => {})); // Fondagi yuklaş tugaşini kutiş (xato bölsa ham jim)
+    e.respondWith(new Promise(done => { // Qaysi biri oldin tayyor bölsa, öşa
+      let sent = false; const send = r => { if (r && !sent) { sent = true; done(r); } }; // Faqat bir marta javob beriş
+      const saved = fb => caches.match('./index.html').then(hit => send(hit || fb)); // Saqlangan nusxa (bölmasa — fb)
+      net.then(r => (r.status >= 500 ? saved(r) : send(r)), () => saved(Response.error())); // Internetdan keldi (server vaqtinça işlamasa — saqlangan nusxa) yoki internet yöq: saqlangan nusxa
+      setTimeout(() => caches.match('./index.html').then(send), SLOW_MS); // Internet juda sekin: saqlangan nusxa (bölsa)
+    })); // respondWith tugadi
     return; // Tugadi
   } // navigate tugadi
   if (url.origin === location.origin) { // Saytning boşqa fayllari (firebase.js, ikonkalar)

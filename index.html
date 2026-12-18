@@ -2,6 +2,9 @@
 <html lang="uz"><!-- Sahifa tili: özbekça -->
 <head><!-- Sahifa sozlamalari boşlanadi (ekranda körinmaydi) -->
 <meta charset="utf-8"><!-- Harflar kodlanişi: ö, ğ, ş, ç töğri çiqişi uçun -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OBVKLSBs/VYLc5Ml396HgiIoDUGYOqNXFgFyVz4PAAA=' 'sha256-ILt9PCeCw1+Rr5Jr66uYr2vfShn6JGfn/wiCCtPOfqI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src 'self' https://*.googleapis.com https://www.google.com/images/cleardot.gif http://127.0.0.1:8080 http://127.0.0.1:9099; frame-src https://www.openstreetmap.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><!-- Xavfsizlik siyosati (CSP): faqat şu saytning kodi işlaydi; ulaniş faqat Firebase, Google şriftlari va OpenStreetMap xaritasiga (127.0.0.1 — kompyuterdagi sinov emulyatori). Içki skriptlar özgarsa, xeşlarni "node dev/csp.cjs --fix" yangilaydi -->
+<meta name="referrer" content="strict-origin-when-cross-origin"><!-- Boşqa saytlarga sahifa manzilining faqat domeni yuboriladi -->
+<meta name="format-detection" content="telephone=no"><!-- iPhone sonlarni (narx, ölçam) telefon raqami deb havolaga aylantirmasin -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- Telefon ekraniga moslaşiş; iPhone "çekka"larini hisobga oliş -->
 <title>Oişa</title><!-- Brauzer yorliğidagi nom -->
 <meta name="description" content="Ikkimizning daftarimiz"><!-- Qisqa tavsif -->
@@ -113,6 +116,7 @@ p{margin:0} /* Paragraf böşliqlarini olib taşlaş */
 .seg input:checked+span{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)} /* Tanlangan radio */
 .seg input:focus-visible+span{outline:2px solid var(--red-ink)} /* Klaviaturada tanlanganda */
 .sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none} /* Körinmas, lekin işlaydigan element */
+.vhid{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* Faqat ekran öquvçi (VoiceOver) öqiydigan matn */
 .pri{background:var(--red);color:#fff;min-height:48px;padding:0 22px;border-radius:24px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px} /* Asosiy qizil tugma */
 .ghost{min-height:48px;padding:0 18px;border-radius:24px;border:1px solid var(--line);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px} /* Ikkinçi darajali tugma */
 .danger{color:var(--red-ink)} /* Öçiriş matni */
@@ -277,6 +281,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
 .pad3 button{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.13);font-size:26px;font-weight:600;color:#fff;display:grid;place-items:center} /* Raqam tugmasi */
 .lk-f{color:#fff;opacity:.88;text-decoration:underline;text-underline-offset:3px;min-height:44px} /* Pastki havola-tugma */
 .shake{animation:sh .35s} /* Xato PINʼda silkiniş */
+.pad3 button:disabled{opacity:.35} /* Köp xatodan keyin kutiş vaqtida raqamlar xira */
+#s-pin{-webkit-text-security:disc} /* Yangi PIN nuqtalar bilan körinadi (parol maydoni emas: iPhone uni parol deb saqlab qolmasin) */
+.sh-card:focus{outline:none} /* Oyna oçilganda unga ötgan fokus ramkasiz */
 @keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}} /* Silkiniş harakati */
 
 /* ===== YANGI YIL TABRIGI (faqat unga, 2-yanvargaça) ===== */
@@ -464,31 +471,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
 
 <div class="app"><!-- Ilovaning asosiy ustuni -->
   <header class="top"><!-- Yuqori qizil panel -->
-    <button class="brand" data-act="tab" data-tab="home">Oişa</button><!-- Nomga bosilsa boş sahifaga qaytadi -->
+    <button type="button" class="brand" data-act="tab" data-tab="home">Oişa</button><!-- Nomga bosilsa boş sahifaga qaytadi -->
     <div class="tools"><!-- Öngdagi tugmalar -->
-      <button class="pchip" id="pchip" data-act="pres" hidden aria-label="Şerigingiz holati"><span class="av"></span><span class="pdot"></span></button><!-- Şerik onlaynmi: ismining boş harfi + nuqta -->
+      <button type="button" class="pchip" id="pchip" data-act="pres" hidden aria-label="Şerigingiz holati"><span class="av"></span><span class="pdot"></span></button><!-- Şerik onlaynmi: ismining boş harfi + nuqta -->
       <span class="locon" id="locon" hidden role="img" aria-label="Joylaşuvingiz ulaşilmoqda"><svg class="i"><use href="#i-pin"/></svg></span><!-- Joylaşuv ulaşilayotganini doim körsatib turadi -->
-      <button class="ib" data-act="search" aria-label="Qidiruv"><svg class="i"><use href="#i-search"/></svg></button><!-- Qidiruv -->
-      <button class="ib" data-act="settings" aria-label="Sozlamalar"><svg class="i"><use href="#i-set"/></svg></button><!-- Sozlamalar -->
+      <button type="button" class="ib" data-act="search" aria-label="Qidiruv"><svg class="i"><use href="#i-search"/></svg></button><!-- Qidiruv -->
+      <button type="button" class="ib" data-act="settings" aria-label="Sozlamalar"><svg class="i"><use href="#i-set"/></svg></button><!-- Sozlamalar -->
     </div><!-- tools tugadi -->
   </header><!-- Panel tugadi -->
   <main id="main"></main><!-- Bölimlar şu yerga çiziladi -->
 </div><!-- app tugadi -->
 
-<button class="fab" data-act="fab" aria-label="Yangi yozuv qöşiş"><svg class="i"><use href="#i-plus"/></svg></button><!-- Qizil "+": yagona qöşiş funksiyasini çaqiradi -->
+<button type="button" class="fab" data-act="fab" aria-label="Yangi yozuv qöşiş"><svg class="i"><use href="#i-plus"/></svg></button><!-- Qizil "+": yagona qöşiş funksiyasini çaqiradi -->
 
 <nav class="tabs" aria-label="Bölimlar"><!-- Pastki menyu -->
-  <button data-act="tab" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span>Boş</span></button><!-- Boş sahifa -->
-  <button data-act="tab" data-tab="wishes"><svg class="i"><use href="#i-gift"/></svg><span>Xohişlar</span></button><!-- Xohişlar -->
-  <button data-act="tab" data-tab="know"><svg class="i"><use href="#i-book"/></svg><span>Biliş</span></button><!-- Mumkin/emas, sevimlilar, test -->
-  <button data-act="tab" data-tab="plans"><svg class="i"><use href="#i-cal"/></svg><span>Rejalar</span></button><!-- Rejalar va sanalar -->
-  <button data-act="tab" data-tab="us"><svg class="i"><use href="#i-heart"/></svg><span>Biz</span></button><!-- Xotiralar, xatlar, joylaşuv -->
+  <button type="button" data-act="tab" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span>Boş</span></button><!-- Boş sahifa -->
+  <button type="button" data-act="tab" data-tab="wishes"><svg class="i"><use href="#i-gift"/></svg><span>Xohişlar</span></button><!-- Xohişlar -->
+  <button type="button" data-act="tab" data-tab="know"><svg class="i"><use href="#i-book"/></svg><span>Biliş</span></button><!-- Mumkin/emas, sevimlilar, test -->
+  <button type="button" data-act="tab" data-tab="plans"><svg class="i"><use href="#i-cal"/></svg><span>Rejalar</span></button><!-- Rejalar va sanalar -->
+  <button type="button" data-act="tab" data-tab="us"><svg class="i"><use href="#i-heart"/></svg><span>Biz</span></button><!-- Xotiralar, xatlar, joylaşuv -->
 </nav><!-- Menyu tugadi -->
 
 <div id="sheet" class="sh" hidden><!-- Pastdan çiqadigan oyna -->
   <div class="sh-bg" data-act="close"></div><!-- Orqa fon: bosilsa yopiladi -->
-  <div class="sh-card" role="dialog" aria-modal="true"><!-- Oyna kartasi -->
-    <button class="x" data-act="close" aria-label="Yopiş"><svg class="i"><use href="#i-x"/></svg></button><!-- Yopiş -->
+  <div class="sh-card" role="dialog" aria-modal="true" aria-label="Oyna" tabindex="-1"><!-- Oyna kartasi (nomi oyna sarlavhasidan olinadi) -->
+    <button type="button" class="x" data-act="close" aria-label="Yopiş"><svg class="i"><use href="#i-x"/></svg></button><!-- Yopiş -->
     <div id="shc"></div><!-- Oyna kontenti -->
   </div><!-- karta tugadi -->
 </div><!-- oyna tugadi -->
@@ -497,26 +504,26 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none} /*
   <div class="sh-bg"></div><!-- Orqa fon -->
   <div class="dlg-card" role="alertdialog" aria-labelledby="dlgt"><!-- Karta -->
     <p id="dlgt"></p><!-- Savol -->
-    <div class="acts"><button id="dlgn" class="ghost">Yöq</button><button id="dlgy" class="pri">Ha</button></div><!-- Tugmalar -->
+    <div class="acts"><button type="button" id="dlgn" class="ghost">Yöq</button><button type="button" id="dlgy" class="pri">Ha</button></div><!-- Tugmalar -->
   </div><!-- karta tugadi -->
 </div><!-- tasdiqlaş tugadi -->
 
-<div id="gate"><div class="g-box"><p class="lk-w">Oişa</p><p class="g-s" id="g0">Yuklanmoqda…</p></div></div><!-- Kiriş / yuklaniş ekrani -->
+<section id="gate" aria-label="Oişa"><div class="g-box"><p class="lk-w">Oişa</p><p class="g-s" id="g0">Yuklanmoqda…</p></div></section><!-- Kiriş / yuklaniş ekrani -->
 
 <div id="ny" role="dialog" aria-modal="true" aria-labelledby="ny-t" hidden></div><!-- Yangi yil tabrigi (içini JavaScript çizadi) -->
 
-<div id="lock" hidden><!-- PIN-kod qulf ekrani -->
+<div id="lock" role="dialog" aria-modal="true" aria-label="Qulf ekrani" hidden><!-- PIN-kod qulf ekrani (VoiceOver uni alohida oyna deb öqiydi) -->
   <div class="lk-in" id="lk-pin"><!-- PIN kiritiş qismi -->
     <p class="lk-w">Oişa</p><!-- Nom -->
-    <p>PIN-kodni kiriting</p><!-- Körsatma -->
+    <p id="lk-msg" aria-live="polite">PIN-kodni kiriting</p><!-- Körsatma (köp xato bölsa — kutiş vaqti) -->
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><!-- 4 ta nuqta -->
     <div class="pad3"><!-- Raqamlar -->
-      <button data-act="key" data-v="1">1</button><button data-act="key" data-v="2">2</button><button data-act="key" data-v="3">3</button><!-- 1-qator -->
-      <button data-act="key" data-v="4">4</button><button data-act="key" data-v="5">5</button><button data-act="key" data-v="6">6</button><!-- 2-qator -->
-      <button data-act="key" data-v="7">7</button><button data-act="key" data-v="8">8</button><button data-act="key" data-v="9">9</button><!-- 3-qator -->
-      <span></span><button data-act="key" data-v="0">0</button><button data-act="key" data-v="del" aria-label="Öçiriş"><svg class="i"><use href="#i-del"/></svg></button><!-- 4-qator -->
+      <button type="button" data-act="key" data-v="1">1</button><button type="button" data-act="key" data-v="2">2</button><button type="button" data-act="key" data-v="3">3</button><!-- 1-qator -->
+      <button type="button" data-act="key" data-v="4">4</button><button type="button" data-act="key" data-v="5">5</button><button type="button" data-act="key" data-v="6">6</button><!-- 2-qator -->
+      <button type="button" data-act="key" data-v="7">7</button><button type="button" data-act="key" data-v="8">8</button><button type="button" data-act="key" data-v="9">9</button><!-- 3-qator -->
+      <span></span><button type="button" data-act="key" data-v="0">0</button><button type="button" data-act="key" data-v="del" aria-label="Öçiriş"><svg class="i"><use href="#i-del"/></svg></button><!-- 4-qator -->
     </div><!-- klaviatura tugadi -->
-    <button class="lk-f" data-act="forgot">PINʼni unutdim</button><!-- Unutganlar uçun -->
+    <button type="button" class="lk-f" data-act="forgot">PINʼni unutdim</button><!-- Unutganlar uçun -->
   </div><!-- PIN qismi tugadi -->
   <form class="g-box" id="lk-pw" hidden novalidate><!-- PINʼni unutganda: hisob paroli bilan tasdiqlaş -->
     <p class="lk-w">Oişa</p><!-- Nom -->
@@ -551,15 +558,18 @@ const FIREBASE_CONFIG = { // Loyiha sozlamalari
   measurementId: 'G-4K2E125G0N' // Analytics raqami (saytda Analytics kodi yöq, şuning uçun işlatilmaydi)
 }; // Sozlamalar tugadi
 const EMU = ['localhost', '127.0.0.1'].includes(location.hostname); // Kompyuterda sinaş rejimi (Firebase emulyatori)
+const FRAMED = (() => { try { return window.top !== window.self; } catch (e) { return true; } })(); // Sayt boşqa sahifa içiga (iframe) joylanganmi: unda ilova işga tuşmaydi
 const CFG = EMU ? { apiKey: 'demo-key', authDomain: 'demo-oisa.firebaseapp.com', projectId: 'demo-oisa', appId: 'demo' } : FIREBASE_CONFIG; // Qaysi sozlama işlatiladi
 const READY = !String(CFG.apiKey || '').startsWith('SIZNING'); // Sozlamalar kiritilganmi
 
 // ================== 1. ASOSIY SOZLAMALAR ==================
-const VERSION = '3.3'; // Ilova versiyasi (3.3: fasl va bayram mavzulari)
+const VERSION = '3.4'; // Ilova versiyasi (3.4: xavfsizlik va barqarorlik yaxşilandi)
 const PINKEY = 'oisa-pin'; // PIN-kod (faqat şu telefonda) saqlanadigan kalit
 const ROLEKEY = 'oisa-role-'; // "Men kimman" eslab qolinadigan kalit boşi
 const INSTKEY = 'oisa-inst'; // "Örnatiş" eslatmasi yopilganini eslab qoliş
 const ANNKEY = 'oisa-ann-'; // Yubiley kuni yurakçalar körsatilganini eslab qoliş (kalit boşi)
+const PINFAIL = 'oisa-pin-f'; // PIN xato urinişlari hisobi (köp xato bölsa, kutiş vaqti boşlanadi)
+const LIM = { title: 200, label: 100, value: 200, cat: 40, price: 60, when: 60, link: 1000, note: 3000, text: 20000, name: 40 }; // Maydonlar uzunligi çegarasi (Firestore qoidalaridagi çegara bundan kattaroq)
 const CATS = ["Sovğalar", 'Taomlar', 'Sayohat', "Kiyim va gözallik", 'Birga qilamiz']; // Boşlanğiç xohiş bölimlari
 const MON = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']; // Oy nomlari
 const MOODS = [ // Kayfiyatlar va şerikka maslahat
@@ -650,9 +660,10 @@ const pd = s => { const [y, m, d] = String(s).split('-').map(Number); return new
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // Sanani "YYYY-MM-DD" körinişiga
 const diff = d => Math.round((d - today()) / 864e5); // Bugundan neça kun farq
 const fmt = (s, yr = true) => { if (!okDate(s)) return ''; const d = pd(s); return `${d.getDate()}-${MON[d.getMonth()]}${yr ? ', ' + d.getFullYear() : ''}`; }; // "14-fevral, 2025"
-const dayN = Math.floor(today().getTime() / 864e5); // Bugungi kun raqami
-const pickDay = (a, s = 0) => (a.length ? a[(dayN + s) % a.length] : null); // Har kuni bitta element (kun davomida özgarmaydi)
-const safeUrl = u => (/^https:\/\//i.test(u || '') ? u : ''); // Faqat xavfsiz https havolalar
+const dayN = () => Math.floor(today().getTime() / 864e5); // Bugungi kun raqami (yarim tundan keyin yangisi)
+const pickDay = (a, s = 0) => (a.length ? a[(dayN() + s) % a.length] : null); // Har kuni bitta element (kun davomida özgarmaydi)
+const safeUrl = u => { try { const x = new URL(String(u || '')); return /^https?:$/.test(x.protocol) && x.hostname ? x.href : ''; } catch (e) { return ''; } }; // Faqat http/https havolalar (javascript:, data: va boşqalar körsatilmaydi)
+const photoIds = m => (Array.isArray(m?.photos) ? m.photos.filter(x => typeof x === 'string' && /^[\w-]+$/.test(x)) : []); // Yozuvdagi rasm IDʼlari (notöğrilari taşlanadi)
 const safeImg = p => (/^data:image\/(jpeg|png|webp|gif);base64,[a-z0-9+/=]+$/i.test(p || '') ? p : ''); // Faqat haqiqiy rasmlar
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return 'havola'; } }; // Havoladan sayt nomi
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; // Ilova sifatida oçilganmi
@@ -761,7 +772,9 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches; //
 let me = null, user = null, unsubs = []; // Men kimman ('a'/'b'), kirgan hisob, kuzatuvlar röyxati
 const ui = { tab: 'home', know: 'rules', plans: 'plans', us: 'mem', cat: 'all', wf: 'open', about: 'b', quiz: null, pick: null }; // Ekran holati
 let form = null; // Oçiq forma
-const phCache = new Map(); // Yuklangan rasmlar xotirasi
+const phCache = new Map(); // Yuklangan rasmlar xotirasi (köpi bilan 48 ta: köp rasmda telefon xotirasi tölib qolmasin)
+const phGet = id => { const d = phCache.get(id); if (d) { phCache.delete(id); phCache.set(id, d); } return d; }; // Rasmni xotiradan oliş (yaqinda işlatilgan deb belgilab)
+const phSet = (id, d) => { phCache.delete(id); phCache.set(id, d); while (phCache.size > 48) phCache.delete(phCache.keys().next().value); }; // Xotiraga qöyiş (eng uzoq işlatilmagan rasm çiqarib yuboriladi)
 let online = navigator.onLine; // Internet bormi
 let installEvt = null; // Androidʼda "Örnatiş" oynasi uçun hodisa
 
@@ -782,7 +795,7 @@ const iRef = (id, priv) => (priv ? own('items', id) : ref('items', id)); // Yozu
 const pRef = (id, priv) => (priv ? own('photos', id) : ref('photos', id)); // Rasm qayerda turadi
 function errMsg(e) { // Baza xatolarini tuşunarli qiliş
   const c = String(e?.code || ''); // Xato kodi
-  if (c.includes('permission-denied')) return "Ruxsat yöq. Firestore qoidalarini tekşiring."; // Ruxsat yöq
+  if (c.includes('permission-denied')) return "Saqlanmadi: Firestore qoidalari ruxsat bermadi."; // Ruxsat yöq yoki maʼlumot notöğri
   if (c.includes('resource-exhausted')) return "Bugungi bepul limit tugadi. Ertaga qayta urinib köring."; // Limit
   if (c.includes('not-found')) return "Bu yozuv allaqaçon öçirilgan."; // Topilmadi
   if (c.includes('unavailable')) return "Server bilan aloqa yöq. Keyinroq yuboriladi."; // Aloqa yöq
@@ -800,23 +813,23 @@ const DB = { // Baza bilan işlaş funksiyalari
   quiz: v => w(fb.setDoc(own('data', 'quiz'), v)), // Test natijam (faqat özimga)
   mark: (id, on) => w(on ? fb.setDoc(own('marks', id), { at: Date.now() }) : fb.deleteDoc(own('marks', id))), // "Men sovğa qilaman" belgisi (faqat özimga)
   pres: on => quiet(fb.setDoc(ref('presence', me), { on, at: fb.serverTimestamp() })), // Onlayn holatim (vaqt serverdan olinadi)
-  photoAdd(d, priv) { const id = 'p' + uid(); w(fb.setDoc(pRef(id, priv), { d, by: me, at: Date.now() })); phCache.set(id, d); return id; }, // Rasm qöşiş (ID darhol qaytadi)
+  photoAdd(d, priv) { const id = 'p' + uid(); w(fb.setDoc(pRef(id, priv), { d, by: me, at: Date.now() })); phSet(id, d); return id; }, // Rasm qöşiş (ID darhol qaytadi)
   photoDel(id, priv) { if (!/^[\w-]+$/.test(id)) return; phCache.delete(id); w(fb.deleteDoc(pRef(id, priv))); } // Rasmni öçiriş
 }; // DB tugadi
 
 async function photoGet(id, priv) { // Rasmni oliş: avval telefondagi nusxadan, bölmasa serverdan
-  if (phCache.has(id)) return phCache.get(id); // Xotirada bor
+  const c = phGet(id); if (c) return c; // Xotirada bor
   if (!/^[\w-]+$/.test(id || '')) return ''; // Notöğri ID
-  const r = pRef(id, !!priv); let s = null; // Manzil va hujjat
+  const r = pRef(id, !!priv); let s; // Manzil va hujjat
   try { s = await fb.getDocFromCache(r); } catch (e) { s = null; } // Telefondagi nusxa
   if (!s || !s.exists()) { try { s = await fb.getDoc(r); } catch (e) { return ''; } } // Serverdan
   const d = s && s.exists() ? safeImg(s.data().d) : ''; // Rasm matni
-  if (d) phCache.set(id, d); // Xotiraga qöyiş
+  if (d) phSet(id, d); // Xotiraga qöyiş
   return d; // Natija
 } // photoGet tugadi
 
 async function movePhoto(id, from, to) { // Rasmni maxfiy va umumiy joy orasida köçiriş
-  const d = phCache.get(id) || await photoGet(id, from); if (!d) return; // Rasmni oliş (xotirada bölsa darhol, yozuvlar tartibi buzilmasin)
+  const d = phGet(id) || await photoGet(id, from); if (!d) return; // Rasmni oliş (xotirada bölsa darhol, yozuvlar tartibi buzilmasin)
   w(fb.setDoc(pRef(id, to), { d, by: me, at: Date.now() })); // Yangi joyga yoziş
   w(fb.deleteDoc(pRef(id, from))); // Eski joydan öçiriş
 } // movePhoto tugadi
@@ -827,9 +840,8 @@ function saveEntry(type, data, id) { // type: tur, data: maydonlar, id: tahrirla
   const { priv: p, ...rest } = data, priv = !!p; // "Faqat men köraman" belgisi alohida olinadi
   const cur = id ? st.items.find(i => i.id === id) : null; // Tahrirlanayotgan yozuv
   if (cur && !!cur.priv !== priv) { // Maxfiylik özgargan: yozuvni boşqa joyga köçiriş
-    const { id: _id, priv: _pv, ...old } = cur; // Eski maydonlar (ID va belgisiz)
     const b = fb.writeBatch(db); // Ikki amalni birga bajariş
-    b.set(iRef(id, priv), { ...old, ...rest, upd: now }); // Yangi joyga yoziş
+    b.set(iRef(id, priv), { ...cleanItem(cur), ...rest, upd: now }); // Yangi joyga yoziş (faqat maʼlum maydonlar: eski versiyalardan qolgan begona maydon Firestore qoidalariga xalaqit bermasin)
     b.delete(iRef(id, !priv)); // Eski joydan öçiriş
     w(b.commit()); // Yuboriş
   } else if (cur) DB.upd(id, { ...rest, upd: now }, priv); // Oddiy tahrirlaş
@@ -942,6 +954,7 @@ async function checkMember(first) { // Bazadan "men kimman"ni tekşiriş
 } // checkMember tugadi
 
 function boot() { // Ilovani işga tuşiriş
+  if (FRAMED) { gateMsg('Xavfsizlik uçun Oişa boşqa sayt içida oçilmaydi. Uni öz manzilida oçing.'); return; } // Boşqa sayt içida (iframe): kiriş oynasi ham körsatilmaydi
   if (!READY) { gateConfig(); return; } // Sozlamalar yöq
   fb.onAuthStateChanged(auth, u => { // Kiriş holati özgarganda
     unlisten(); stopWatch(); stopBeat(); user = u; me = null; $('#pchip').hidden = true; // Avvalgi holatni tozalaş
@@ -955,7 +968,7 @@ function boot() { // Ilovani işga tuşiriş
 async function logout() { // Hisobdan çiqiş
   try { if (me && st.loc[me]?.on) { stopWatch(); await Promise.race([fb.setDoc(ref('loc', me), { on: false, at: Date.now() }), new Promise(r => setTimeout(r, 4000))]); } } catch (e) { } // Joylaşuv ulaşişni öçiriş
   stopBeat(); try { if (me) await Promise.race([fb.setDoc(ref('presence', me), { on: false, at: fb.serverTimestamp() }), new Promise(r => setTimeout(r, 3000))]); } catch (e) { } // "Oflayn" deb belgilaş
-  ls.del(PINKEY); if (user) ls.del(ROLEKEY + user.uid); // PIN va rolni unutiş
+  ls.del(PINKEY); ls.del(PINFAIL); if (user) ls.del(ROLEKEY + user.uid); // PIN, xatolar hisobi va rolni unutiş
   unlisten(); closeSheet(); gateMsg('Çiqilmoqda…'); // Ekranni yopiş
   try { await fb.signOut(auth); } catch (e) { } // Hisobdan çiqiş
   try { await fb.terminate(db); await fb.clearIndexedDbPersistence(db); } catch (e) { } // Telefondagi nusxani tozalaş
@@ -1054,7 +1067,7 @@ V.wishes = () => { // XOHIŞLAR
     <button class="tick" data-act="done" data-id="${esc(x.id)}" aria-label="${x.done ? 'Bajarilmagan deb belgilaş' : 'Bajarildi deb belgilaş'}"><span>${ic('check')}</span></button>
     <div class="rb" data-act="edit" data-id="${esc(x.id)}">
       <p class="rt">${esc(x.title)}</p>
-      <p class="rm">${x.priv ? lockB() : ''}${mk && can ? `<span class="lockb">${ic('gift')} Siz sovğa qilasiz</span>` : ''}<span>${esc(x.cat || '')}</span><span class="stars" aria-label="Muhimligi ${Number(x.prio) || 1}">${[1, 2, 3].map(i => ic('star', i <= (x.prio || 1) ? 'on' : '')).join('')}</span>${x.price ? `<span>${esc(x.price)}</span>` : ''}${safeUrl(x.link) ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${ic('link')}${esc(host(x.link))}</a>` : ''}</p>
+      <p class="rm">${x.priv ? lockB() : ''}${mk && can ? `<span class="lockb">${ic('gift')} Siz sovğa qilasiz</span>` : ''}<span>${esc(x.cat || '')}</span><span class="stars" role="img" aria-label="Muhimligi ${Number(x.prio) || 1}">${[1, 2, 3].map(i => ic('star', i <= (x.prio || 1) ? 'on' : '')).join('')}</span>${x.price ? `<span>${esc(x.price)}</span>` : ''}${safeUrl(x.link) ? `<a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener noreferrer">${ic('link')}${esc(host(x.link))}</a>` : ''}</p>
       ${x.note ? `<p class="rn">${esc(x.note)}</p>` : ''}
       ${x.done && x.doneAt ? `<p class="by">Bajarildi · ${ago(x.doneAt)}</p>` : byLine(x)}
     </div>${can ? `<button class="mkb${mk ? ' on' : ''}${fx.mark === x.id ? ' popa' : ''}" data-act="mark" data-id="${esc(x.id)}" aria-pressed="${mk}" aria-label="Buni men sovğa qilaman (faqat siz körasiz)">${ic('gift')}</button>` : ''}</li>`; }; // Bitta xohiş
@@ -1137,7 +1150,7 @@ function locDyn() { // Joylaşuv sahifasining özgaruvçan qismi
     <div class="card"><p class="lbl pl" data-pres>${presInner()}</p>
       ${pHas ? `<p class="rt">${fresh ? 'Hozir ulaşilmoqda' : "Oxirgi maʼlum joylaşuv"}</p><p class="mute" style="font-size:14px">${ago(P.at)} yangilangan · aniqlik ±${esc(P.acc ?? '?')} m</p>
         ${d !== null ? `<div class="dist"><span class="dot"></span><span class="ln"></span><span class="km">${kmTxt(d)}</span><span class="ln"></span><span class="dot r"></span></div><p class="mute" style="font-size:14px;text-align:center">Siz va ${esc(nm(p))} orasidagi masofa</p>` : `<p class="mute" style="margin-top:8px">Masofani köriş uçun özingiz ham ulaşişni yoqing.</p>`}
-        <p style="margin-top:12px"><a href="https://www.google.com/maps?q=${Number(P.lat)},${Number(P.lng)}" target="_blank" rel="noopener">Google Mapsʼda oçiş →</a></p>` : P.on ? `<p class="mute">Joylaşuv aniqlanmoqda…</p>` : `<p class="mute">Hozir joylaşuv ulaşilmayapti.</p>`}
+        <p style="margin-top:12px"><a href="https://www.google.com/maps?q=${Number(P.lat)},${Number(P.lng)}" target="_blank" rel="noopener noreferrer">Google Mapsʼda oçiş →</a></p>` : P.on ? `<p class="mute">Joylaşuv aniqlanmoqda…</p>` : `<p class="mute">Hozir joylaşuv ulaşilmayapti.</p>`}
     </div>`; // HTML tugadi
 } // locDyn tugadi
 
@@ -1179,26 +1192,31 @@ V.us = () => { // BIZ
     <p class="mute">Har kim öz joylaşuvini özi yoqadi va özi öçiradi. Sayt ekranda oçiq turganda yangilanadi.</p>
     <div id="locdyn">${locDyn()}</div>
     <div id="mapbox" hidden><p class="sub">Xarita</p><iframe id="mapf" title="${esc(nm(other(me)))} joylaşuvi xaritada" loading="lazy"></iframe></div>
-    <div class="card"><p class="rt">Doimiy ulaşiş kerakmi?</p><p class="mute" style="margin:6px 0 10px">Sayt yopilganda joylaşuv yangilanmaydi. Fonda ham işlaşi uçun Google Mapsʼdagi "Joylaşuvni ulaşiş" funksiyasidan foydalaning. U iPhoneʼda ham, Androidʼda ham işlaydi.</p><a href="https://support.google.com/maps/answer/7326816" target="_blank" rel="noopener">Google Maps yöriqnomasi →</a></div>
+    <div class="card"><p class="rt">Doimiy ulaşiş kerakmi?</p><p class="mute" style="margin:6px 0 10px">Sayt yopilganda joylaşuv yangilanmaydi. Fonda ham işlaşi uçun Google Mapsʼdagi "Joylaşuvni ulaşiş" funksiyasidan foydalaning. U iPhoneʼda ham, Androidʼda ham işlaydi.</p><a href="https://support.google.com/maps/answer/7326816" target="_blank" rel="noopener noreferrer">Google Maps yöriqnomasi →</a></div>
   </div>`; // Joylaşuv HTML tugadi
   const ms = items('memory').sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || b.at - a.at); // Xotiralar (yangilari tepada)
-  const phs = m => (Array.isArray(m.photos) ? m.photos.filter(x => typeof x === 'string' && /^[\w-]+$/.test(x)) : []); // Xotiradagi rasm IDʼlari
   return `<div class="pad">${top}<div class="vh"><h2>Xotiralar</h2></div>
     ${ms.length ? ms.map(m => `<article class="mem"><time>${fmt(m.date)}</time><h3>${esc(m.title)}${lk(m)}</h3>${m.text ? `<p class="rn">${esc(m.text)}</p>` : ''}
-      ${phs(m).length ? `<div class="strip">${phs(m).map((id, i) => `<button${phCache.has(id) ? ' class="ok"' : ''} data-act="photo" data-id="${esc(m.id)}" data-i="${i}" aria-label="Rasmni kattalaştiriş"><img ${phCache.has(id) ? `class="ok" src="${esc(phCache.get(id))}" ` : ''}data-ph="${esc(id)}" data-priv="${m.priv ? 1 : 0}" alt=""></button>`).join('')}</div>` : ''}
+      ${photoIds(m).length ? `<div class="strip">${photoIds(m).map((id, i) => { const c = phCache.get(id); return `<button${c ? ' class="ok"' : ''} data-act="photo" data-id="${esc(m.id)}" data-i="${i}" aria-label="Rasmni kattalaştiriş"><img ${c ? `class="ok" src="${esc(c)}" ` : ''}data-ph="${esc(id)}" data-priv="${m.priv ? 1 : 0}" alt=""></button>`; }).join('')}</div>` : ''}
       <div class="acts l"><button class="ghost" data-act="edit" data-id="${esc(m.id)}">Tahrirlaş</button></div>${byLine(m)}</article>`).join('') : empty("Birga ötkazgan yoqimli kunlaringizni rasmlar bilan saqlang.", 'memory', "Xotira qöşiş")}
   </div>`; // Xotiralar HTML tugadi
 }; // V.us tugadi
 
-function hydrate(root) { // Rasmlarni bazadan yuklab, joyiga qöyiş
+let phObs = null; // Rasm ekranga yaqinlaşganini kuzatuvçi (IntersectionObserver)
+async function phLoad(img) { // Bitta rasmni bazadan yuklab, joyiga qöyiş
+  if (!img.isConnected || img.getAttribute('src')) return; // Ekrandan olib taşlangan yoki allaqaçon yuklangan
+  const d = await photoGet(img.dataset.ph, img.dataset.priv === '1'); // Rasmni oliş (maxfiy yoki umumiy joydan)
+  if (!d) return; // Topilmadi
+  img.onload = img.onerror = () => { img.classList.add('ok'); img.parentElement?.classList.add('ok'); }; // Yuklangaç yaltiroqni töxtatib, rasmni asta körsatiş
+  img.src = d; // Joyiga qöyiş
+  const f = form?.photos.find(x => x.id === img.dataset.ph); if (f) f.src = d; // Formadagi nusxani ham yangilaş
+} // phLoad tugadi
+function hydrate(root) { // Rasmlarni faqat ekranga yaqinlaşganda yuklaş (yüzlab rasm bölsa ham telefon qiynalmasin)
   if (!root) return; // Joy yöq
-  root.querySelectorAll('img[data-ph]:not([src])').forEach(async img => { // Hali yuklanmagan har bir rasm
-    const d = await photoGet(img.dataset.ph, img.dataset.priv === '1'); // Rasmni oliş (maxfiy yoki umumiy joydan)
-    if (!d) return; // Topilmadi
-    img.onload = img.onerror = () => { img.classList.add('ok'); img.parentElement?.classList.add('ok'); }; // Yuklangaç yaltiroqni töxtatib, rasmni asta körsatiş
-    img.src = d; // Joyiga qöyiş
-    const f = form?.photos.find(x => x.id === img.dataset.ph); if (f) f.src = d; // Formadagi nusxani ham yangilaş
-  }); // forEach tugadi
+  const imgs = root.querySelectorAll('img[data-ph]:not([src])'); // Hali yuklanmagan rasmlar
+  if (!('IntersectionObserver' in window)) { imgs.forEach(phLoad); return; } // Eski brauzer: hammasini darhol
+  if (!phObs) phObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { phObs.unobserve(e.target); phLoad(e.target); } }), { rootMargin: '600px 0px' }); // Ekranga 600px qolganda yuklaş boşlanadi
+  imgs.forEach(img => phObs.observe(img)); // Har birini kuzatiş
 } // hydrate tugadi
 
 // ================== 8. ÇIZIŞ (RENDER) ==================
@@ -1308,7 +1326,9 @@ function render() { // Ekranni çiziş
   const sub = [ui.tab, ui.us, ui.know, ui.plans, ui.about, ui.wf, ui.cat].join('|'); // Içki holat (segment, bölim, kim haqida)
   const cls = ui.tab !== lastTab ? 'view' : sub !== lastSub ? 'subv' : ''; // Animatsiya: yangi bölim, içki tab yoki heç narsa (oddiy yangilaniş)
   const keep = [...document.querySelectorAll('[data-keep]')].map(e => [e.dataset.keep, e.scrollLeft]); // Yonga surilgan qatorlar holatini eslab qoliş
-  $('#main').innerHTML = `<div id="offn">${offNote()}</div><div class="${cls}">${V[ui.tab]()}</div>`; // Tanlangan ekranni çiziş
+  if (phObs) $('#main').querySelectorAll('img[data-ph]').forEach(i => phObs.unobserve(i)); // Eski rasmlarni kuzatişni töxtatiş (ular ekrandan olib taşlanadi)
+  const h1 = ui.tab === 'home' ? '' : `<h1 class="vhid">${{ wishes: 'Xohişlar', know: 'Biliş', plans: 'Rejalar', us: 'Biz' }[ui.tab] || 'Oişa'}</h1>`; // Ekran öquvçi (VoiceOver) uçun bölim nomi
+  $('#main').innerHTML = `${h1}<div id="offn">${offNote()}</div><div class="${cls}">${V[ui.tab]()}</div>`; // Tanlangan ekranni çiziş
   keep.forEach(([k, x]) => { const e = document.querySelector(`[data-keep="${k}"]`); if (e) e.scrollLeft = x; }); // Surilgan holatni tiklaş
   lastView = view; lastTab = ui.tab; lastSub = sub; // Eslab qoliş
   fx.mood = fx.pick = fx.mark = null; // Bir martalik animatsiya belgilarini tozalaş
@@ -1320,12 +1340,13 @@ function render() { // Ekranni çiziş
 
 // ================== 9. OYNALAR ==================
 let shT = 0; // Oyna yopiliş taymeri
-function sheet(html) { clearTimeout(shT); const s = $('#sheet'); s.classList.remove('closing'); $('#shc').innerHTML = html; s.hidden = false; document.body.style.overflow = 'hidden'; $('.sh-card').scrollTop = 0; } // Pastdan çiqadigan oynani oçiş
+let shFocus = null; // Oyna oçilişidan oldin tanlangan element (yopilganda fokus unga qaytadi)
+function sheet(html) { clearTimeout(shT); const s = $('#sheet'); if (s.hidden) shFocus = document.activeElement; s.classList.remove('closing'); $('#shc').innerHTML = html; s.hidden = false; document.body.style.overflow = 'hidden'; const c = $('.sh-card'); c.setAttribute('aria-label', $('#shc h3')?.textContent || 'Oyna'); c.scrollTop = 0; c.focus({ preventScroll: true }); } // Pastdan çiqadigan oynani oçiş (fokus oynaga ötadi, VoiceOver oyna nomini öqiydi)
 function closeSheet() { // Oynani yopiş (pastga tuşib ketadi)
   const s = $('#sheet'); form = null; // Forma holatini tozalaş
   if (s.hidden || s.classList.contains('closing')) return; // Allaqaçon yopiq yoki yopilmoqda
   s.classList.add('closing'); // Yopiliş animatsiyasi
-  shT = setTimeout(() => { s.hidden = true; s.classList.remove('closing'); if ($('#gate').hidden && $('#ny').hidden) document.body.style.overflow = ''; if (me && ui.tab === 'home') celebrate(); }, reduced() ? 0 : 220); // Animatsiya tugagaç yaşiriş (yubiley bölsa, yurakçalar)
+  shT = setTimeout(() => { s.hidden = true; s.classList.remove('closing'); if ($('#gate').hidden && $('#ny').hidden) document.body.style.overflow = ''; if (shFocus?.isConnected && $('#lock').hidden) shFocus.focus({ preventScroll: true }); shFocus = null; if (me && ui.tab === 'home') celebrate(); }, reduced() ? 0 : 220); // Animatsiya tugagaç yaşiriş, fokusni joyiga qaytariş (yubiley bölsa, yurakçalar)
 } // closeSheet tugadi
 function annSheet() { // YUBILEYLAR oynasi
   const an = annNow(); // Hisoblaş
@@ -1362,15 +1383,15 @@ function defaults(type) { // Har bir tur uçun boşlanğiç qiymatlar
 } // defaults tugadi
 
 function field(f, d) { // Bitta maydon HTMLʼi
-  const v = d[f.k] ?? '', id = 'f-' + f.k, req = f.req ? ' required' : ''; // Qiymat, ID, majburiylik
-  if (f.t === 'area') return `<label class="fld"><span>${f.l}</span><textarea id="${id}" name="${f.k}" placeholder="${esc(f.ph || '')}"${req}>${esc(v)}</textarea></label>`; // Köp qatorli
+  const v = d[f.k] ?? '', id = 'f-' + f.k, req = f.req ? ' required' : '', ml = LIM[f.k] ? ` maxlength="${LIM[f.k]}"` : ''; // Qiymat, ID, majburiylik, uzunlik çegarasi
+  if (f.t === 'area') return `<label class="fld"><span>${f.l}</span><textarea id="${id}" name="${f.k}" placeholder="${esc(f.ph || '')}"${ml}${req}>${esc(v)}</textarea></label>`; // Köp qatorli
   if (f.t === 'select') { const o = f.o(); if (v && !o.some(x => x[0] === v)) o.push([v, v]); return `<label class="fld"><span>${f.l}</span><select id="${id}" name="${f.k}">${o.map(([a, b]) => `<option value="${esc(a)}"${a === v ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></label>`; } // Röyxatdan tanlaş
   if (f.t === 'seg') return `<fieldset class="fld"><legend>${f.l}</legend><div class="seg" style="margin:0">${f.o().map(([a, b]) => `<label><input class="sr" type="radio" name="${f.k}" value="${esc(a)}"${a === v ? ' checked' : ''}><span>${esc(b)}</span></label>`).join('')}</div></fieldset>`; // Segment
   if (f.t === 'stars') return `<div class="fld"><span class="lbl" style="display:block">${f.l}</span><input type="hidden" id="${id}" name="${f.k}" value="${Number(v) || 2}"><div class="starin">${[1, 2, 3].map(i => `<button type="button" data-act="star" data-v="${i}" aria-label="${i} yulduz">${ic('star', i <= (Number(v) || 2) ? 'on' : '')}</button>`).join('')}</div></div>`; // Yulduzlar
   if (f.t === 'check') return `<label class="chk"><input type="checkbox" id="${id}" name="${f.k}"${v ? ' checked' : ''}><span>${f.l}</span></label>`; // Katakça
   if (f.t === 'priv') return `<label class="privsw"><input class="sr" type="checkbox" id="${id}" name="${f.k}"${v ? ' checked' : ''}><span class="tog" aria-hidden="true"></span><span><b>${ic('lock')}${f.l}</b><small>${esc(nm(other(me)))}ga körinmaydi va uning telefoniga yuborilmaydi</small></span></label>`; // Maxfiylik almaştirgiçi
   if (f.t === 'photos') return `<div class="fld"><span class="lbl" style="display:block">${f.l}</span><div class="ph" id="ph"></div></div>`; // Rasmlar joyi
-  return `<label class="fld"><span>${f.l}</span><input id="${id}" name="${f.k}" type="${f.t === 'date' ? 'date' : f.t === 'url' ? 'url' : 'text'}" value="${esc(v)}" placeholder="${esc(f.ph || '')}"${f.t === 'url' ? ' inputmode="url" autocapitalize="off"' : ''}${req}></label>`; // Matn, sana yoki havola
+  return `<label class="fld"><span>${f.l}</span><input id="${id}" name="${f.k}" type="${f.t === 'date' ? 'date' : f.t === 'url' ? 'url' : 'text'}" value="${esc(v)}" placeholder="${esc(f.ph || '')}"${f.t === 'url' ? ' inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"' : ''}${ml}${req}></label>`; // Matn, sana yoki havola
 } // field tugadi
 
 function photosUI() { // Formadagi rasmlarni çiziş
@@ -1394,18 +1415,22 @@ function openForm(type, id, preset = {}) { // YAGONA FORMA: istalgan tur uçun q
 
 function submitForm(e) { // Formani saqlaş
   e.preventDefault(); // Sahifa qayta yuklanmasin
-  const f = e.target, data = {}; let bad = null; // Forma, maʼlumot, xato maydon
+  const f = e.target, data = {}; let bad = null, why = ''; // Forma, maʼlumot, xato maydon va sababi
   for (const fld of F[form.type]) { // Har bir maydon
     if (fld.t === 'photos') continue; // Rasmlar keyinroq
     const el = f.elements[fld.k]; // Element
     if (fld.t === 'check' || fld.t === 'priv') { data[fld.k] = !!el?.checked; continue; } // Katakça yoki maxfiylik
     let v = String(el?.value ?? '').trim(); // Qiymat
     if (fld.t === 'stars') v = Number(v) || 2; // Yulduzlar soni
-    if (fld.t === 'url' && v && !/^[a-z]+:\/\//i.test(v)) v = 'https://' + v; // https:// qöşiş
-    if (fld.req && !v) { bad = bad || fld.k; el?.classList?.add('err'); } // Majburiy maydon böş
+    if (fld.t === 'url' && v) { // Havola
+      if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v) && !/^(javascript|data|vbscript|file|blob|about):/i.test(v)) v = 'https://' + v; // "dökon.uz/..." → "https://dökon.uz/..."
+      if (safeUrl(v)) v = safeUrl(v); else { bad = bad || fld.k; why = why || "Havola notöğri. Masalan: https://dökon.uz/…"; el?.classList?.add('err'); } // Faqat http/https havola saqlanadi
+    } // havola tugadi
+    if (fld.t === 'date' && v && !okDate(v)) { bad = bad || fld.k; why = why || 'Sanani kalendardan tanlang'; el?.classList?.add('err'); } // Sana "2025-02-14" körinişida bölişi kerak
+    if (fld.req && !v) { bad = bad || fld.k; why = why || "Majburiy maydonni töldiring"; el?.classList?.add('err'); } // Majburiy maydon böş
     data[fld.k] = v; // Yoziş
   } // for tugadi
-  if (bad) { f.elements[bad]?.focus?.(); toast("Majburiy maydonni töldiring"); return; } // Xato bölsa töxtaş
+  if (bad) { f.elements[bad]?.focus?.(); toast(why); return; } // Xato bölsa töxtaş
   if (F[form.type].some(x => x.t === 'photos')) { // Rasmli forma
     const pv = !!data.priv, was = form.priv0; // Yangi va eski maxfiylik
     const ids = form.photos.map(p => p.id || DB.photoAdd(p.src, pv)); // Yangi rasmlarni kerakli joyga yuklaş
@@ -1450,17 +1475,17 @@ function settings() { // Sozlamalar oynasi
     <section class="set"><h4>Hisob</h4><p>${esc(nm(me))} · <span class="mute">${esc(user?.email || '')}</span></p><div class="acts l"><button class="ghost" data-act="logout">Hisobdan çiqiş</button></div></section>
     <section class="set"><h4>Maxfiylik</h4><p class="mute">Har bir yozuvda "Faqat men köraman" tugmasi bor. Uni yoqsangiz, yozuv ${esc(nm(other(me)))}ning telefoniga umuman yuborilmaydi. Sovğa belgilari va test natijangiz ham faqat sizga körinadi. Onlayn ekaningizni esa ikkalangiz körasiz.</p></section>
     <section class="set"><h4>Ismlar va sana</h4>
-      <label class="fld"><span>Yigitning ismi</span><input id="s-na" type="text" data-meta="a" value="${esc(nm('a'))}"></label>
-      <label class="fld"><span>Qizning ismi</span><input id="s-nb" type="text" data-meta="b" value="${esc(nm('b'))}"></label>
+      <label class="fld"><span>Yigitning ismi</span><input id="s-na" type="text" data-meta="a" maxlength="${LIM.name}" value="${esc(nm('a'))}"></label>
+      <label class="fld"><span>Qizning ismi</span><input id="s-nb" type="text" data-meta="b" maxlength="${LIM.name}" value="${esc(nm('b'))}"></label>
       <label class="fld"><span>Tanişgan kuningiz</span><input id="s-st" type="date" data-meta="start" max="${iso(today())}" value="${esc(st.meta.start)}"></label>
       <label class="fld"><span>Qizning tuğilgan kuni</span><input id="s-bd" type="date" data-meta="bday" max="${iso(today())}" value="${esc(st.meta.bday)}"></label>
       <p class="mute" style="font-size:14px">Şu kuni boş sahifa bayramona bezaladi.</p></section>
     <section class="set"><h4>Xohiş bölimlari</h4>
       <div class="chips">${st.meta.cats.map((c, i) => `<span class="chip">${esc(c)}<button data-act="rmcat" data-i="${i}" aria-label="${esc(c)} bölimini öçiriş">${ic('x')}</button></span>`).join('')}</div>
-      <form id="catf" class="row2"><input id="s-cat" type="text" placeholder="Yangi bölim nomi"><button class="ghost" type="submit">Qöşiş</button></form></section>
+      <form id="catf" class="row2"><input id="s-cat" type="text" maxlength="${LIM.cat}" placeholder="Yangi bölim nomi"><button class="ghost" type="submit">Qöşiş</button></form></section>
     <section class="set"><h4>PIN-kod</h4>
       <p class="mute" style="margin-bottom:10px">Sayt oçilganda 4 xonali kod söraladi. Kod faqat şu telefonda saqlanadi.</p>
-      ${pin ? `<div class="acts l"><button class="ghost danger" data-act="pindel">PIN-kodni öçiriş</button></div>` : `<form id="pinf" class="row2"><input id="s-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" placeholder="4 ta raqam"><button class="ghost" type="submit">Örnatiş</button></form>`}</section>
+      ${pin ? `<div class="acts l"><button class="ghost danger" data-act="pindel">PIN-kodni öçiriş</button></div>` : `<form id="pinf" class="row2"><input id="s-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="4 ta raqam" aria-label="Yangi PIN-kod"><button class="ghost" type="submit">Örnatiş</button></form>`}</section>
     ${standalone() ? '' : `<section class="set"><h4>Telefonga örnatiş</h4><p class="mute" style="margin-bottom:10px">Oişa ilova kabi boş ekrandan oçiladi va internetsiz ham işlaydi.</p><div class="acts l"><button class="ghost" data-act="insthelp">Qanday örnatiladi?</button></div></section>`}
     <section class="set"><h4>Zaxira nusxa</h4>
       <p class="mute" style="margin-bottom:10px">Maʼlumotlar bulutda saqlanadi. Şunga qaramay, vaqti-vaqti bilan fayl körinişida zaxira olib qöyiş foydali.</p>
@@ -1469,12 +1494,13 @@ function settings() { // Sozlamalar oynasi
   $('#catf').addEventListener('submit', e => { // Yangi bölim
     e.preventDefault(); const v = $('#s-cat').value.trim(); // Nomi
     if (!v || st.meta.cats.includes(v)) { toast(v ? "Bu bölim allaqaçon bor" : 'Nomini yozing'); return; } // Tekşiriş
+    if (st.meta.cats.length >= 50) { toast("Bölimlar soni 50 tadan oşmasin"); return; } // Çegara (Firestore qoidalari ham tekşiradi)
     setMeta({ cats: [...st.meta.cats, v] }); settings(); toast("Bölim qöşildi"); // Saqlaş
   }); // catf tugadi
   $('#pinf')?.addEventListener('submit', async e => { // PIN örnatiş
     e.preventDefault(); const v = $('#s-pin').value; // Kod
     if (!/^\d{4}$/.test(v)) { toast('Aynan 4 ta raqam kiriting'); return; } // Tekşiriş
-    ls.set(PINKEY, await hash(v)); settings(); toast("PIN-kod örnatildi"); // Saqlaş
+    ls.set(PINKEY, await hash(v)); ls.del(PINFAIL); settings(); toast("PIN-kod örnatildi"); // Saqlaş (eski xato urinişlar hisobi tozalanadi)
   }); // pinf tugadi
 } // settings tugadi
 
@@ -1507,34 +1533,53 @@ async function exportSave() { // Zaxira faylini saqlaş (2-qadam)
 } // exportSave tugadi
 
 function importUI() { // Tiklaş oynasi
-  sheet(`<h3>Tiklaş</h3><p class="mute" style="margin-bottom:12px">Zaxira faylini tanlang yoki matnini joylang. Maʼlumotlar birlaştiriladi, heç narsa öçmaydi.</p><textarea id="impt" placeholder='{"app":"oisa", …}' style="min-height:140px;font-size:13px"></textarea><label class="ghost" style="margin-top:10px;cursor:pointer">${ic('plus')} Fayl tanlaş<input class="sr" id="impf" type="file" accept=".json,.txt,application/json,text/plain"></label><div class="acts"><button class="pri" data-act="doimp">Birlaştiriş</button></div>`); // Oyna HTML
+  sheet(`<h3>Tiklaş</h3><p class="mute" style="margin-bottom:12px">Zaxira faylini tanlang yoki matnini joylang. Maʼlumotlar birlaştiriladi, heç narsa öçmaydi.</p><textarea id="impt" placeholder='{"app":"oisa", …}' style="min-height:140px" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><label class="ghost" style="margin-top:10px;cursor:pointer">${ic('plus')} Fayl tanlaş<input class="sr" id="impf" type="file" accept=".json,.txt,application/json,text/plain"></label><div class="acts"><button class="pri" data-act="doimp">Birlaştiriş</button></div>`); // Oyna HTML
 } // importUI tugadi
+
+function cleanItem(raw) { // Zaxiradagi yozuvni tozalaş: faqat maʼlum maydonlar, töğri turda (boşqa narsa bazaga tuşmaydi)
+  const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() && Number.isFinite(Number(v)) ? Number(v) : undefined); // Son yoki "yöq"
+  const pick = (v, ok) => (ok.includes(v) ? v : undefined); // Röyxatdagi qiymat yoki "yöq"
+  const o = { type: raw.type, by: pick(raw.by, ['a', 'b']) || me, at: num(raw.at) ?? Date.now() }; // Tur, muallif, qöşilgan vaqt
+  o.upd = num(raw.upd) ?? o.at; // Özgargan vaqt
+  ['title', 'label', 'value', 'cat', 'price', 'when', 'note', 'text'].forEach(k => { if (typeof raw[k] === 'string') o[k] = raw[k].slice(0, LIM[k] * 4); }); // Matnlar (qoidalardagi çegaradan oşmasin)
+  if (typeof raw.link === 'string' && safeUrl(raw.link)) o.link = safeUrl(raw.link); // Faqat http/https havola
+  o.about = pick(raw.about, ['a', 'b']); o.to = pick(raw.to, ['a', 'b']); o.kind = pick(raw.kind, ['ok', 'no']); o.group = pick(raw.group, ['size', 'love']); o.status = pick(raw.status, ['todo', 'doing', 'done']); // Tanlovlar
+  if (raw.date === '' || okDate(raw.date)) o.date = raw.date; // Sana
+  if (typeof raw.yearly === 'boolean') o.yearly = raw.yearly; // Har yili
+  if (typeof raw.done === 'boolean') o.done = raw.done; // Bajarilgan
+  if (num(raw.prio) !== undefined) o.prio = Math.min(3, Math.max(1, Math.round(num(raw.prio)))); // Muhimligi 1–3
+  if (raw.doneAt === null || num(raw.doneAt) !== undefined) o.doneAt = raw.doneAt === null ? null : num(raw.doneAt); // Qaçon bajarilgan
+  if (raw.opened === true) o.opened = o.upd; else if (num(raw.opened) !== undefined) o.opened = num(raw.opened); // Xat oçilganmi
+  return o; // "yöq" (undefined) maydonlar bazaga yuborilmaydi
+} // cleanItem tugadi
 
 function mergeData(txt) { // Zaxira bilan birlaştiriş
   let o; try { o = JSON.parse(txt); } catch (e) { toast("Matn notöğri"); return; } // Öqiş
   if (!o || o.app !== 'oisa' || !Array.isArray(o.items)) { toast('Bu Oişa zaxirasi emas'); return; } // Tekşiriş
-  const obj = x => (x && typeof x === 'object' ? x : {}); // Obyekt ekanini tekşiriş
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}); // Obyekt ekanini tekşiriş
   const pics = obj(o.photos), ppics = obj(o.pphotos); // Zaxiradagi umumiy va maxfiy rasmlar
-  const batch = fb.writeBatch(db); let ops = 0, add = 0, upd = 0; // Bir martada yoziladigan töplam va hisoblagiçlar
+  const batches = []; let batch = null, ops = 0, add = 0, upd = 0; // Yoziş töplamlari va hisoblagiçlar
+  const room = n => { if (!batch || ops + n > 400) { batch = fb.writeBatch(db); batches.push(batch); ops = 0; } ops += n; return batch; }; // Bir töplamda 400 tagaça amal (Firestore çegarasi 500): köp bölsa, yangi töplam
   for (const raw of o.items) { // Har bir yozuv
-    if (!raw || typeof raw.id !== 'string' || !/^[\w-]+$/.test(raw.id) || !T[raw.type]) continue; // Notöğri yozuvni ötkazib yuboriş
-    const { id, priv: p, ...it } = raw, priv = !!p && raw.type !== 'letter', cur = st.items.find(i => i.id === id); // Maxfiylik belgisi va bizdagi nusxa
-    if (cur && (Number(it.upd) || 0) <= (Number(cur.upd) || 0)) continue; // Bizdagisi yangiroq bölsa tegmaslik
-    if (ops + 2 > 450) break; // Bir töplamda 500 ta amaldan oşmasin
-    if (Array.isArray(it.photos)) it.photos = it.photos.map(ph => { // Rasmlarni köçiriş
+    if (!raw || typeof raw !== 'object' || typeof raw.id !== 'string' || !/^[\w-]{1,100}$/.test(raw.id) || !T[raw.type]) continue; // Notöğri yozuvni ötkazib yuboriş
+    const id = raw.id, priv = !!raw.priv && raw.type !== 'letter', cur = st.items.find(i => i.id === id); // ID, maxfiylik va bizdagi nusxa
+    if (cur && (Number(raw.upd) || 0) <= (Number(cur.upd) || 0)) continue; // Bizdagisi yangiroq bölsa tegmaslik
+    const it = cleanItem(raw); // Tozalangan yozuv
+    if (Array.isArray(raw.photos)) it.photos = raw.photos.map(ph => { // Rasmlarni köçiriş
       if (typeof ph !== 'string') return null; // Notöğri
       if (ph.startsWith('data:')) return safeImg(ph) ? DB.photoAdd(ph, priv) : null; // 1-versiya zaxirasi: rasm içida
       if (!/^[\w-]+$/.test(ph)) return null; // Notöğri ID
       const d = safeImg(pics[ph]) || safeImg(ppics[ph]); // 2-3-versiya: rasm alohida
-      if (d) { w(fb.setDoc(pRef(ph, priv), { d, by: me, at: Date.now() })); phCache.set(ph, d); } // Rasmni yozuv turgan joyga yoziş
+      if (d) { w(fb.setDoc(pRef(ph, priv), { d, by: me, at: Date.now() })); phSet(ph, d); } // Rasmni yozuv turgan joyga yoziş
       return ph; // ID
-    }).filter(Boolean); // Böşlarini olib taşlaş
-    batch.set(iRef(id, priv), it); ops++; cur ? upd++ : add++; // Töplamga qöşiş
-    if (cur && !!cur.priv !== priv) { batch.delete(iRef(id, !priv)); ops++; } // Maxfiyligi boşqaça bölsa eski joydan öçiriş
+    }).filter(Boolean).slice(0, 10); // Böşlarini olib taşlaş (köpi bilan 10 ta)
+    const moving = !!cur && !!cur.priv !== priv, b = room(moving ? 2 : 1); // Maxfiyligi özgarsa, ikki amal bitta töplamda bölsin
+    b.set(iRef(id, priv), it); cur ? upd++ : add++; // Töplamga qöşiş
+    if (moving) b.delete(iRef(id, !priv)); // Eski joydan öçiriş
   } // for tugadi
-  if (ops) w(batch.commit()); // Yoziş
+  batches.forEach(x => w(x.commit())); // Hammasini yoziş
   if (Array.isArray(o.marks)) o.marks.filter(x => typeof x === 'string' && /^[\w-]+$/.test(x) && !st.marks[x]).slice(0, 200).forEach(x => DB.mark(x, true)); // Sovğa belgilarini tiklaş
-  if (o.meta && typeof o.meta === 'object') { const m = normMeta(o.meta); setMeta({ cats: [...new Set([...st.meta.cats, ...m.cats])], ...(!st.meta.start && m.start ? { start: m.start } : {}), ...(!st.meta.bday && m.bday ? { bday: m.bday } : {}) }); } // Bölimlar va sanalar (bazada böş bölsa)
+  if (o.meta && typeof o.meta === 'object') { const m = normMeta(o.meta); setMeta({ cats: [...new Set([...st.meta.cats, ...m.cats.map(c => c.slice(0, LIM.cat))])].slice(0, 50), ...(!st.meta.start && m.start ? { start: m.start } : {}), ...(!st.meta.bday && m.bday ? { bday: m.bday } : {}) }); } // Bölimlar va sanalar (bazada böş bölsa)
   closeSheet(); render(); toast(`${add} ta yangi, ${upd} ta yangilandi`); // Xabar
 } // mergeData tugadi
 
@@ -1558,21 +1603,44 @@ function readLetter(l, fresh) { // Xatni öqiş (yangi oçilganda konvert animat
 } // readLetter tugadi
 
 // ================== 12. PIN QULF ==================
-let pinBuf = ''; // Kiritilayotgan PIN
+// PIN söraladi: ilova oçilganda va fonda 1 daqiqadan uzoq turib qaytganda. 5 ta xatodan keyin kutiş vaqti boşlanadi (30 s, 1, 2, 4, keyin 5 daqiqa).
+const RELOCK_MS = 60000; // Fonda şundan uzoq tursa, qaytganda PIN qayta söraladi (1 daqiqa)
+let pinBuf = '', pinBusy = false, hiddenAt = 0, coverOnly = false, lockT = 0; // Kiritilayotgan PIN, tekşiruv ketyaptimi, fonga ötgan vaqt, qulf faqat yopqiç sifatida qöyilganmi, taymer
 const dots = () => document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); // Nuqtalarni yangilaş
-function unlock() { fadeHide($('#lock'), () => { $('#lk-pw').hidden = true; $('#lk-pin').hidden = false; $('#lk-pass').value = ''; $('#lk-err').textContent = ''; pinBuf = ''; dots(); if (ui.tab === 'home') celebrate(); }); } // Qulfni asta oçiş (yubiley bölsa, keyin yurakçalar)
+function pinFails() { try { const x = JSON.parse(ls.get(PINFAIL) || '{}'); return { n: Number(x.n) || 0, until: Number(x.until) || 0 }; } catch (e) { return { n: 0, until: 0 }; } } // Xato urinişlar soni va kutiş tugaydigan vaqt (telefonda saqlanadi)
+function shield(on) { ['.app', '.fab', '.tabs', '#sheet', '#dlg', '#ny', '#gate'].forEach(q => { const e = $(q); if (e) e.inert = on; }); } // Qulf ortidagi ekranni bosib ham, ekran öquvçi (VoiceOver) bilan öqib ham bölmasin
+const locked = () => { const l = $('#lock'); return !l.hidden && !l.classList.contains('out'); }; // Qulf hozir turibdimi (yopilayotgani hisobga olinmaydi)
+function lockUI() { // Kutiş vaqtini körsatiş va raqamlarni vaqtinça öçiriş
+  clearTimeout(lockT); const left = Math.ceil((pinFails().until - Date.now()) / 1000), wait = left > 0; // Qolgan soniyalar
+  $('#lk-msg').textContent = wait ? `Köp marta xato kiritildi. ${left} soniyadan keyin qayta urinib köring.` : 'PIN-kodni kiriting'; // Xabar
+  document.querySelectorAll('#lk-pin [data-act=key]').forEach(b => { b.disabled = wait; }); // Raqam tugmalari
+  if (wait && !$('#lock').hidden) lockT = setTimeout(lockUI, 1000); // Har soniyada yangilaş
+} // lockUI tugadi
+function lockNow() { // Qulf ekranini darhol körsatiş
+  const l = $('#lock'), fresh = !locked(); clearTimeout(l._t); l.classList.remove('out'); // Yopilayotgan bölsa — töxtatiş
+  if (fresh) { pinBuf = ''; dots(); $('#lk-pw').hidden = true; $('#lk-pin').hidden = false; } // Yangi qulf: PIN kiritiş holatida
+  l.hidden = false; shield(true); lockUI(); // Körsatiş va ortidagini "muzlatiş"
+} // lockNow tugadi
+function unlock(now) { // Qulfni oçiş (now: animatsiyasiz, darhol)
+  const l = $('#lock'); clearTimeout(lockT); coverOnly = false; shield(false); // Ortidagi ekran yana işlaydi
+  const fin = () => { $('#lk-pw').hidden = true; $('#lk-pin').hidden = false; $('#lk-pass').value = ''; $('#lk-err').textContent = ''; pinBuf = ''; dots(); if (ui.tab === 'home') celebrate(); }; // Tozalaş (yubiley bölsa, yurakçalar)
+  if (now) { clearTimeout(l._t); l.classList.remove('out'); l.hidden = true; fin(); } else fadeHide(l, fin); // Darhol yoki asta
+} // unlock tugadi
 async function key(v) { // Raqam bosilganda
+  if (pinBusy || pinFails().until > Date.now()) return; // Tekşiruv ketyapti yoki kutiş vaqti
   if (v === 'del') pinBuf = pinBuf.slice(0, -1); else if (pinBuf.length < 4) pinBuf += v; // Öçiriş yoki qöşiş
   dots(); if (pinBuf.length < 4) return; // Hali 4 ta emas
-  if ((await hash(pinBuf)) === ls.get(PINKEY)) { unlock(); return; } // Töğri
-  const d = $('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); // Xato: silkitiş
-  pinBuf = ''; setTimeout(dots, 300); // Tozalaş
+  pinBusy = true; const good = (await hash(pinBuf)) === ls.get(PINKEY); pinBusy = false; // Tekşiriş (bu vaqtda bosişlar qabul qilinmaydi)
+  if (good) { ls.del(PINFAIL); unlock(); return; } // Töğri: xatolar hisobi nolga
+  const n = pinFails().n + 1; ls.set(PINFAIL, JSON.stringify({ n, until: n >= 5 ? Date.now() + Math.min(300, 30 * 2 ** (n - 5)) * 1000 : 0 })); // Xato: 5-xatodan boşlab kutiş vaqti ikki barobardan östi
+  const d = $('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); // Silkitiş
+  pinBuf = ''; setTimeout(dots, 300); lockUI(); // Tozalaş va kerak bölsa kutiş vaqtini körsatiş
 } // key tugadi
 $('#lk-pw').addEventListener('submit', async e => { // PINʼni unutganda parol bilan tasdiqlaş
   e.preventDefault(); $('#lk-err').textContent = ''; // Tozalaş
   if (auth) await auth.authStateReady(); // Kiriş holati aniqlanişini kutiş
-  const u = auth?.currentUser; if (!u) { ls.del(PINKEY); unlock(); return; } // Kirilmagan bölsa PIN keraksiz
-  try { await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, $('#lk-pass').value)); ls.del(PINKEY); unlock(); toast("PIN-kod öçirildi. Xohlasangiz, sozlamalarda yangisini örnating."); } // Parol töğri
+  const u = auth?.currentUser; if (!u) { ls.del(PINKEY); ls.del(PINFAIL); unlock(); return; } // Kirilmagan bölsa PIN keraksiz
+  try { await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, $('#lk-pass').value)); ls.del(PINKEY); ls.del(PINFAIL); unlock(); toast("PIN-kod öçirildi. Xohlasangiz, sozlamalarda yangisini örnating."); } // Parol töğri
   catch (err) { $('#lk-err').textContent = authMsg(err); } // Xato
 }); // submit tugadi
 
@@ -1637,7 +1705,7 @@ document.addEventListener('click', async e => { // Barça bosişlar şu yerda
     case 'status': if (it) DB.upd(id, { status: { todo: 'doing', doing: 'done', done: 'todo' }[it.status] || 'doing', upd: Date.now() }, it.priv); break; // Reja holati
     case 'star': $('#f-prio').value = v; el.parentElement.querySelectorAll('button').forEach((b, i) => { b.innerHTML = ic('star', i < v ? 'on' : ''); }); break; // Yulduz tanlaş
     case 'rmph': form.photos.splice(Number(el.dataset.i), 1); photosUI(); break; // Rasmni olib taşlaş
-    case 'photo': { const pid = it?.photos?.[Number(el.dataset.i)]; if (!pid) break; sheet(`<h3>${esc(it.title)}</h3><img class="big-img" id="bigimg" alt="">`); const d = await photoGet(String(pid), !!it.priv); if (d && $('#bigimg')) $('#bigimg').src = d; break; } // Rasmni katta köriş
+    case 'photo': { const pid = photoIds(it)[Number(el.dataset.i)]; if (!pid) break; sheet(`<h3>${esc(it.title)}</h3><img class="big-img" id="bigimg" alt="">`); const d = await photoGet(String(pid), !!it.priv); if (d && $('#bigimg')) $('#bigimg').src = d; break; } // Rasmni katta köriş
     case 'mood': fx.mood = v; DB.mood(st.moods[me]?.m === v ? null : { m: v, at: Date.now() }); break; // Kayfiyat (tanlangan belgi sakraydi)
     case 'pick': { const c = items('wish').filter(x => (x.about || 'b') === other(me) && !x.done && x.id !== ui.pick); // Nomzodlar
       if (!c.length) { toast(ui.pick ? "Boşqa xohiş yöq" : "Hali bajarilmagan xohiş yöq"); break; } // Böş
@@ -1657,7 +1725,7 @@ document.addEventListener('click', async e => { // Barça bosişlar şu yerda
     case 'ann': annSheet(); break; // Yubileylar oynasi
     case 'rmcat': { const i = Number(el.dataset.i); if (st.meta.cats.length < 2) { toast("Kamida bitta bölim qolişi kerak"); break; } // Oxirgisi qolsin
       if (await ask(`"${st.meta.cats[i]}" bölimi öçirilsinmi? Undagi xohişlar "Hammasi"da qoladi.`, "Öçiriş")) { if (ui.cat === st.meta.cats[i]) ui.cat = 'all'; setMeta({ cats: st.meta.cats.filter((_, j) => j !== i) }); settings(); } break; } // Öçiriş
-    case 'pindel': if (await ask("PIN-kod öçirilsinmi?", "Öçiriş")) { ls.del(PINKEY); settings(); toast("PIN-kod öçirildi"); } break; // PIN öçiriş
+    case 'pindel': if (await ask("PIN-kod öçirilsinmi?", "Öçiriş")) { ls.del(PINKEY); ls.del(PINFAIL); settings(); toast("PIN-kod öçirildi"); } break; // PIN öçiriş
     case 'key': key(v); break; // PIN klaviaturasi
     case 'forgot': $('#lk-pin').hidden = true; $('#lk-pw').hidden = false; $('#lk-pass').focus(); break; // PINʼni unutdim
     case 'lkback': $('#lk-pw').hidden = true; $('#lk-pin').hidden = false; break; // Orqaga
@@ -1673,7 +1741,7 @@ document.addEventListener('click', async e => { // Barça bosişlar şu yerda
       try { await fb.sendPasswordResetEmail(auth, em); $('#l-err').textContent = ''; toast('Parolni tiklaş havolasi emailingizga yuborildi. Spam papkasini ham tekşiring.'); } catch (err) { $('#l-err').textContent = authMsg(err); } break; } // Yuboriş
     case 'role': { if (!user) break; el.disabled = true; // Rolni tanlaş
       try { await fb.setDoc(ref('members', user.uid), { role: v, email: user.email || '', at: Date.now() }); me = v; ls.set(ROLEKEY + user.uid, v); enter(); if ($('#ny').hidden) toast(`Xuş kelibsiz, ${nm(v)}!`); } // Saqlaş va kiriş
-      catch (err) { el.disabled = false; if (String(err.code).includes('permission-denied')) gateDenied(); else toast(errMsg(err)); } break; } // Xato
+      catch (err) { el.disabled = false; toast(String(err.code).includes('permission-denied') ? "Bu ism boşqa hisobga tegişli. Öz ismingizni tanlang." : errMsg(err)); } break; } // Xato (qoidalar rolni emailga qarab tekşiradi)
     case 'reload': location.reload(); break; // Qayta yuklaş
     case 'nyclose': nyClose(); break; // Yangi yil tabrigini yopiş
   } // switch tugadi
@@ -1696,23 +1764,30 @@ document.addEventListener('change', async e => { // Maydon qiymati özgarganda
 
 document.addEventListener('input', e => e.target.classList?.remove('err')); // Yozişni boşlaganda xato belgisini oliş
 document.addEventListener('keydown', e => { // Esc tugmasi
-  if (e.key !== 'Escape') return; // Boşqa tugma
-  if (!$('#ny').hidden) { if ($('#lock').hidden) nyClose(); return; } // Avval tabrik yopiladi
-  if (!$('#sheet').hidden && $('#dlg').hidden) closeSheet(); // Keyin oyna
+  const g = $('#gate'); if (e.key !== 'Escape' || locked() || (!g.hidden && !g.classList.contains('out'))) return; // Boşqa tugma yoki qulf/kiriş ekrani oçiq (asta yopilayotgani hisobga olinmaydi)
+  if (!$('#ny').hidden) { nyClose(); return; } // Avval tabrik yopiladi
+  if (!$('#dlg').hidden) { $('#dlgn').click(); return; } // Keyin "Ha / Yöq" savoli ("Yöq" deb)
+  if (!$('#sheet').hidden) closeSheet(); // Keyin oyna
 }); // keydown tugadi
 addEventListener('online', () => { online = true; later(); }); // Internet qaytdi
 addEventListener('offline', () => { online = false; later(); }); // Internet uzildi
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; }); // Android: örnatiş imkoniyati
 addEventListener('pagehide', () => { if (me) DB.pres(false); }); // Sahifa yopilayotganda "oflayn" deb yoziş
 document.addEventListener('visibilitychange', () => { // Ilova fonga ötganda yoki qaytganda
-  if (document.visibilityState !== 'visible') { if (me) DB.pres(false); return; } // Fonga ötdi: "oflayn" deb yoziş
+  if (document.visibilityState !== 'visible') { // Fonga ötdi
+    if (me) DB.pres(false); // "Oflayn" deb yoziş
+    if (ls.get(PINKEY) && !FRAMED) { hiddenAt = Date.now(); if (!locked()) { coverOnly = true; lockNow(); } } // PIN bölsa: qulf darhol yopadi (ilovalar röyxatidagi kiçik rasmda ham maʼlumot körinmaydi)
+    return; // Tugadi
+  } // fon tugadi
+  if (coverOnly && Date.now() - hiddenAt < RELOCK_MS) unlock(true); // 1 daqiqadan tez qaytdi: PIN söralmaydi
+  coverOnly = false; // Uzoq qoldi: qulf turaveradi, PIN kerak
   if (me) { beat(); presUI(); } // Qaytdi: "onlayn" deb yoziş
   if (me && st.loc[me]?.on) startLoc(true); // Joylaşuv kuzatuvini yangilaş (iPhone fonda töxtatib qöyadi)
   later(); // "... daqiqa oldin" yozuvlarini yangilaş
 }); // visibilitychange tugadi
 
 // ================== 16. IŞGA TUŞIRIŞ ==================
-if (ls.get(PINKEY)) $('#lock').hidden = false; // PIN bölsa qulf ekrani
+if (ls.get(PINKEY) && !FRAMED) lockNow(); // PIN bölsa qulf ekrani
 boot(); // Kirişni tekşiriş va boşlaş
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || EMU)) navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW', err)); // Internetsiz işlaş uçun yordamçi (service worker)
 

@@ -8,6 +8,7 @@
     "firebase": "13.4.0"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "firebase-tools": "15.37.0"
   },
   "scripts": {

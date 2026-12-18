@@ -37,7 +37,10 @@ Keyingi yubiley boş sahifada körinadi. Yubiley kuni tabrik kartasi va yengil y
 ## Xavfsizlik
 
 - Maʼlumotlar Firebase Firestore'da saqlanadi. Ularni faqat qoidalarda yozilgan ikki email öqiy va yoza oladi.
-- `firestore.rules` faylida emaillar örniga `EMAIL1` va `EMAIL2` turibdi. Haqiqiy emaillar faqat Firebase konsolida yoziladi, bu yerga emas.
+- `firestore.rules` faylida emaillar örniga `EMAIL1` (yigit, `a` rol) va `EMAIL2` (qiz, `b` rol) turibdi. Haqiqiy emaillar faqat Firebase konsolida yoziladi, bu yerga emas.
+- Qoidalar har bir yozuvni tekşiradi: faqat maʼlum maydonlar, töğri turdagi qiymatlar, uzunlik çegarasi, havola faqat `http(s)://`, rasm faqat JPEG/PNG/WebP/GIF va 1 MB gaça. Kayfiyat, joylaşuv va onlayn holatni har kim faqat özi uçun yozadi; rol emailga boğlangan, uni boşqasiga almaştirib bölmaydi.
+- `index.html` da xavfsizlik siyosati (CSP) bor: begona kod işlamaydi, ulaniş faqat Firebase, Google şriftlari va OpenStreetMap'ga. Sayt boşqa sayt içida (iframe) oçilmaydi.
+- PIN-kod: ilova oçilganda va fonda 1 daqiqadan uzoq turib qaytganda söraladi; fonga ötişi bilan ekran yopiladi. 5 ta xatodan keyin kutiş vaqti boşlanadi (30 soniya, keyin 1, 2, 4, 5 daqiqa). PIN — telefon qöldan ketganda ekranni yopadigan qulf; asosiy himoya — hisob paroli va Firestore qoidalari.
 - `index.html` dagi Firebase sozlamalari (`apiKey` va boşqalar) maxfiy emas: ular faqat loyihani tanitadi, himoyani qoidalar taʼminlaydi.
 - Yangi hisob oçiş öçirilgan. Hisoblar faqat Firebase konsolida yaratiladi.
 
@@ -46,6 +49,8 @@ Keyingi yubiley boş sahifada körinadi. Yubiley kuni tabrik kartasi va yengil y
 Sayt `gh-pages` branch'idan beriladi: özgarişlarni şu branch'ga push qiling, GitHub saytni 1–2 daqiqada yangilaydi.
 
 `firebase.js` yangilanganda `index.html` dagi `?v=` qiymatini, `sw.js` dagi `SHELL` röyxatini va `CACHE` nomini ham özgartiring.
+
+`index.html` dagi içki skript özgarganda CSP xeşlarini yangilang: `node dev/csp.cjs --fix` (aks holda brauzer kodni işga tuşirmaydi).
 
 ## `firebase.js` ni qayta yiğiş
 

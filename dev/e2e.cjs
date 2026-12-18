@@ -22,6 +22,7 @@ const closeSheet = p => p.click('#sheet .x'); // Oynani yopish
 
 async function mkCtx(b, lat, lng, label) { // Telefon taqlidi
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, geolocation: { latitude: lat, longitude: lng }, permissions: ['geolocation'], locale: 'uz-UZ', acceptDownloads: true }); // Kontekst
+  await ctx.addInitScript(() => document.addEventListener('securitypolicyviolation', e => console.error(`CSP-BUZILISH ${e.violatedDirective} ${e.blockedURI}`))); // Xavfsizlik siyosati (CSP) buzilsa — konsolga
   await ctx.route(/openstreetmap\.org/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '<html><body style="margin:0;display:grid;place-items:center;height:100vh;font:14px sans-serif;background:#e8e4e4;color:#555">OpenStreetMap xaritasi</body></html>' })); // Xarita o'rniga test sahifa
   const page = await ctx.newPage(); // Sahifa
   page.on('console', m => { if (m.type() === 'error') errs.push(`[${label}] ${m.text()}`); }); // Konsol xatolari
@@ -166,6 +167,7 @@ async function login(p, email) { // Kirish
 
   await step("Parolni tiklash xati yuboriladi", async () => { await a.fill('#l-email', 'yigit@test.uz'); await a.click('[data-act=reset]'); await txt(a, '#toast', 'tiklaş havolasi'); }, a);
   await step('Skrinshotlar: rejalar, sanalar, sevimlilar, test, sozlamalar', async () => { await tab(bp, 'plans'); await seg(bp, 'plans', 'plans'); await bp.waitForTimeout(2800); await bp.screenshot({ path: SH + '11-plans-B.png' }); await seg(bp, 'plans', 'dates'); await bp.screenshot({ path: SH + '12-dates-B.png' }); await tab(bp, 'know'); await seg(bp, 'know', 'favs'); await bp.screenshot({ path: SH + '13-favs-B.png' }); await tab(bp, 'home'); await bp.screenshot({ path: SH + '14-home-B.png' }); await bp.click('header [data-act=settings]'); await bp.screenshot({ path: SH + '15-settings-B.png' }); await bp.click('#sheet [data-act=insthelp]'); await bp.screenshot({ path: SH + '16-install-B.png' }); await closeSheet(bp); await bp.click('.fab'); await bp.screenshot({ path: SH + '17-chooser-B.png' }); await bp.click('[data-act=add][data-type=wish]'); await bp.screenshot({ path: SH + '18-form-B.png' }); await closeSheet(bp); }, bp);
+  await step("CSP: barcha ekranlarda xavfsizlik siyosati buzilmadi", async () => { const v = errs.filter(e => /CSP-BUZILISH|Content Security Policy/.test(e)); if (v.length) throw new Error(v.join(' | ')); }); // Ruxsatsiz manzil yoki kod yo'q
   await bp.screenshot({ path: SH + '10-wishes-B.png', fullPage: true }).catch(() => {}); // Yakuniy rasm
   await b.close(); // Brauzerni yopish
   const f = res.filter(r => r[0] === 'FAIL'); // Xatolar

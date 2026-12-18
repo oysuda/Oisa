@@ -7,8 +7,10 @@ const KEY = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').m
   const b = await chromium.launch({ args: ['--host-resolver-rules=MAP oisa.test 127.0.0.1'] }); // oisa.test manzili shu kompyuterga yo'naltiriladi
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }); // Telefon o'lchami
   const page = await ctx.newPage(); // Sahifa
-  const errs = [], auth = [], other = []; // Kod xatolari, kirish so'rovlari, Google'ga boshqa so'rovlar
+  const errs = [], auth = [], other = [], csp = []; // Kod xatolari, kirish so'rovlari, Google'ga boshqa so'rovlar, CSP buzilishlari
   page.on('pageerror', e => errs.push(e.message)); // Kod xatolarini yig'ish
+  await ctx.addInitScript(() => document.addEventListener('securitypolicyviolation', e => console.error(`CSP-BUZILISH ${e.violatedDirective} ${e.blockedURI}`))); // Xavfsizlik siyosati buzilsa — konsolga
+  page.on('console', m => { if (m.type() === 'error' && /CSP-BUZILISH|Content Security Policy/.test(m.text())) csp.push(m.text()); }); // Haqiqiy Firebase manzillari CSP da ruxsat etilganmi
   await ctx.route(/^https:\/\/[^/]*(googleapis\.com|firebaseio\.com|firebaseapp\.com|gstatic\.com)\//, r => { other.push(r.request().url().split('?')[0]); r.abort(); }); // Google'ga boshqa so'rovlar to'xtatiladi (bu filtr avval qo'shiladi)
   await ctx.route(/identitytoolkit\.googleapis\.com/, r => { auth.push(r.request().url()); r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { code: 400, message: 'INVALID_LOGIN_CREDENTIALS', errors: [{ message: 'INVALID_LOGIN_CREDENTIALS' }] } }) }); }); // Kirish so'roviga soxta "noto'g'ri parol" javobi (keyin qo'shilgan filtr ustun turadi)
   await page.goto('http://oisa.test:5173/', { waitUntil: 'domcontentloaded' }); // Saytni ochish
@@ -20,8 +22,8 @@ const KEY = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').m
   await page.waitForFunction(() => document.querySelector('#l-err')?.textContent.trim().length > 0, null, { timeout: 15000 }); // Xato xabarini kutish
   const err = await page.textContent('#l-err'); // Xato matni
   const keyOk = !!KEY && auth.length > 0 && auth.every(u => u.includes('key=' + KEY)); // Kirish so'rovi haqiqiy kalit bilan ketdimi
-  const pass = !cfgGate && keyOk && /notöğri/.test(err) && !errs.length; // Umumiy natija
-  console.log(JSON.stringify({ cfgGate, keyOk, err, authCalls: auth.length, otherCalls: other, pageErrors: errs })); // Tafsilotlar
+  const pass = !cfgGate && keyOk && /notöğri/.test(err) && !errs.length && !csp.length; // Umumiy natija
+  console.log(JSON.stringify({ cfgGate, keyOk, err, authCalls: auth.length, otherCalls: other, pageErrors: errs, csp })); // Tafsilotlar
   console.log(pass ? 'SMOKE: PASS' : 'SMOKE: FAIL'); // Yakun
   await b.close(); // Brauzerni yopish
   process.exit(pass ? 0 : 1); // Xato bo'lsa 1

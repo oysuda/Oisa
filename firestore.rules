@@ -1,24 +1,133 @@
 rules_version = '2'; // Qoidalar tilining 2-versiyasi
 // Oişa uçun Firestore xavfsizlik qoidalari (Firebase konsoli → Firestore → Rules)
+// DIQQAT: EMAIL1 örniga YIGITNING emailini ("a" rol), EMAIL2 örniga QIZNING emailini ("b" rol) kiçik harflar bilan yozing.
+// Rol emailga boğlangan: har kim faqat öz kayfiyati, joylaşuvi va onlayn holatini yoza oladi.
 service cloud.firestore { // Firestore bazasi uçun qoidalar
   match /databases/{database}/documents { // Bazadagi barça hujjatlar
 
-    function isUs() { // "Bu bizmi?" degan tekşiruv
-      return request.auth != null // Saytga kirgan bölişi şart
-        && request.auth.token.email.lower() in ['EMAIL1', 'EMAIL2']; // Faqat şu ikki email (EMAIL1 va EMAIL2 örniga emaillarni kiçik harflar bilan yozing)
-    } // Tekşiruv tugadi
+    // ================== KIM? ==================
+    function isA() { // Yigitmi ("a" rol)
+      return request.auth != null && request.auth.token.email.lower() == 'EMAIL1'; // Kirgan va emaili mos
+    } // isA tugadi
+    function isB() { // Qizmi ("b" rol)
+      return request.auth != null && request.auth.token.email.lower() == 'EMAIL2'; // Kirgan va emaili mos
+    } // isB tugadi
+    function isUs() { return isA() || isB(); } // Ikkimizdan biri
+    function myRole() { return isA() ? 'a' : 'b'; } // Mening rolim emaildan aniqlanadi (özgartirib bölmaydi)
 
-    match /{col}/{id} { // Umumiy maʼlumotlar: ikkalangiz körasiz va yozasiz
-      allow read, write: if isUs() && col in ['items', 'photos', 'meta', 'moods', 'loc', 'presence']; // Faqat şu bölimlarga ruxsat
-    } // Umumiy qism tugadi
+    // ================== YORDAMÇI TEKŞIRUVLAR ==================
+    function role(v) { return v in ['a', 'b']; } // Faqat "a" yoki "b"
+    function txt(v, n) { return v is string && v.size() <= n; } // Matn va uzunligi n dan oşmaydi
+    function day(v) { return v is string && v.matches('([0-9]{4}-[0-9]{2}-[0-9]{2})?'); } // Böş yoki "2025-02-14" körinişidagi sana
+    function changed() { // Bu yozuvda qaysi maydonlar özgaryapti (yangi hujjatda — hammasi)
+      return request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys(); // Özgargan, qöşilgan va olib taşlangan maydonlar
+    } // changed tugadi
+
+    // ================== YOZUVLAR (xohiş, qoida, sevimli, reja, sana, xotira, xat) ==================
+    function itemOk() { // Yozuv töğri tuzilganmi
+      let d = request.resource.data; // Yoziş tugagandan keyingi yozuv
+      let df = d.diff(resource == null ? {} : resource.data); // Oldingi holatdan farqi
+      let k = df.addedKeys().union(df.changedKeys()); // Yangi yoki özgargan maydonlar (olib taşlanganlari tekşirilmaydi: eski versiyadan qolgan begona maydonni tozalaş mumkin)
+      return k.hasOnly(['type', 'by', 'at', 'upd', 'about', 'title', 'cat', 'prio', 'price', 'link', 'note', 'kind', 'group', 'label', 'value', 'when', 'status', 'date', 'yearly', 'text', 'photos', 'to', 'done', 'doneAt', 'opened']) // Faqat maʼlum maydonlar
+        && (resource == null ? (d.type in ['wish', 'rule', 'fav', 'plan', 'date', 'memory', 'letter'] && role(d.by) && d.at is number) : !df.affectedKeys().hasAny(['type'])) // Yangi yozuvda tur, muallif va vaqt şart; keyin tur özgarmaydi va olib taşlanmaydi
+        && (!k.hasAny(['by']) || role(d.get('by', 'a'))) // Kim qöşgan
+        && (!k.hasAny(['at']) || d.get('at', 0) is number) // Qaçon qöşilgan
+        && (!k.hasAny(['upd']) || d.get('upd', 0) is number) // Qaçon özgargan
+        && (!k.hasAny(['about']) || role(d.get('about', 'a'))) // Kim haqida
+        && (!k.hasAny(['to']) || role(d.get('to', 'a'))) // Xat kimga
+        && (!k.hasAny(['title']) || txt(d.get('title', ''), 1000)) // Nomi
+        && (!k.hasAny(['label']) || txt(d.get('label', ''), 500)) // Sevimli nomi
+        && (!k.hasAny(['value']) || txt(d.get('value', ''), 1000)) // Sevimli qiymati
+        && (!k.hasAny(['cat']) || txt(d.get('cat', ''), 200)) // Bölim
+        && (!k.hasAny(['price']) || txt(d.get('price', ''), 300)) // Narx
+        && (!k.hasAny(['when']) || txt(d.get('when', ''), 300)) // Qaçon (reja)
+        && (!k.hasAny(['note']) || txt(d.get('note', ''), 12000)) // Izoh
+        && (!k.hasAny(['text']) || txt(d.get('text', ''), 80000)) // Xotira yoki xat matni
+        && (!k.hasAny(['link']) || (txt(d.get('link', ''), 4000) && d.get('link', '').matches('(https?://.+)?'))) // Havola: böş yoki http(s)
+        && (!k.hasAny(['kind']) || d.get('kind', 'ok') in ['ok', 'no']) // Mumkin / mumkin emas
+        && (!k.hasAny(['group']) || d.get('group', 'love') in ['size', 'love']) // Ölçam / sevimli
+        && (!k.hasAny(['status']) || d.get('status', 'todo') in ['todo', 'doing', 'done']) // Reja holati
+        && (!k.hasAny(['date']) || day(d.get('date', ''))) // Sana
+        && (!k.hasAny(['prio']) || (d.get('prio', 1) is number && d.get('prio', 1) >= 0 && d.get('prio', 1) <= 5)) // Muhimligi
+        && (!k.hasAny(['yearly']) || d.get('yearly', false) is bool) // Har yili
+        && (!k.hasAny(['done']) || d.get('done', false) is bool) // Bajarildimi
+        && (!k.hasAny(['doneAt']) || d.get('doneAt', null) == null || d.get('doneAt', null) is number) // Qaçon bajarildi
+        && (!k.hasAny(['opened']) || d.get('opened', null) == null || d.get('opened', null) is number) // Xat qaçon oçildi
+        && (!k.hasAny(['photos']) || (d.get('photos', []) is list && d.get('photos', []).size() <= 10)); // Rasmlar röyxati (IDʼlar)
+    } // itemOk tugadi
+
+    function photoOk() { // Rasm hujjati: faqat haqiqiy rasm (JPEG/PNG/WebP/GIF), 1 MB gaça
+      let d = request.resource.data; // Yoziladigan rasm
+      return d.keys().hasOnly(['d', 'by', 'at']) && txt(d.d, 1000000) // Faqat 3 ta maydon; hajmi çegaralangan
+        && d.d.matches('data:image/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/]+=*') // Rasm matni
+        && role(d.by) && d.at is number; // Kim va qaçon
+    } // photoOk tugadi
+
+    function metaOk() { // Umumiy sozlamalar: ismlar, tanişgan kun, tuğilgan kun, bölimlar
+      let d = request.resource.data; // Yoziş tugagandan keyingi sozlamalar
+      let k = changed(); // Özgarayotgan maydonlar
+      return k.hasOnly(['names', 'start', 'bday', 'cats']) // Faqat şu maydonlar
+        && (!k.hasAny(['names']) || (d.get('names', {}) is map && d.get('names', {}).keys().hasOnly(['a', 'b']) && txt(d.get('names', {}).get('a', ''), 200) && txt(d.get('names', {}).get('b', ''), 200))) // Ismlar
+        && (!k.hasAny(['start']) || day(d.get('start', ''))) // Tanişgan kun
+        && (!k.hasAny(['bday']) || day(d.get('bday', ''))) // Tuğilgan kun
+        && (!k.hasAny(['cats']) || (d.get('cats', []) is list && d.get('cats', []).size() <= 50)); // Bölimlar (50 tagaça)
+    } // metaOk tugadi
+
+    function locOk() { // Joylaşuv: yoqilgan/öçirilgan, koordinatalar, aniqlik, vaqt
+      let d = request.resource.data; // Yoziladigan joylaşuv
+      return d.keys().hasOnly(['on', 'lat', 'lng', 'acc', 'at']) && d.on is bool && d.at is number // Maydonlar
+        && (!('lat' in d) || (d.lat is number && d.lat >= -90 && d.lat <= 90)) // Kenglik
+        && (!('lng' in d) || (d.lng is number && d.lng >= -180 && d.lng <= 180)) // Uzunlik
+        && (!('acc' in d) || d.acc is number); // Aniqlik (metr)
+    } // locOk tugadi
+
+    // ================== UMUMIY BÖLIMLAR (ikkalangiz körasiz) ==================
+    match /items/{id} { // Umumiy yozuvlar
+      allow read, delete: if isUs(); // Ikkalangiz öqiysiz va öçirasiz
+      allow create, update: if isUs() && itemOk(); // Yoziş: faqat töğri tuzilgan yozuv
+    } // items tugadi
+
+    match /photos/{id} { // Umumiy rasmlar
+      allow read, delete: if isUs(); // Ikkalangiz
+      allow create, update: if isUs() && photoOk(); // Faqat haqiqiy rasm
+    } // photos tugadi
+
+    match /meta/{id} { // Umumiy sozlamalar
+      allow read: if isUs(); // Ikkalangiz öqiysiz
+      allow create, update: if isUs() && id == 'main' && metaOk(); // Faqat "main" hujjati; öçirib bölmaydi
+    } // meta tugadi
+
+    match /moods/{r} { // Kayfiyatlar: har kim faqat özinikini yozadi
+      allow read: if isUs(); // Ikkalangiz körasiz
+      allow create, update: if isUs() && r == myRole() && request.resource.data.keys().hasOnly(['m', 'at']) && txt(request.resource.data.m, 40) && request.resource.data.at is number; // Öz kayfiyatim
+      allow delete: if isUs() && r == myRole(); // Belgini olib taşlaş
+    } // moods tugadi
+
+    match /loc/{r} { // Joylaşuvlar: har kim faqat özinikini yozadi
+      allow read: if isUs(); // Ikkalangiz körasiz
+      allow create, update: if isUs() && r == myRole() && locOk(); // Öz joylaşuvim
+      allow delete: if isUs() && r == myRole(); // Öçiriş
+    } // loc tugadi
+
+    match /presence/{r} { // Onlayn holat: har kim faqat özinikini, vaqt faqat serverdan
+      allow read: if isUs(); // Ikkalangiz körasiz
+      allow create, update: if isUs() && r == myRole() && request.resource.data.keys().hasOnly(['on', 'at']) && request.resource.data.on is bool && request.resource.data.at == request.time; // Soxta vaqt yozib bölmaydi
+    } // presence tugadi
 
     match /members/{uid} { // "Men kimman" yozuvi
       allow read: if isUs(); // Ikkalangiz öqiysiz
-      allow write: if isUs() && request.auth.uid == uid; // Har kim faqat özinikini yozadi
-    } // "Men kimman" qismi tugadi
+      allow create, update: if isUs() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['role', 'email', 'at']) && request.resource.data.role == myRole() && txt(request.resource.data.email, 320) && request.resource.data.at is number; // Faqat özinikini va faqat öz roli bilan
+    } // members tugadi
 
-    match /users/{uid}/{document=**} { // Şaxsiy maʼlumotlar (maxfiy yozuvlar, sovğa belgilari, test natijasi)
-      allow read, write: if isUs() && request.auth.uid == uid; // Faqat egasining özi köradi
+    // ================== ŞAXSIY BÖLIMLAR (faqat egasi köradi) ==================
+    match /users/{uid}/{col}/{id} { // Maxfiy yozuvlar, rasmlar, sovğa belgilari, test natijasi
+      allow read, delete: if isUs() && request.auth.uid == uid; // Faqat egasining özi
+      allow create, update: if isUs() && request.auth.uid == uid && ( // Yoziş ham faqat egasi, töğri körinişda
+        (col == 'items' && itemOk()) // Maxfiy yozuv
+        || (col == 'photos' && photoOk()) // Maxfiy rasm
+        || (col == 'marks' && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is number) // "Men sovğa qilaman" belgisi
+        || (col == 'data' && id == 'quiz' && request.resource.data.keys().hasOnly(['s', 't', 'at']) && request.resource.data.s is number && request.resource.data.t is number && request.resource.data.at is number)); // Test natijasi
     } // Şaxsiy qism tugadi
+    // Bu yerda sanalmagan har qanday boşqa joy (masalan /hack/x) — yopiq
   } // Hujjatlar qismi tugadi
 } // Qoidalar tugadi
