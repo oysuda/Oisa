@@ -24,8 +24,16 @@ const KEY = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').m
   const keyOk = !!KEY && auth.length > 0 && auth.every(u => u.includes('key=' + KEY)); // Kirish so'rovi haqiqiy kalit bilan ketdimi
   const splash = await page.evaluate(async () => { // iPhone ochilish rasmlari: har birining o'lchami uning ekran shartiga aynan mosmi va hajmi kichikmi
     const bad = [], L = [...document.querySelectorAll('link[rel=apple-touch-startup-image]')]; for (const l of L) { const [w, h, r] = l.media.match(/\d+/g).map(Number), b = await (await fetch(l.href)).blob(), i = await createImageBitmap(b).catch(() => null); if (!i || i.width !== w * r || i.height !== h * r || b.size > 150000) bad.push(l.getAttribute('href')); } return { n: L.length, bad }; }); // Topilgan rasmlar soni va nomos keladiganlari
-  const pass = !cfgGate && keyOk && /notöğri/.test(err) && !errs.length && !csp.length && splash.n === 12 && !splash.bad.length; // Umumiy natija
-  console.log(JSON.stringify({ cfgGate, keyOk, err, authCalls: auth.length, otherCalls: other, pageErrors: errs, csp, splash })); // Tafsilotlar
+  // Ikkinchi qism: kirish muvaffaqiyatli, lekin yangiliklar oqimi jim. Rol haqiqiy manzildagi oddiy so'rov bilan olinishi kerak
+  const PID = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').match(/projectId: '([^']+)'/) || [])[1], json = (r, o) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(o) }), rest = []; // Loyiha nomi; soxta javob yuborish; zaxira so'rovlar
+  await ctx.route(/identitytoolkit\.googleapis\.com/, r => json(r, r.request().url().includes('signInWithPassword') ? { idToken: 'soxta-token', refreshToken: 'soxta', expiresIn: '3600', localId: 'SINOV1', email: 'sinov@example.com' } : { users: [{ localId: 'SINOV1', email: 'sinov@example.com' }] })); // Kirish to'g'ri
+  await ctx.route(/firestore\.googleapis\.com\/google\.firestore/, () => { }); // Yangiliklar oqimi: hech qachon javob bermaydi
+  await ctx.route(/firestore\.googleapis\.com\/v1\//, r => { rest.push([r.request().url(), r.request().headers().authorization]); json(r, { fields: { role: { stringValue: 'a' } } }); }); // Zaxira yo'l: rol hujjati
+  await page.fill('#l-pass', 'togri-parol'); await page.click('#l-btn'); // Qayta kirish
+  const role = await page.waitForFunction(() => localStorage.getItem('oisa-role-SINOV1'), null, { timeout: 8000 }).then(h => h.jsonValue(), () => ''); // Rol aniqlandimi
+  const restOk = role === 'a' && rest[0]?.[0] === `https://firestore.googleapis.com/v1/projects/${PID}/databases/(default)/documents/members/SINOV1` && rest[0][1] === 'Bearer soxta-token'; // Manzil va token to'g'ri
+  const pass = restOk && !cfgGate && keyOk && /notöğri/.test(err) && !errs.length && !csp.length && splash.n === 12 && !splash.bad.length; // Umumiy natija
+  console.log(JSON.stringify({ restOk, role, cfgGate, keyOk, err, authCalls: auth.length, otherCalls: other, pageErrors: errs, csp, splash })); // Tafsilotlar
   console.log(pass ? 'SMOKE: PASS' : 'SMOKE: FAIL'); // Yakun
   await b.close(); // Brauzerni yopish
   process.exit(pass ? 0 : 1); // Xato bo'lsa 1

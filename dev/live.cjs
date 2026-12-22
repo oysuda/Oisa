@@ -7,13 +7,17 @@ const URL = `http://127.0.0.1:${P0}/`, PASS = 'parol123'; // Sayt manzili va sin
 const FS = `http://127.0.0.1:${FSP}/v1/projects/demo-oisa/databases/(default)/documents/`; // Firestore emulator REST manzili
 const res = [], errs = []; // Natijalar va konsol xatolari
 const sleep = ms => new Promise(r => setTimeout(r, ms)); // Kutish
-const net = { mute: false }, site = { mute: false, edit: null }; // Tarmoq holati: mute — server javob bermaydi (ulanish esa ochiq turaveradi); site — sayt serveri (edit — yangi versiyani taqlid qilish)
+const net = { mute: false, stall: 0, trap: '' }, site = { mute: false, edit: null }; // Tarmoq holati: mute — server javob bermaydi (ulanish esa ochiq turaveradi); stall — shu vaqtgacha ochilgan yangiliklar oqimi jim, yangi so'rovlar esa ishlaydi; trap — so'rovda shu matn o'tishi bilan oqim tiqiladi; site — sayt serveri (edit — yangi versiyani taqlid qilish)
 const proxy = (port, to) => new Promise(ok => { const s = http.createServer((q, r) => { // Oraliq server: brauzer va emulyator orasida turadi
   if (net.mute) { q.resume(); return; } // Jim: so'rov qabul qilinadi, javob yo'q
-  const x = http.request({ host: '127.0.0.1', port: to, path: q.url, method: q.method, headers: q.headers }, a => { r.writeHead(a.statusCode, a.headers); a.on('data', c => { if (!net.mute) r.write(c); }); a.on('end', () => { if (!net.mute) r.end(); }); }); // Javobni uzatish
+  const t0 = Date.now(), stuck = () => net.mute || (t0 < net.stall && q.method === 'GET' && q.url.includes('/Listen/channel')); // Bu javob tiqilib qolganmi
+  q.on('data', c => { if (net.trap && String(c).includes(net.trap)) { net.trap = ''; net.stall = Date.now() + 1; } }); // Tuzoq: aynan shu so'rovning javobi tiqilib qoladi
+  const x = http.request({ host: '127.0.0.1', port: to, path: q.url, method: q.method, headers: q.headers }, a => { r.writeHead(a.statusCode, a.headers); a.on('data', c => { if (!stuck()) r.write(c); }); a.on('end', () => { if (!stuck()) r.end(); }); }); // Javobni uzatish
   x.on('error', () => r.destroy()); r.on('close', () => x.destroy()); q.pipe(x); }).listen(port, '127.0.0.1', () => ok(s)); }); // Xato va uzilish
 
+const ONLY = process.env.ONLY && new RegExp(process.env.ONLY, 'i'); // Faqat ayrim qadamlarni yurgizish (kirish qadami doim bajariladi)
 async function step(name, fn, page) { // Bitta sinov qadami
+  if (ONLY && res.length && !ONLY.test(name)) return; // Bu qadam so'ralmagan
   try { const i = await fn(); res.push(['PASS', name]); console.log('PASS', name + (i ? `: ${i}` : '')); } // Muvaffaqiyat
   catch (e) { res.push(['FAIL', name, e.message.split('\n')[0]]); console.log('FAIL', name, '→', e.message.split('\n')[0]); if (page) await page.screenshot({ path: __dirname + '/shots/fail-live-' + name.replace(/\W+/g, '_').slice(0, 60) + '.png' }).catch(() => {}); } // Xato
 } // step tugadi
@@ -100,6 +104,20 @@ const DEAD = () => { // Sahifaga qo'yiladigan kod: IndexedDB "o'lishi" va fonga 
   await step("Internet bor, lekin server javob bermasa ham sayt darhol oçiladi", async () => { // Ilgari 30 soniya kutardi
     net.mute = true; const q = await mk(), t = Date.now(); await q.goto(URL, { waitUntil: 'commit' }); await opened(q, 8000); const s = Date.now() - t; net.mute = false; await q.close(); if (s > 4000) throw new Error(s + ' ms'); return s + ' ms'; // Telefondagi nusxadan
   }, p);
+  await step("Yangiliklar oqimi tiqilib qolsa: rasm oddiy sörov bilan keladi, aloqa özi yangilanadi", async () => { // Ulanish ochiq, so'rovlar o'tadi, lekin javob kelmaydi (WebKit'da kuzatilgan)
+    const H = { Authorization: 'Bearer owner', 'Content-Type': 'application/json' }, S = v => ({ stringValue: v }), png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='; // Qoidalarni chetlab yozish; eng kichik rasm
+    const put = (path, fields) => fetch(FS + path, { method: 'PATCH', headers: H, body: JSON.stringify({ fields }) }), mem = title => put('items/oqim', { type: S('memory'), title: S(title), date: S('2026-01-05'), by: S('b'), at: { integerValue: String(Date.now()) }, photos: { arrayValue: { values: ['oqim1', 'oqim2', 'oqim3'].map(S) } } }); // Hujjat va xotira yozish
+    for (const k of [1, 2, 3]) await put('photos/oqim' + k, { d: S(png), by: S('b') }); await mem('Oqim sinovi'); await tab(p, 'us'); const m = p.locator('.mem', { hasText: 'Oqim' }); await m.waitFor({ timeout: 15000 }); await m.scrollIntoViewIfNeeded(); await p.waitForFunction(() => [...document.querySelectorAll('.mem')].find(e => e.textContent.includes('Oqim')).querySelectorAll('.strip img.ok').length >= 2, null, { timeout: 10000 }); // Ko'rinib turgan ikki rasm keldi, uchinchisi hali so'ralmagan
+    net.stall = Date.now(); let t = Date.now(); await m.locator('[data-act=photo]').first().click(); await p.waitForFunction(() => document.querySelectorAll('.gal img').length === 3, null, { timeout: 15000 }); const a = Date.now() - t; if (a > 5000) throw new Error(`rasm ${a} ms da keldi`); if (a < 1000) throw new Error(`oqim tiqilmagan: ${a} ms`); // Uchinchi rasm
+    await p.click('#sheet .x'); await p.waitForSelector('#sheet', { state: 'hidden' }); t = Date.now(); await mem('Oqim tirik'); await txt(p, '.mem', 'Oqim tirik', 6000); const c = Date.now() - t; await fetch(FS + 'items/oqim', { method: 'DELETE', headers: H }); for (const k of [1, 2, 3]) await fetch(FS + 'photos/oqim' + k, { method: 'DELETE', headers: H }); await noTxt(p, '.mem', 'Oqim'); await tab(p, 'home'); return `rasm ${(a / 1000).toFixed(1)} s da, keyingi yangilik ${(c / 1000).toFixed(1)} s da`; // Yangiliklar ham yana kelyapti; tozalash
+  }, p);
+  await step("Birinçi kiriş: yangiliklar oqimi tiqilib qolsa ham tez oçiladi", async () => { // Sovg'a kuni: yangi telefon, xotirasi bo'sh
+    const out = []; for (const what of ['rol', 'röyxatlar']) { // Oqim boshidanoq tiqilgan; rol kelgan, lekin ro'yxatlar so'ralganda tiqilgan
+      const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'uz-UZ', timezoneId: 'Asia/Tashkent' }), q = await c.newPage(); q.on('pageerror', e => errs.push(e.message)); // Toza telefon
+      try { await q.goto(URL); await q.waitForSelector('#login', { timeout: 20000 }); await q.fill('#l-email', 'yigit@test.uz'); await q.fill('#l-pass', PASS); const t = Date.now(); if (what === 'rol') net.stall = t + 2500; else net.trap = 'collectionId%22%3A%22items'; await q.click('#l-btn'); // Kirish
+        await opened(q, 20000); const ms = Date.now() - t; if (net.trap) throw new Error('tuzoq ishlamadi'); if (ms < 2000) throw new Error(`${what}: oqim tiqilmagan (${ms} ms)`); const l = await q.evaluate(() => localStorage.getItem('oisa-log') || ''); if (ms > 9000 || !l.includes('oqim tiqilib') || /rol kelmadi|birinçi ma.lumot kelmadi/.test(l)) throw new Error(`${what}: ${ms} ms, ${l.slice(-300)}`); out.push(`${what} ${(ms / 1000).toFixed(1)} s`); } finally { net.stall = 0; net.trap = ''; await c.close(); } // Ochildi
+    } return out.join(', '); // Natija
+  }, p);
   // ---------- SAYT FAYLLARI (haqiqiy service worker) ----------
   await step("Sayt serveri javob bermasa ham telefondagi nusxadan darhol oçiladi", async () => { // Telefon uyqudan turganda internet hali yo'q
     await p.evaluate(() => navigator.serviceWorker.ready); site.mute = true; const q = await mk(), t = Date.now(); await q.goto(URL, { waitUntil: 'commit', timeout: 8000 }); await opened(q, 8000); const s = Date.now() - t; site.mute = false; srv[0].closeAllConnections(); await q.close(); if (s > 4000) throw new Error(s + ' ms'); return s + ' ms'; // Fayllar telefondan
@@ -113,6 +131,11 @@ const DEAD = () => { // Sahifaga qo'yiladigan kod: IndexedDB "o'lishi" va fonga 
     await p.evaluate(() => { __vis('hidden'); const n = Date.now; Date.now = () => n() + 90000; __vis('visible'); }); await p.waitForFunction(() => document.documentElement.dataset.sinov === 'v3', null, { timeout: 8000 }); await opened(p); const t = await p.evaluate(() => document.querySelector('.tabs [aria-current=page]').dataset.tab); if (t !== 'wishes') throw new Error('bölim: ' + t); // O'sha bo'lim
   }, p);
 
+  await step("Hisob tekşiruvi: aloqani uzmaydi; hisob öçirib qöyilsa, kiriş oynasi çiqadi", async () => { // Har ochilishda 6 soniyadan keyin fonda tekshiriladi
+    let ses = 0, look = 0; const on = r => { const u = r.url(); if (u.includes('/Listen/channel') && r.method() === 'POST' && !/[?&]SID=/.test(u)) ses++; if (u.includes('accounts:lookup')) look++; }; p.on('request', on); await p.reload(); await opened(p); await sleep(8000); p.off('request', on); if (look < 1 || ses !== 1) throw new Error(`tekşiruv ${look} marta, ulaniş ${ses} marta`); // Tekshirildi, lekin yangiliklar oqimi bitta bo'lib qoldi
+    const id = await p.evaluate(() => Object.keys(localStorage).find(k => k.startsWith('oisa-role-'))?.slice(10)), dis = v => fetch(`http://127.0.0.1:${AUP}/identitytoolkit.googleapis.com/v1/projects/demo-oisa/accounts:update`, { method: 'POST', headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' }, body: JSON.stringify({ localId: id, disableUser: v }) }).then(r => { if (!r.ok) throw new Error('emulyator: ' + r.status); }); // Hisobni o'chirib qo'yish (faqat emulyatorda)
+    await dis(true); try { await p.reload(); await opened(p); await p.waitForSelector('#login', { timeout: 14000 }); } finally { await dis(false); } // Kirish oynasiga qaytdi
+  }, p);
   await step("Boşqa saytlarga sörov yöq (şrift va kod özimizda)", async () => { const x = [...hosts].filter(h => h !== '127.0.0.1'); if (x.length) throw new Error(x.join(', ')); }); // Shrift serveri sekin bo'lsa ham sayt ochiladi
   await step("Sahifada kod xatosi yo'q", async () => { if (errs.length) throw new Error(errs.join(' | ')); }); // Xatolar
 

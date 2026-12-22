@@ -38,13 +38,14 @@ reset() {                                                     # Bazani va hisobl
 ( up 1; run "qoidalar şabloni: EMAIL1/EMAIL2 bilan heç kim kira olmaydi (5 holat)" node rules-test.mjs ../firestore.rules template  # Saytdagi şablon xavfsiz
   run "Firestore qoidalari (76 holat)" node rules-test.mjs "$D/firestore.rules" filled  # Kim nimani köradi va yoza oladi, notöğri maʼlumot rad etiladi
   reset; run "töliq sinov (50 qadam)" node e2e.cjs            # Ikki foydalanuvçi bilan töliq sinov
-  run "haqiqiy config (smoke)" node smoke.cjs ) &             # Haqiqiy Firebase sozlamalari bilan oçiliş
+  run "haqiqiy config (smoke)" node smoke.cjs                 # Haqiqiy Firebase sozlamalari bilan oçiliş
+  reset; run "qulaylik: VoiceOver, sarlavhalar, kontrast (18 ekran)" node a11y.cjs ) &  # axe-core: WCAG 2.2 AA talablari
 ( up 2; reset; run "xavfsizlik: rol, XSS, havola, zaxira, eski yozuv, PIN, iframe (14 qadam)" node sec.cjs  # Hujumlarga qarşi tekşiruvlar
   reset; run "yubiley ekranlari (15 qadam)" node ui.cjs       # Yubiley, yurakçalar, PIN, harakatni kamaytiriş
-  reset; run "qulaylik: VoiceOver, sarlavhalar, kontrast (18 ekran)" node a11y.cjs ) &  # axe-core: WCAG 2.2 AA talablari
-( up 3; reset; run "qotib qolmaslik: yomon internet, jim server, ölik baza, qoralama, rasm, yangi versiya (17 qadam)" node live.cjs  # Sayt özini özi tiklay oladimi
+  reset; run "öçirilganni qaytariş va barmoq harakatlari (22 qadam)" node gest.cjs ) &  # "Qaytariş", rasmlarni yonga suriş, oynani pastga tortib yopiş
+( up 3; reset; run "qotib qolmaslik: yomon internet, jim server, ölik baza, qoralama, rasm, tiqilgan oqim, yangi versiya (20 qadam)" node live.cjs  # Sayt özini özi tiklay oladimi
   reset; run "fasl va bayram mavzulari (18 qadam)" node th.cjs  # Ranglar, zarraçalar, bezaklar, tuğilgan kun, yarim tun
   reset; run "Yangi yil tabrigi (14 qadam)" node ny.cjs ) &   # Faqat unga, 2-yanvargaça, ilova har oçilganda bir marta, qor
 wait                                                          # Hamma yölak tugaşini kutiş
 printf '\n===== YAKUN (%s s) =====\n' "$SECONDS"; sort -r "$RUN/natija"  # Natijalar röyxati
-[ "$(grep -c '^PASS' "$RUN/natija")" = 20 ] && ! grep -q '^FAIL' "$RUN/natija"  # Hamma 20 guruh ötgan bölsagina muvaffaqiyat kodi
+[ "$(grep -c '^PASS' "$RUN/natija")" = 21 ] && ! grep -q '^FAIL' "$RUN/natija"  # Hamma 21 guruh ötgan bölsagina muvaffaqiyat kodi

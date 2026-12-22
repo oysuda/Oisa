@@ -36,10 +36,21 @@ Sozlamalardagi "Tanişgan kuningiz" asosida hisoblanadi:
 
 Keyingi yubiley boş sahifada körinadi. Yubiley kuni tabrik kartasi va yengil yurakçalar çiqadi: har telefonda kuniga bir marta, "Harakatni kamaytiriş" yoqilgan bölsa esa çiqmaydi. Hisob telefonning özida bajariladi, bazaga heç narsa yozilmaydi.
 
+## Öçirilganni qaytariş
+
+- Yozuv öçirilsa, ekrandan darhol ketadi, bazadan esa 7 soniyadan keyin öçadi. Şu orada xabardagi "Qaytariş" bosilsa, yozuv rasmlari bilan joyiga qaytadi.
+- Şu payt ilova fonga ötsa, öçiriş darhol bajariladi. Ilova tosatdan yopilib qolsa, öçiriş keyingi oçilişda oxiriga yetadi; şerik bu orada yozuvni özgartirgan bölsa, u öçirilmaydi.
+
+## Barmoq harakatlari
+
+- Xotirada bir neçta rasm bölsa, kattalaştirilgan rasmni yonga surib keyingisiga ötsa böladi. Pastdagi nuqtalar neçançi rasm ekanini körsatadi.
+- Pastdan çiqadigan har qanday oynani pastga tortib yopsa böladi ("✕" ham işlayveradi). Klaviatura oçiq bölsa, birinçi tortiş faqat uni yopadi. Formada saqlanmagan matn bölsa, uzoqroq tortiş kerak; matn qoralamada qoladi.
+
 ## Qotib qolmaslik
 
 - Sayt telefondagi nusxadan darhol oçiladi, yangi maʼlumotlar keyin fonda keladi. Internet sekin yoki yöq bölsa ham kutib qolmaydi.
 - Ulaniş "jim" bölib qolsa (telefon tarmoqqa ulangan, lekin server javob bermayapti), sayt buni özi sezadi, "Server bilan aloqa yöq" deb ogohlantiradi va qayta ulanadi.
+- Ulaniş joyida bölsa-yu, javoblar yölda tiqilib qolsa, rasm yoki yozuv 2–3 soniyada boşqa yöl bilan (oddiy sörov orqali) olinadi, aloqa esa özi yangilanadi. Birinçi kiriş ham şu himoyada.
 - iPhone fonda turgan ilovaning xotirasini uzib qöysa, sayt özini yangilaydi va öşa ekranga qaytadi. Yozilayotgan matn qoralama sifatida saqlanadi: "Saqlanmagan yozuv bor". "Saqlaş" bosilgan zahoti ilova yopilib qolsa ham matn yöqolmaydi: baza tasdiqlaguniça nusxasi turadi.
 - Muammo takrorlansa: Sozlamalar → "Texnik maʼlumot" oynasida oxirgi hodisalar vaqti bilan yozib boriladi (şaxsiy yozuvlarsiz).
 

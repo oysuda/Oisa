@@ -14,7 +14,7 @@ Kerak: Node.js 22+, Java 21+ (Firebase emulyatori uçun), Playwright va Chromium
 
 Sinovlar uçta "yölak"da bir vaqtda ketadi: har birining öz emulyatori, öz sayt serveri (`serve.cjs`) va öz portlari bor, şuning uçun bir-biriga xalaqit bermaydi. Jurnallar `.run/` papkasida qoladi.
 
-Bitta sinovni alohida yurgiziş uçun emulyator va `node serve.cjs` işlab turgan bölsin, keyin masalan `node ui.cjs`. Boşqa portlar kerak bölsa: `SITE_PORT`, `FS_PORT` va `AU_PORT` özgaruvçilari.
+Bitta sinovni alohida yurgiziş uçun emulyator va `node serve.cjs` işlab turgan bölsin, keyin masalan `node ui.cjs`. Boşqa portlar kerak bölsa: `SITE_PORT`, `FS_PORT` va `AU_PORT` özgaruvçilari. `gest.cjs` va `live.cjs` ning ayrim qadamlarini yurgiziş: `ONLY=rasm node gest.cjs` (qadam nomidagi söz).
 
 ## Nimalar tekşiriladi
 
@@ -27,13 +27,14 @@ Bitta sinovni alohida yurgiziş uçun emulyator va `node serve.cjs` işlab turga
 | `rules-test.mjs` | Firestore qoidalari: kim nimani köradi va yoza oladi; notöğri yoki zararli maʼlumot (noma'lum maydon, `javascript:` havola, rasm emas, juda uzun matn, birovning kayfiyati yoki roli) rad etiladi; eski versiyadan qolgan begona maydonni tozalaş mumkin, özgartiriş mumkin emas; şablon (`EMAIL1`/`EMAIL2`) heç kimni kiritmaydi | 76/76 va 5/5 |
 | `e2e.cjs` | Ikki foydalanuvçi bilan töliq sinov: kiriş, xohişlar, maxfiylik, onlayn holat, joylaşuv, rasmlar, internetsiz rejim, barça ekranlarda CSP buzilmasligi va boşqalar | 50/50 |
 | `sec.cjs` | Xavfsizlik: rol emailga boğlangan, XSS, havolalar, 520 ta yozuvli va zararli zaxira, begona maydonli eski yozuvni maxfiyga ötkaziş, PIN (fonda qulf, 1 daqiqa, 5 ta xatodan keyin kutiş), `Esc`, iframe içida oçilmasligi | 14/14 |
-| `live.cjs` | Qotib qolmaslik (haqiqiy brauzer va service worker): jim qolgan server, javob bermaydigan sayt serveri, telefon bazasining uzilib qolişi, yarmida qolgan yozuv (qoralama), saqlaş paytida ilovaning ölib qolişi, rasmlarni tez saqlaş va maxfiyga köçiriş, buzuq yozuvlar, yangi versiyaga ötiş, begona saytlarga sörov yöqligi | 17/17 |
+| `live.cjs` | Qotib qolmaslik (haqiqiy brauzer va service worker): jim qolgan server, javob bermaydigan sayt serveri, telefon bazasining uzilib qolişi, yarmida qolgan yozuv (qoralama), saqlaş paytida ilovaning ölib qolişi, rasmlarni tez saqlaş va maxfiyga köçiriş, buzuq yozuvlar, yangi versiyaga ötiş, tiqilib qolgan yangiliklar oqimi (rasm va birinçi kiriş), hisob tekşiruvi aloqani uzmasligi, begona saytlarga sörov yöqligi | 20/20 |
+| `gest.cjs` | Öçirilganni qaytariş: 7 soniyalik muddat, ilovaning fonga ötişi yoki ölib qolişi, şerik va zaxira bilan töqnaşuv, hisobdan çiqiş. Barmoq harakatlari (brauzerning haqiqiy teginiş hodisalari bilan): rasmlarni yonga suriş, oynani pastga tortib yopiş — klaviatura, yozilgan matn, yangi rasm, içi surilgan oyna, ikkinçi barmoq, "Harakatni kamaytiriş" | 22/22 |
 | `ui.cjs` | Yubiley ekranlari, yurakçalar, PIN, "Harakatni kamaytiriş" | 15/15 |
 | `ny.cjs` | Yangi yil tabrigi: faqat unga, 2-yanvargaça, ilova har oçilganda bir marta (fondan qaytganda emas), PIN, qor; tabrik ustiga joylaşuv söroviyu xabarlar çiqmasligi | 14/14 |
 | `th.cjs` | Fasl va bayram mavzulari: har bir mavzuning rangi, zarraçalari va bezagi, qayta çizilganda zarraçalar sakramasligi, tuğilgan kun sozlamasi (ikkalasida), yarim tunda almaşiş, "Harakatni kamaytiriş" | 18/18 |
 | `a11y.cjs` | Qulaylik (accessibility): 18 ta ekranda axe-core bilan WCAG 2.2 AA tekşiruvi — VoiceOver uçun nomlar, sarlavhalar tartibi, rang kontrasti | 18 ekran, 0 muammo |
 | `serve.cjs` | Sinov emas: sinovlar uçun sayt serveri (emulyator portlarini almaştirib beradi) | — |
-| `smoke.cjs` | Sayt haqiqiy Firebase sozlamalari bilan oçiladi, haqiqiy kiriş manzili CSP'da ruxsat etilgan. Google'ga ketadigan sörovlar yölda ushlab qolinadi, haqiqiy bazaga heç narsa yozilmaydi. iPhone oçiliş rasmlarining ölçami ham tekşiriladi | PASS |
+| `smoke.cjs` | Sayt haqiqiy Firebase sozlamalari bilan oçiladi, haqiqiy kiriş manzili CSP'da ruxsat etilgan. Google'ga ketadigan sörovlar yölda ushlab qolinadi, haqiqiy bazaga heç narsa yozilmaydi. Yangiliklar oqimi jim qolsa, rol haqiqiy manzildagi zaxira sörov bilan olinişi ham sinaladi. iPhone oçiliş rasmlarining ölçami ham tekşiriladi | PASS |
 
 `e2e.cjs` dagi ikkita HTTP 400 (ataylab notöğri parol) va internetsiz rejim xatolari kutilgan holat. `ny.cjs` va `th.cjs` dagi "update time that is in the future" yozuvlari ham kutilgan: sinovda telefon soati ataylab oldinga va orqaga suriladi.
 
