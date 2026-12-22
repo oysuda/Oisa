@@ -1,10 +1,10 @@
 // Oişa: xavfsizlik sinovlari (Firebase emulator + Playwright): rol, XSS, havolalar, zaxira, PIN qulf, iframe, CSP
 const { chromium } = require('playwright'); // Brauzer
 const fs = require('fs'); // Fayllar
-const URL = 'http://127.0.0.1:5173/'; // Sayt manzili
+const URL = `http://127.0.0.1:${process.env.SITE_PORT || 5173}/`; // Sayt manzili
 const SH = __dirname + '/shots/'; // Rasmlar papkasi
 const PASS = 'parol123'; // Sinov paroli
-const FS = 'http://127.0.0.1:8080/v1/projects/demo-oisa/databases/(default)/documents/'; // Firestore emulator REST manzili
+const FS = `http://127.0.0.1:${process.env.FS_PORT || 8080}/v1/projects/demo-oisa/databases/(default)/documents/`; // Firestore emulator REST manzili
 const res = [], errs = []; // Natijalar va konsol xatolari
 const sleep = ms => new Promise(r => setTimeout(r, ms)); // Kutish
 fs.mkdirSync(SH, { recursive: true }); // Rasmlar papkasini yaratish

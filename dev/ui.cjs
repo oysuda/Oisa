@@ -1,7 +1,7 @@
 // Oişa: yubiley hisoblagichini ikki telefonda sinash (Firebase emulator + Playwright)
 const { chromium } = require('playwright'); // Brauzer
 const fs = require('fs'); // Fayllar
-const URL = 'http://127.0.0.1:5173/'; // Sayt manzili
+const URL = `http://127.0.0.1:${process.env.SITE_PORT || 5173}/`; // Sayt manzili
 const SH = __dirname + '/shots/'; // Rasmlar papkasi
 const PASS = 'parol123'; // Sinov paroli
 const res = [], errs = []; // Natijalar va konsol xatolari

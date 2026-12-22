@@ -2,7 +2,7 @@
 // filled: EMAIL1 = yigit@test.uz ("a"), EMAIL2 = oisa@test.uz ("b"); begona@test.uz — ro'yxatda yo'q odam
 import fs from 'fs'; // Fayl o'qish
 const [file, mode] = process.argv.slice(2); // Qoidalar fayli va rejim
-const P = 'demo-oisa', FS = 'http://127.0.0.1:8080', AU = 'http://127.0.0.1:9099'; // Loyiha nomi va emulyator manzillari
+const P = 'demo-oisa', FS = `http://127.0.0.1:${process.env.FS_PORT || 8080}`, AU = `http://127.0.0.1:${process.env.AU_PORT || 9099}`; // Loyiha nomi va emulyator manzillari
 const base = `${FS}/v1/projects/${P}/databases/(default)/documents`; // Firestore REST manzili
 const json = { 'content-type': 'application/json' }; // JSON sarlavhasi
 let pass = 0, fail = 0; // To'g'ri va xato tekshiruvlar soni

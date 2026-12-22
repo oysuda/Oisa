@@ -6,3 +6,5 @@ shots/
 *.log
 # run-tests.sh yasaydigan sinov qoidalari (../firestore.rules dan)
 firestore.rules
+# run-tests.sh jurnallari va vaqtinçalik fayllari
+.run/

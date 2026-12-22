@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'); // Brauzer
 const fs = require('fs'); // Fayl o'qish
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); // axe-core kodi (dev/node_modules ichidan)
-const URL = 'http://127.0.0.1:5173/'; // Lokal sayt
+const URL = `http://127.0.0.1:${process.env.SITE_PORT || 5173}/`; // Lokal sayt
 const PASS = 'parol123'; // Sinov paroli
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']; // Tekshiriladigan qoidalar to'plamlari (WCAG 2.2 AA + yaxshi amaliyotlar)
 const sleep = ms => new Promise(r => setTimeout(r, ms)); // Kutish

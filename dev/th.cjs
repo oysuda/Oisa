@@ -1,7 +1,7 @@
 // Oişa: fasl va bayram mavzularini sinash (Firebase emulator + Playwright)
 const { chromium } = require('playwright'); // Brauzer
 const fs = require('fs'); // Fayllar
-const URL = 'http://127.0.0.1:5173/'; // Sayt manzili
+const URL = `http://127.0.0.1:${process.env.SITE_PORT || 5173}/`; // Sayt manzili
 const SH = __dirname + '/shots/'; // Rasmlar papkasi
 const PASS = 'parol123'; // Sinov paroli
 const res = [], errs = []; // Natijalar va konsol xatolari
@@ -66,7 +66,8 @@ async function expectTheme(p, th, parts, orn) { // Mavzu, zarrachalar soni va be
     const r = await a.evaluate(() => { // Bitta vazifa ichida: o'lchash → qayta chizish → yana o'lchash
       const pos = () => [...document.querySelectorAll('.hero .fx-p i')].map(e => ({ l: e.style.left, y: new DOMMatrix(getComputedStyle(e).transform).m42 })); // Joyi va pastga siljishi
       const p1 = pos(); document.querySelector('.tabs button[data-tab=wishes]').click(); document.querySelector('.tabs button[data-tab=home]').click(); const p2 = pos(); // Bo'lim almashib qaytadi (ekran butunlay qayta chiziladi)
-      return { n: p1.length, same: p1.length === p2.length && p1.every((x, i) => x.l === p2[i].l), dy: Math.max(...p1.map((x, i) => Math.abs(x.y - p2[i].y))) }; // Natija
+      const H = document.querySelector('.hero .fx-p').offsetHeight; // Blok balandligi
+      return { n: p1.length, same: p1.length === p2.length && p1.every((x, i) => x.l === p2[i].l), dy: Math.max(0, ...p1.map((x, i) => Math.abs(x.y - p2[i].y)).filter(d => d < H)) }; // Natija (aynan shu lahzada pastga yetib, yana tepadan boshlagan zarracha hisobga olinmaydi)
     }); // evaluate tugadi
     if (!r.n || !r.same || r.dy > 4) throw new Error(JSON.stringify(r)); // Joylar bir xil, siljish 4px dan kam
   }, a);

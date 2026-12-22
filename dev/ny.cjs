@@ -1,7 +1,7 @@
 // Oişa: Yangi yil tabrigi ekranini sinash (Firebase emulator + Playwright)
 const { chromium } = require('playwright'); // Brauzer
 const fs = require('fs'); // Fayllar
-const URL = 'http://127.0.0.1:5173/'; // Sayt manzili
+const URL = `http://127.0.0.1:${process.env.SITE_PORT || 5173}/`; // Sayt manzili
 const SH = __dirname + '/shots/'; // Rasmlar papkasi
 const PASS = 'parol123'; // Sinov paroli
 const res = [], errs = []; // Natijalar va konsol xatolari
@@ -101,6 +101,19 @@ async function reopen(p) { // Ilovani qayta ochish (sahifani qayta yuklash)
     for (const k of '1234') await bp.click(`[data-act=key][data-v="${k}"]`); await bp.waitForSelector('#lock', { state: 'hidden' }); // Qulfni ochish
     if (!(await shown(bp))) throw new Error('qulfdan keyin tabrik yo‘q'); await sleep(900); if (await confCount(bp)) throw new Error('yurakchalar tabrik ostida uchdi'); // Avval tabrik
     await bp.click('#ny [data-act=nyclose]'); await bp.waitForSelector('#ny', { state: 'hidden' }); await bp.waitForSelector('.conf i', { timeout: 3000 }); // Keyin yurakchalar
+  }, bp);
+  await step('Joylashuv yoqilgan: ruxsat so‘rovi va xabar tabrik ustiga chiqmaydi, yopilgach davom etadi', async () => { // Birinchi ekranni hech narsa buzmasin
+    const E = await mkCtx(b, 'E', {}, DEC31), e = E.page; // Yangi telefon
+    await e.addInitScript(() => { window.__geo = []; Geolocation.prototype.watchPosition = (ok, bad) => { const n = document.querySelector('#ny'); window.__geo.push(!!n && !n.hidden); setTimeout(() => bad({ code: window.__deny ? 1 : 2 }), 50); return 1; }; }); // Joylashuv so'ralgan payt tabrik ochiqmidi (javob: hali aniqlanmadi)
+    const geo = () => e.evaluate(() => window.__geo), wait = () => e.waitForFunction(() => window.__geo.length > 0, null, { timeout: 5000 }); // So'rovlar ro'yxati va birinchisini kutish
+    await enter(e, 'oisa@test.uz', 'b'); await e.waitForSelector('#ny [data-act=nyclose]'); await e.click('#ny [data-act=nyclose]'); await e.waitForSelector('#ny', { state: 'hidden' }); // Kirish
+    await tab(e, 'us'); await e.click('[data-act=set][data-k=us][data-v=loc]'); await e.click('.tog'); await e.waitForSelector('.tog[aria-checked=true]'); await wait(); const n1 = (await geo()).length; if (n1 !== 1) throw new Error('yoqilganda so‘rovlar: ' + n1); // Yoqish: bitta so'rov
+    await reopen(e); await sleep(1500); if (!(await shown(e))) throw new Error('tabrik yo‘q'); if ((await geo()).length) throw new Error('so‘rov tabrik ustida chiqdi'); // Tabrik turganda so'ralmaydi
+    await vis(e, 'hidden'); await vis(e, 'visible'); await sleep(400); if ((await geo()).length) throw new Error('fondan qaytganda tabrik ustida chiqdi'); // Fondan qaytganda ham
+    if (await e.evaluate(() => document.querySelector('#toast').classList.contains('on'))) throw new Error('tabrik ustida xabar bor'); // Xabar ham yo'q
+    await e.click('#ny [data-act=nyclose]'); await wait(); if ((await geo()).join() !== 'false') throw new Error('yopilgach: ' + (await geo()).join()); // Yopilgach bir marta so'raldi
+    await e.clock.setFixedTime(T('2027-01-05T10:00:00+05:00')); await reopen(e); await wait(); if ((await geo()).join() !== 'false') throw new Error('oddiy ochilishda: ' + (await geo()).join()); // Tabriksiz ochilishda ham o'zi davom etadi
+    await tab(e, 'us'); await e.click('[data-act=set][data-k=us][data-v=loc]'); await e.click('.tog[aria-checked=true]'); await e.waitForSelector('.tog[aria-checked=false]'); await sleep(400); await E.ctx.close(); // Tozalash: o'chirish
   }, bp);
   await step('"Harakatni kamaytirish": tabrik bor, qor yo‘q', async () => { // Reduced motion
     const D = await mkCtx(b, 'D', { reducedMotion: 'reduce' }, DEC31); const d = D.page; await enter(d, 'oisa@test.uz', 'b'); // Yangi telefon
